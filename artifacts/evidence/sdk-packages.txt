@@ -1,0 +1,16 @@
+Static tarball verification. No SDK code was loaded or executed.
+Command: npm pack @kamino-finance/klend-sdk@14.0.1 @ellipsis-labs/rise@0.13.0
+
+ellipsis-labs-rise-0.13.0.tgz
+version=0.13.0 license=MIT engine=bun>=1.4.4 types=./dist/index.d.ts @solana/kit=^8.4.0
+Fixture files:
+package/test-fixtures/default-localnet.json
+package/test-fixtures/sdk-account-fixtures.json
+package/test-fixtures/sdk-instruction-fixtures.json
+package/test-fixtures/spline-price-metadata.json
+Declared methods: buildRegisterTrader, buildDepositIxs, buildWithdrawIxs, placeMarketOrder(ImmediateOrCancelOrderPacket)
+
+kamino-finance-klend-sdk-14.0.1.tgz
+version=14.0.1 license=MIT types=dist/index.d.ts @solana/kit=8.3.0
+Declaration: package/dist/classes/action.d.ts
+Declared methods: buildDepositTxns, buildBorrowTxns, buildDepositAndBorrowTxns, buildRepayTxns, buildWithdrawTxns

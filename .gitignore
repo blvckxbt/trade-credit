@@ -1,0 +1,10 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+.env
+.env.*
+!.env.example
+*.local
+.DS_Store
+artifacts/trade-credit-demo.zip
