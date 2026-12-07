@@ -1,0 +1,30 @@
+# Trade Credit SDK
+
+The SDK entrypoint is [src/sdk/index.ts](../src/sdk/index.ts). Clone the repo, use Node 22.12+ or 24, and run `npm ci`. The library is source-only and private. TypeScript consumers can import it from the checkout. The public API in this 0.1 prototype may change before a package release.
+
+```ts
+import { createDemo } from './src/integrations/demo/index.ts'
+import { usdc } from './src/sdk/index.ts'
+
+const { sdk } = createDemo()
+const quote = sdk.getCreditQuote({ side: 'long', leverage: 2, amount: 1_000n * usdc })
+const opening = sdk.prepareTrade(quote)
+await sdk.execute(opening, () => true)
+const settlement = sdk.prepareCloseAndRepay()
+const { ledger } = await sdk.execute(settlement, () => true)
+console.log(ledger.repaid, ledger.debt, ledger.payout)
+```
+
+`npm run example` runs the [independent CLI consumer](../examples/dex-integration/demo.ts) with profit and loss assertions. A host should replace the sample confirmation function with explicit user approval.
+
+| Method | Contract |
+| --- | --- |
+| `getCreditQuote` | Validates fresh fixture terms, supported size, leverage, account scope and price bounds. Amounts are `bigint` USDC base units. |
+| `prepareTrade` | Creates the required sequential actions for opening or resuming an existing intent. Includes risk, approvals and recovery. |
+| `prepareCloseAndRepay` | Prepares reduce-only close, available margin withdrawal and settlement using confirmed proceeds. |
+| `getSessionStatus` | Reads the confirmed demo ledger and pending confirmation flag. |
+| `reconcileSession` | Reads the outstanding demo confirmation before further action. |
+| `prepareRecovery` | Prepares repayment with wallet funds or collateral release, subject to balance checks. |
+| `execute` | Requires a confirmation callback and a current session revision. Returns confirmed, rejected, failed, unknown or partial. Invalid inputs and concurrent operations throw errors. |
+
+`createTradeCredit` accepts typed `LendingAdapter`, `PerpsAdapter`, `TxEngine`, scoped wallet identity, optional clock and risk policy. The current capability is **DEMO / offline**. It has no signer interface or network transport and neither consumes nor produces signed transactions. An external adapter or redistribution requires its own license and permission review. See [integration evidence](INTEGRATION.md).
