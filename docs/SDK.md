@@ -28,3 +28,10 @@ console.log(ledger.repaid, ledger.debt, ledger.payout)
 | `execute` | Requires a confirmation callback and a current session revision. Returns confirmed, rejected, failed, unknown or partial. Invalid inputs and concurrent operations throw errors. |
 
 `createTradeCredit` accepts typed `LendingAdapter`, `PerpsAdapter`, `TxEngine`, scoped wallet identity, optional clock and risk policy. The current capability is **DEMO / offline**. It has no signer interface or network transport and neither consumes nor produces signed transactions. An external adapter or redistribution requires its own license and permission review. See [integration evidence](INTEGRATION.md).
+
+
+## Independent React consumer
+
+The repo also exposes `CreditWidget` from `src/widget/CreditWidget.tsx`. Create a host-owned SDK session and pass it with `<CreditWidget sdk={sdk} />`. The independent page at `/widget.html` runs the full simulated lifecycle. Its mainnet data display uses captured public market metadata. The widget has no RPC credential or signer.
+
+The SDK exports `nextSolanaAction` for lab workflows that have already reconciled balances and account ownership. The helper chooses the next safe sequential action using confirmed debt, session proceeds and observed position lots. It cannot broadcast transactions. The verified joint implementation calls it before repayment and collateral release. [Integration lab](SOLANA_LAB.md)

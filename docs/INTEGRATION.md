@@ -1,6 +1,12 @@
 # Integration evidence
 
-Checked December 7, 2026. **P1 level D — offline prototype.** The product uses original deterministic fixtures and a TypeScript orchestration layer. The protocol research below is source-level evidence.
+## Current status
+
+The independent Solana lab now executes a joint sequential Kamino + Phoenix workflow inside one LiteSVM instance. It uses publicly read Kamino state and deployed program code, a public Phoenix test fixture, and synthetic balances. The lab also simulates the opening across both programs with ALT. See [current evidence and reproduction commands](SOLANA_LAB.md). The web dashboard remains an offline demo.
+
+## Original baseline
+
+The following records the original offline MVP's source review and permissions decisions before the separate Solana lab was built.
 
 | Item | Status | Reproduction / source | Observed result and limitation |
 | --- | --- | --- | --- |

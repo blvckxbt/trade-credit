@@ -4,7 +4,7 @@
 
 A self-custody trader who wants to fund a perp from tokenized equities has to manage the loan, the margin account and repayment across venues. Trade Credit shows the full workflow with one session: pledge SPYx, borrow USDC, trade a SOL perpetual, and repay from the actual proceeds. Debt and margin stay visible independently.
 
-This is a **Solana hackathon prototype**. The project currently runs as an end-to-end **offline simulation** with original fixtures. The intended venue path is Kamino lending and Phoenix perpetuals. The project has no new lending pool, exchange or custody system. It has no affiliation with either protocol.
+This is a **Solana hackathon prototype**. The project currently runs as an end-to-end **offline simulation** with original fixtures. The separate Solana lab executes the intended Kamino lending and Phoenix perps path locally with deployed program code and synthetic balances. The project has no new lending pool, exchange or custody system. It has no affiliation with either protocol.
 
 ![Trade Credit dashboard](artifacts/screenshots/02-dashboard-desktop.png)
 
@@ -56,7 +56,7 @@ The [SDK](docs/SDK.md) exposes quote, open and close plans, status and reconcili
 ## Integration and limits
 
 - **DEMO** supports one synthetic SPYx/USDC/SOL-PERP session, long and short at 1× or 2×, fill and settlement failures, and explicit recovery.
-- **LOCAL INTEGRATION / LIVE READ ONLY** are unavailable. Program instruction construction, protocol account state, wallet onboarding, atomicity and real execution have not been verified. See the [integration matrix](docs/INTEGRATION.md).
+- **LOCAL INTEGRATION / LIVE READ ONLY** are available as lab commands. The web app remains an offline demo. The [widget example](widget.html) displays a captured public snapshot separately from its synthetic trade session. Open the [Solana lab and evidence](docs/SOLANA_LAB.md) for the public mainnet reads, program-level local execution, the joint workflow and the ALT simulation.
 - **Cross-chain ingress** is a [roadmap item](docs/CROSS_CHAIN.md). An eligible xBridge transfer would settle on Solana before borrowing.
 - Collateral and perp margin face separate liquidation conditions. The loan can survive a loss of all trading margin. The demo models simplified rates, price bounds and P&L, and uses zero fees and funding. This prototype is unaudited. See [risk model](docs/RISK.md).
 

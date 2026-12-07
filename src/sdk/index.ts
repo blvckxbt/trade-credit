@@ -204,3 +204,6 @@ export function createTradeCredit({
 }
 
 export const minimumDemoMargin = 25n * usdc
+
+export { nextSolanaAction } from './solana-sequence.ts'
+export type { ConfirmedSolanaState } from './solana-sequence.ts'

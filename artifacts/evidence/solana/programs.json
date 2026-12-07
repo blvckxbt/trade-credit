@@ -1,0 +1,29 @@
+{
+  "rpcHost": "api.mainnet.solana.com",
+  "programs": [
+    {
+      "address": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+      "dataAddress": "9uSbGW1y9H5Av6H5TKxQ1wnFApSq2t3oEpfF2YfjDQGA",
+      "deployedSlot": "478596751",
+      "observedSlot": "478598855",
+      "sha256": "c235324633af2f4e0eced4cc7cbe557716df61150de7625673b37c90b582981f",
+      "length": 10485715
+    },
+    {
+      "address": "EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih",
+      "dataAddress": "B5ayDaz9HegiNZqYeBtcFqfZBVSGwjB2CJgHshoSfMQg",
+      "deployedSlot": "476706611",
+      "observedSlot": "478598855",
+      "sha256": "de072ffb995179fc20629f9eed1537ae43e02521edc0cba3d4c724d2409f4698",
+      "length": 3624048
+    },
+    {
+      "address": "EMBERpYNE6ehWmXymZZS2skiFmCa9V5dp14e1iduM5qy",
+      "dataAddress": "FMQDVS8VXVWiDDpLce8XBC7UyUqye4x6nFABARvoKkjS",
+      "deployedSlot": "395020704",
+      "observedSlot": "478598855",
+      "sha256": "cbf33bb02b0f6b30dcc8083e80ee7e3e9565647236b084074fc754aa6753ded0",
+      "length": 91480
+    }
+  ]
+}

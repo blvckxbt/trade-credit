@@ -1,0 +1,975 @@
+{
+  "mode": "mainnet read only",
+  "rpcHost": "api.mainnet.solana.com",
+  "observedAt": "2026-12-07T13:11:09.838Z",
+  "kamino": {
+    "reserveSnapshotSlot": "478598834",
+    "interestEvaluation": {
+      "slot": "478598846",
+      "blockTime": "1796649069"
+    },
+    "program": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+    "market": "5wJeMrUYECGq41fxRESKALVcHnNX26TAWy4W98yULsua",
+    "name": "xStocks Market",
+    "collateralReserve": "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d",
+    "debtReserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+    "spyx": {
+      "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+      "decimals": 8,
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    },
+    "usdc": {
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "decimals": 6,
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    },
+    "maxLtvPct": 73,
+    "liquidationLtvPct": 75,
+    "collateralStatus": 0,
+    "debtStatus": 0,
+    "reserveRawUsdcAvailable": "638727965346",
+    "usdcBorrowLimitBaseUnits": "16000000000000",
+    "usdcBorrowFactorPct": "100",
+    "borrowAprPct": 6.079616647487027,
+    "collateralOraclePrice": "733.602360067847051",
+    "elevationGroups": []
+  },
+  "phoenix": {
+    "configurationSlot": "478598834",
+    "assetMapSlot": "478598835",
+    "orderbookSlot": "478598838",
+    "program": "EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih",
+    "assetMap": "2nHGAaEw3D5dd4hVueaUNoygkQFmoeKqRQWnSPqSMFUC",
+    "market": "71Si24E4uc3oCaPbPZTozC1ptSNNqygjjebxSmErSsC2",
+    "assets": [
+      "SOL",
+      "BTC",
+      "ETH",
+      "XRP",
+      "HYPE",
+      "SKR",
+      "BNB",
+      "DOGE",
+      "AAVE",
+      "SUI",
+      "ZEC",
+      "TAO",
+      "LIT",
+      "MON",
+      "NEAR",
+      "XPL",
+      "FARTCOIN",
+      "ENA",
+      "CHIP",
+      "MEGA",
+      "GOLD",
+      "WTIOIL",
+      "JTO",
+      "SNDK",
+      "VVV",
+      "JUP",
+      "PUMP",
+      "SILVER",
+      "COPPER",
+      "MET",
+      "WLD",
+      "ONDO",
+      "RENDER",
+      "VIRTUAL",
+      "MORPHO",
+      "FET",
+      "ADA",
+      "XLM",
+      "TRX",
+      "NVDA",
+      "AAPL",
+      "SPCX",
+      "TSLA",
+      "GOOGL",
+      "MU",
+      "AMD",
+      "INTC",
+      "CRWV",
+      "MSFT",
+      "META",
+      "AMZN",
+      "COIN",
+      "CRCL",
+      "HOOD",
+      "MSTR",
+      "ANSEM",
+      "SKHY",
+      "TSM",
+      "ASML",
+      "QCOM",
+      "ARM",
+      "CBRS",
+      "AMAT",
+      "NBIS",
+      "PLTR",
+      "BABA",
+      "AVGO",
+      "CRV",
+      "LINK",
+      "CRWD",
+      "MRVL",
+      "IREN",
+      "NET",
+      "NFLX",
+      "MRNA",
+      "LLY",
+      "DELL",
+      "ORCL",
+      "SPY",
+      "QQQ",
+      "PONS",
+      "STONK",
+      "UNI",
+      "AVAX",
+      "ARB",
+      "FIL",
+      "LTC",
+      "kBONK",
+      "kSHIB",
+      "kPEPE",
+      "RAY",
+      "BP",
+      "ZRO",
+      "OPEN",
+      "TLT",
+      "IBM",
+      "ORCA",
+      "TXN",
+      "PEARL",
+      "KLAC",
+      "AERO",
+      "DRV",
+      "ORE",
+      "METADAO",
+      "EURUSD",
+      "GBPUSD",
+      "USDJPY",
+      "PANW",
+      "CSCO",
+      "ANT",
+      "SHAZ",
+      "CRDO",
+      "CRM",
+      "SNOW",
+      "SOXL"
+    ],
+    "onchainSymbol": "SOL",
+    "usdcInputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "usdcDecimals": 6,
+    "canonicalMarginMint": "PhUsd11YkbjSaWjFncfAAmatntsjx3MgDR9B6g1ks3A",
+    "canonicalMarginDecimals": 6,
+    "exchangeStatus": 131,
+    "marketMetadata": {
+      "marketAccount": "71Si24E4uc3oCaPbPZTozC1ptSNNqygjjebxSmErSsC2",
+      "tickSize": "100",
+      "assetId": 0,
+      "baseLotDecimals": 2
+    },
+    "risk": {
+      "leverageTiers": [
+        {
+          "upperBoundSize": "32164684",
+          "maxLeverage": "25",
+          "limitOrderRiskFactor": "10000"
+        },
+        {
+          "upperBoundSize": "32164685",
+          "maxLeverage": "1",
+          "limitOrderRiskFactor": "10000"
+        },
+        {
+          "upperBoundSize": "32164686",
+          "maxLeverage": "1",
+          "limitOrderRiskFactor": "10000"
+        },
+        {
+          "upperBoundSize": "32164687",
+          "maxLeverage": "1",
+          "limitOrderRiskFactor": "10000"
+        }
+      ],
+      "upnlRiskFactor": "10000",
+      "maxLiquidationSize": "500000",
+      "transferFeeTiers": [
+        {
+          "positionSizeLimit": "100000",
+          "feeRate": 100
+        },
+        {
+          "positionSizeLimit": "500000",
+          "feeRate": 200
+        },
+        {
+          "positionSizeLimit": "1000000",
+          "feeRate": 300
+        },
+        {
+          "positionSizeLimit": "10000000",
+          "feeRate": 400
+        }
+      ],
+      "riskFactors": [
+        5000,
+        2000,
+        1000
+      ],
+      "cancelOrderRiskFactor": 7500,
+      "upnlRiskFactorForWithdrawals": "7000",
+      "isolatedOnly": 0,
+      "liquidationFeeBps": 0,
+      "liquidationMarginToleranceBps": 0
+    },
+    "fundingAccumulator": {
+      "acc": "-3857",
+      "lastDiff": "0",
+      "cumulativeFundingRate": "52144",
+      "startIntervalTimestamp": "1796648400",
+      "lastFundingUpdateTimestamp": "1796649066",
+      "fundingIntervalSeconds": "3600",
+      "fundingPeriodSeconds": "28800",
+      "maxFundingRate": "1305",
+      "fundingDivisor": 1,
+      "fundingClampCenter": 100,
+      "fundingClampBandRadius": 500,
+      "fundingRemainder": "2543"
+    },
+    "oraclePriceSequence": {
+      "sequenceNumber": "95804277",
+      "lastUpdateSlot": "478598834"
+    },
+    "orderbook": {
+      "marketStatus": 1,
+      "baseLotsDecimals": 2,
+      "sequenceNumber": {
+        "sequenceNumber": "42859841",
+        "lastUpdateSlot": "478598838"
+      },
+      "assetId": 0,
+      "assetSymbol": "SOL",
+      "tickSizeInQuoteLotsPerBaseLot": "100",
+      "orderSequenceNumber": {
+        "sequenceNumber": "86212338",
+        "lastUpdateSlot": "478598838"
+      },
+      "tradeSequenceNumber": {
+        "sequenceNumber": "2482790",
+        "lastUpdateSlot": "478598708"
+      },
+      "defaultTakerFeeMicro": 350,
+      "defaultMakerFeeMicro": 50,
+      "totalMakerQuoteLotFees": "23114126344",
+      "totalTakerQuoteLotFees": "301204851502",
+      "tradeList": [
+        {
+          "slot": "478554326",
+          "timestamp": "1796639584",
+          "tradeSequenceNumber": "2482158",
+          "prevTradeSequenceNumberSlot": "478554303",
+          "makerFill": {
+            "price": "6239",
+            "quantity": "-1746"
+          },
+          "maker": "9stkU1fsTR8Ecq3qu6RKtecwxEMwwXfs2Witb4XUgkci"
+        },
+        {
+          "slot": "478554437",
+          "timestamp": "1796639607",
+          "tradeSequenceNumber": "2482165",
+          "prevTradeSequenceNumberSlot": "478554421",
+          "makerFill": {
+            "price": "6243",
+            "quantity": "14"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478554849",
+          "timestamp": "1796639695",
+          "tradeSequenceNumber": "2482186",
+          "prevTradeSequenceNumberSlot": "478554814",
+          "makerFill": {
+            "price": "6216",
+            "quantity": "15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478554900",
+          "timestamp": "1796639705",
+          "tradeSequenceNumber": "2482189",
+          "prevTradeSequenceNumberSlot": "478554889",
+          "makerFill": {
+            "price": "6209",
+            "quantity": "10"
+          },
+          "maker": "6wyVSaYZtrP5ZqwQfQZAihRaAXV5eVPYbka1wrXps3xB"
+        },
+        {
+          "slot": "478555108",
+          "timestamp": "1796639749",
+          "tradeSequenceNumber": "2482210",
+          "prevTradeSequenceNumberSlot": "478555081",
+          "makerFill": {
+            "price": "6200",
+            "quantity": "-15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478555165",
+          "timestamp": "1796639761",
+          "tradeSequenceNumber": "2482218",
+          "prevTradeSequenceNumberSlot": "478555157",
+          "makerFill": {
+            "price": "6197",
+            "quantity": "15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478555205",
+          "timestamp": "1796639769",
+          "tradeSequenceNumber": "2482219",
+          "prevTradeSequenceNumberSlot": "478555165",
+          "makerFill": {
+            "price": "6195",
+            "quantity": "-15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478555518",
+          "timestamp": "1796639836",
+          "tradeSequenceNumber": "2482233",
+          "prevTradeSequenceNumberSlot": "478555501",
+          "makerFill": {
+            "price": "6208",
+            "quantity": "15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478555977",
+          "timestamp": "1796639934",
+          "tradeSequenceNumber": "2482245",
+          "prevTradeSequenceNumberSlot": "478555889",
+          "makerFill": {
+            "price": "6208",
+            "quantity": "15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478556252",
+          "timestamp": "1796639992",
+          "tradeSequenceNumber": "2482250",
+          "prevTradeSequenceNumberSlot": "478556029",
+          "makerFill": {
+            "price": "6211",
+            "quantity": "-15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478556271",
+          "timestamp": "1796639996",
+          "tradeSequenceNumber": "2482252",
+          "prevTradeSequenceNumberSlot": "478556252",
+          "makerFill": {
+            "price": "6212",
+            "quantity": "15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478556329",
+          "timestamp": "1796640008",
+          "tradeSequenceNumber": "2482253",
+          "prevTradeSequenceNumberSlot": "478556271",
+          "makerFill": {
+            "price": "6215",
+            "quantity": "-15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478556731",
+          "timestamp": "1796640094",
+          "tradeSequenceNumber": "2482264",
+          "prevTradeSequenceNumberSlot": "478556702",
+          "makerFill": {
+            "price": "6221",
+            "quantity": "-14"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478556857",
+          "timestamp": "1796640120",
+          "tradeSequenceNumber": "2482266",
+          "prevTradeSequenceNumberSlot": "478556750",
+          "makerFill": {
+            "price": "6222",
+            "quantity": "14"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478557028",
+          "timestamp": "1796640157",
+          "tradeSequenceNumber": "2482276",
+          "prevTradeSequenceNumberSlot": "478556999",
+          "makerFill": {
+            "price": "6226",
+            "quantity": "-14"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478557091",
+          "timestamp": "1796640170",
+          "tradeSequenceNumber": "2482280",
+          "prevTradeSequenceNumberSlot": "478557064",
+          "makerFill": {
+            "price": "6224",
+            "quantity": "14"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478557256",
+          "timestamp": "1796640205",
+          "tradeSequenceNumber": "2482286",
+          "prevTradeSequenceNumberSlot": "478557247",
+          "makerFill": {
+            "price": "6218",
+            "quantity": "-15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478557510",
+          "timestamp": "1796640259",
+          "tradeSequenceNumber": "2482291",
+          "prevTradeSequenceNumberSlot": "478557497",
+          "makerFill": {
+            "price": "6212",
+            "quantity": "15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478557527",
+          "timestamp": "1796640262",
+          "tradeSequenceNumber": "2482292",
+          "prevTradeSequenceNumberSlot": "478557510",
+          "makerFill": {
+            "price": "6212",
+            "quantity": "-15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478557804",
+          "timestamp": "1796640323",
+          "tradeSequenceNumber": "2482299",
+          "prevTradeSequenceNumberSlot": "478557742",
+          "makerFill": {
+            "price": "6219",
+            "quantity": "-15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478558235",
+          "timestamp": "1796640414",
+          "tradeSequenceNumber": "2482305",
+          "prevTradeSequenceNumberSlot": "478558189",
+          "makerFill": {
+            "price": "6214",
+            "quantity": "-15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478558372",
+          "timestamp": "1796640443",
+          "tradeSequenceNumber": "2482308",
+          "prevTradeSequenceNumberSlot": "478558298",
+          "makerFill": {
+            "price": "6215",
+            "quantity": "15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478558691",
+          "timestamp": "1796640511",
+          "tradeSequenceNumber": "2482312",
+          "prevTradeSequenceNumberSlot": "478558659",
+          "makerFill": {
+            "price": "6217",
+            "quantity": "-15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478559121",
+          "timestamp": "1796640603",
+          "tradeSequenceNumber": "2482319",
+          "prevTradeSequenceNumberSlot": "478559095",
+          "makerFill": {
+            "price": "6211",
+            "quantity": "15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478559203",
+          "timestamp": "1796640621",
+          "tradeSequenceNumber": "2482321",
+          "prevTradeSequenceNumberSlot": "478559139",
+          "makerFill": {
+            "price": "6216",
+            "quantity": "-15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478559312",
+          "timestamp": "1796640644",
+          "tradeSequenceNumber": "2482323",
+          "prevTradeSequenceNumberSlot": "478559216",
+          "makerFill": {
+            "price": "6218",
+            "quantity": "15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478559601",
+          "timestamp": "1796640706",
+          "tradeSequenceNumber": "2482326",
+          "prevTradeSequenceNumberSlot": "478559462",
+          "makerFill": {
+            "price": "6229",
+            "quantity": "14"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478560974",
+          "timestamp": "1796640998",
+          "tradeSequenceNumber": "2482349",
+          "prevTradeSequenceNumberSlot": "478560947",
+          "makerFill": {
+            "price": "6227",
+            "quantity": "-14"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478561510",
+          "timestamp": "1796641112",
+          "tradeSequenceNumber": "2482358",
+          "prevTradeSequenceNumberSlot": "478561462",
+          "makerFill": {
+            "price": "6219",
+            "quantity": "15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478562035",
+          "timestamp": "1796641225",
+          "tradeSequenceNumber": "2482364",
+          "prevTradeSequenceNumberSlot": "478561976",
+          "makerFill": {
+            "price": "6216",
+            "quantity": "-15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478562424",
+          "timestamp": "1796641308",
+          "tradeSequenceNumber": "2482374",
+          "prevTradeSequenceNumberSlot": "478562404",
+          "makerFill": {
+            "price": "6201",
+            "quantity": "-15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478562492",
+          "timestamp": "1796641323",
+          "tradeSequenceNumber": "2482375",
+          "prevTradeSequenceNumberSlot": "478562424",
+          "makerFill": {
+            "price": "6206",
+            "quantity": "15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478562795",
+          "timestamp": "1796641387",
+          "tradeSequenceNumber": "2482378",
+          "prevTradeSequenceNumberSlot": "478562753",
+          "makerFill": {
+            "price": "6209",
+            "quantity": "15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478563631",
+          "timestamp": "1796641562",
+          "tradeSequenceNumber": "2482398",
+          "prevTradeSequenceNumberSlot": "478563607",
+          "makerFill": {
+            "price": "6227",
+            "quantity": "-14"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478563755",
+          "timestamp": "1796641589",
+          "tradeSequenceNumber": "2482405",
+          "prevTradeSequenceNumberSlot": "478563736",
+          "makerFill": {
+            "price": "6223",
+            "quantity": "14"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478564161",
+          "timestamp": "1796641677",
+          "tradeSequenceNumber": "2482424",
+          "prevTradeSequenceNumberSlot": "478564150",
+          "makerFill": {
+            "price": "6227",
+            "quantity": "14"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478564611",
+          "timestamp": "1796641774",
+          "tradeSequenceNumber": "2482430",
+          "prevTradeSequenceNumberSlot": "478564603",
+          "makerFill": {
+            "price": "6218",
+            "quantity": "15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478564752",
+          "timestamp": "1796641804",
+          "tradeSequenceNumber": "2482435",
+          "prevTradeSequenceNumberSlot": "478564738",
+          "makerFill": {
+            "price": "6215",
+            "quantity": "15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478564789",
+          "timestamp": "1796641812",
+          "tradeSequenceNumber": "2482436",
+          "prevTradeSequenceNumberSlot": "478564752",
+          "makerFill": {
+            "price": "6214",
+            "quantity": "-15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478565373",
+          "timestamp": "1796641937",
+          "tradeSequenceNumber": "2482452",
+          "prevTradeSequenceNumberSlot": "478565364",
+          "makerFill": {
+            "price": "6214",
+            "quantity": "15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478566085",
+          "timestamp": "1796642090",
+          "tradeSequenceNumber": "2482467",
+          "prevTradeSequenceNumberSlot": "478566083",
+          "makerFill": {
+            "price": "6211",
+            "quantity": "346"
+          },
+          "maker": "DQTapeLD2XHTBbiYYjMmJjUN3M1xWARsMj3YCjUiQFzg"
+        },
+        {
+          "slot": "478566259",
+          "timestamp": "1796642128",
+          "tradeSequenceNumber": "2482473",
+          "prevTradeSequenceNumberSlot": "478566237",
+          "makerFill": {
+            "price": "6205",
+            "quantity": "15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478567190",
+          "timestamp": "1796642325",
+          "tradeSequenceNumber": "2482491",
+          "prevTradeSequenceNumberSlot": "478567161",
+          "makerFill": {
+            "price": "6198",
+            "quantity": "15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478567506",
+          "timestamp": "1796642391",
+          "tradeSequenceNumber": "2482495",
+          "prevTradeSequenceNumberSlot": "478567494",
+          "makerFill": {
+            "price": "6196",
+            "quantity": "-15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478567526",
+          "timestamp": "1796642396",
+          "tradeSequenceNumber": "2482496",
+          "prevTradeSequenceNumberSlot": "478567506",
+          "makerFill": {
+            "price": "6196",
+            "quantity": "15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478567672",
+          "timestamp": "1796642426",
+          "tradeSequenceNumber": "2482499",
+          "prevTradeSequenceNumberSlot": "478567562",
+          "makerFill": {
+            "price": "6190",
+            "quantity": "-15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478568271",
+          "timestamp": "1796642551",
+          "tradeSequenceNumber": "2482508",
+          "prevTradeSequenceNumberSlot": "478568259",
+          "makerFill": {
+            "price": "6194",
+            "quantity": "-15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478568660",
+          "timestamp": "1796642632",
+          "tradeSequenceNumber": "2482516",
+          "prevTradeSequenceNumberSlot": "478568636",
+          "makerFill": {
+            "price": "6196",
+            "quantity": "-15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478569004",
+          "timestamp": "1796642705",
+          "tradeSequenceNumber": "2482518",
+          "prevTradeSequenceNumberSlot": "478568778",
+          "makerFill": {
+            "price": "6206",
+            "quantity": "-15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478569077",
+          "timestamp": "1796642721",
+          "tradeSequenceNumber": "2482521",
+          "prevTradeSequenceNumberSlot": "478569065",
+          "makerFill": {
+            "price": "6210",
+            "quantity": "-15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478569102",
+          "timestamp": "1796642726",
+          "tradeSequenceNumber": "2482522",
+          "prevTradeSequenceNumberSlot": "478569077",
+          "makerFill": {
+            "price": "6210",
+            "quantity": "15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478569836",
+          "timestamp": "1796642883",
+          "tradeSequenceNumber": "2482532",
+          "prevTradeSequenceNumberSlot": "478569774",
+          "makerFill": {
+            "price": "6213",
+            "quantity": "-15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478570434",
+          "timestamp": "1796643012",
+          "tradeSequenceNumber": "2482540",
+          "prevTradeSequenceNumberSlot": "478570235",
+          "makerFill": {
+            "price": "6200",
+            "quantity": "-15"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478570566",
+          "timestamp": "1796643040",
+          "tradeSequenceNumber": "2482544",
+          "prevTradeSequenceNumberSlot": "478570489",
+          "makerFill": {
+            "price": "6198",
+            "quantity": "-30"
+          },
+          "maker": "7ATg8PaMMoPSJRpabapG1PAF1wzYtPyiyxoe52nG9mwr"
+        },
+        {
+          "slot": "478575204",
+          "timestamp": "1796644029",
+          "tradeSequenceNumber": "2482578",
+          "prevTradeSequenceNumberSlot": "478575155",
+          "makerFill": {
+            "price": "6185",
+            "quantity": "16"
+          },
+          "maker": "3GfjTaVWEAVEKL9g62zZ2mGL4gYYDEj8njeWWrjGgfN4"
+        },
+        {
+          "slot": "478575204",
+          "timestamp": "1796644029",
+          "tradeSequenceNumber": "2482578",
+          "prevTradeSequenceNumberSlot": "478575155",
+          "makerFill": {
+            "price": "6184",
+            "quantity": "16"
+          },
+          "maker": "97iqSizVsdwn6Y9S3WKRXNRAdEaDLMNHnyHox1o9ks16"
+        },
+        {
+          "slot": "478575717",
+          "timestamp": "1796644136",
+          "tradeSequenceNumber": "2482587",
+          "prevTradeSequenceNumberSlot": "478575695",
+          "makerFill": {
+            "price": "6213",
+            "quantity": "-6"
+          },
+          "maker": "5MiBw6B3tJTSE4zv27s7aZbpSHowpNk2LZ5bP2GezK1s"
+        },
+        {
+          "slot": "478575725",
+          "timestamp": "1796644138",
+          "tradeSequenceNumber": "2482588",
+          "prevTradeSequenceNumberSlot": "478575717",
+          "makerFill": {
+            "price": "6215",
+            "quantity": "-8"
+          },
+          "maker": "97iqSizVsdwn6Y9S3WKRXNRAdEaDLMNHnyHox1o9ks16"
+        },
+        {
+          "slot": "478576716",
+          "timestamp": "1796644350",
+          "tradeSequenceNumber": "2482594",
+          "prevTradeSequenceNumberSlot": "478576547",
+          "makerFill": {
+            "price": "6225",
+            "quantity": "-201"
+          },
+          "maker": "HWKJ4BUy9tn9q2DRacpLPuWNKtudDJHyC79TunVdFa2K"
+        },
+        {
+          "slot": "478579841",
+          "timestamp": "1796645015",
+          "tradeSequenceNumber": "2482619",
+          "prevTradeSequenceNumberSlot": "478579837",
+          "makerFill": {
+            "price": "6184",
+            "quantity": "8"
+          },
+          "maker": "97iqSizVsdwn6Y9S3WKRXNRAdEaDLMNHnyHox1o9ks16"
+        },
+        {
+          "slot": "478579841",
+          "timestamp": "1796645015",
+          "tradeSequenceNumber": "2482619",
+          "prevTradeSequenceNumberSlot": "478579837",
+          "makerFill": {
+            "price": "6182",
+            "quantity": "6"
+          },
+          "maker": "5MiBw6B3tJTSE4zv27s7aZbpSHowpNk2LZ5bP2GezK1s"
+        },
+        {
+          "slot": "478588359",
+          "timestamp": "1796646835",
+          "tradeSequenceNumber": "2482703",
+          "prevTradeSequenceNumberSlot": "478588358",
+          "makerFill": {
+            "price": "6201",
+            "quantity": "-188"
+          },
+          "maker": "HWKJ4BUy9tn9q2DRacpLPuWNKtudDJHyC79TunVdFa2K"
+        },
+        {
+          "slot": "478589705",
+          "timestamp": "1796647123",
+          "tradeSequenceNumber": "2482713",
+          "prevTradeSequenceNumberSlot": "478589686",
+          "makerFill": {
+            "price": "6194",
+            "quantity": "1"
+          },
+          "maker": "pYihYWPQS1Ga5PdWu7RvSKBPx6xG3XWwLjDToCytme9"
+        },
+        {
+          "slot": "478590481",
+          "timestamp": "1796647287",
+          "tradeSequenceNumber": "2482718",
+          "prevTradeSequenceNumberSlot": "478590410",
+          "makerFill": {
+            "price": "6177",
+            "quantity": "151"
+          },
+          "maker": "HWKJ4BUy9tn9q2DRacpLPuWNKtudDJHyC79TunVdFa2K"
+        }
+      ]
+    }
+  }
+}

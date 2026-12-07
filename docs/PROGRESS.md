@@ -1,5 +1,11 @@
 # Progress
 
+## Solana follow-up
+
+The original offline dashboard and CLI remain compatible. The `integration/solana` branch adds public market reads, official SDK instruction building, independent and joint LiteSVM execution, an atomic opening simulation using a real local ALT, and a separately tested React widget. Mainnet writes and production onboarding have not been attempted. [Current evidence](SOLANA_LAB.md)
+
+## Original offline-MVP verification
+
 Verified on December 7, 2026 in Vladivostok time. The submission deadline is December 9 at 07:00 local time. See [contest checks](CONTEST.md).
 
 | Gate | Status | Evidence / next action |

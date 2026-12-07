@@ -26,7 +26,7 @@ The fit for Solana comes from tokenized equities, a lending market and on-chain 
 
 ## Current evidence and roadmap
 
-**End-to-end offline simulation.** Public protocol documentation was reviewed. Protocol instruction building, wallet integration and local/on-chain execution have not been verified. No protocol affiliation or endorsement. Permission and market compatibility checks are the next milestone. Future xBridge ingress would allow eligible xStock transfers to settle on Solana before borrowing. That is a roadmap item.
+**End-to-end offline simulation.** A separate local lab reads public mainnet account state and executes the lending and trading sequence in one LiteSVM with deployed program code and synthetic funding. The atomic opening was simulated using an activated local ALT. Mainnet execution and production wallet onboarding remain outside this build. [Integration evidence](SOLANA_LAB.md) No protocol affiliation or endorsement. Permission and market compatibility checks are the next milestone. Future xBridge ingress would allow eligible xStock transfers to settle on Solana before borrowing. That is a roadmap item.
 
 ## Before submitting
 

@@ -105,6 +105,7 @@ export function App() {
         <div><p className="eyebrow"><Boxes size={16} /> For builders</p>
           <h2>Bring “Trade with Stocks” to your interface.</h2>
           <p>The TypeScript SDK exposes quotes, reviewed workflows, and session reconciliation. The dashboard and CLI example run the same logic with the offline adapter.</p>
+          <a className="button button-outline small" href="./widget.html">Try the widget <ArrowUpRight size={15} /></a>
         </div>
         <div className="code-sample"><span><Terminal size={15} /> TypeScript SDK</span><pre>{'const quote = sdk.getCreditQuote(input)\nconst plan = sdk.prepareTrade(quote)\nawait sdk.execute(plan, confirm)'} </pre><code>npm run example</code></div>
       </section>

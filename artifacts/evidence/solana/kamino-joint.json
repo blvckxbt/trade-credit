@@ -1,0 +1,1385 @@
+{
+  "mode": "Shared LiteSVM; Kamino clone using an explicitly synthetic USDC mint",
+  "rpcHost": "mainnet.helius-rpc.com",
+  "completed": true,
+  "actions": {
+    "depositAndBorrowCandidate": {
+      "bytes": 1219,
+      "keys": 27,
+      "signatures": 1,
+      "fitsPacket": true,
+      "instructionCount": 11,
+      "labels": [
+        "AddComputeBudget[1000000]",
+        "initUserMetadata[Dtm4sosUtmfi1oShhPmA9BK66nyajhtfNYFexuthYLv7]",
+        "InitObligation[E3HKGFky7S7LKfq7DGGWQakmfbJJA8MfFZ4K4ULvY8S2]",
+        "InitObligationForFarm[97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E, E3HKGFky7S7LKfq7DGGWQakmfbJJA8MfFZ4K4ULvY8S2]",
+        "RefreshReserve[UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d]",
+        "RefreshObligation[E3HKGFky7S7LKfq7DGGWQakmfbJJA8MfFZ4K4ULvY8S2]",
+        "depositReserveLiquidityAndObligationCollateralV2",
+        "RefreshReserve[UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d]",
+        "RefreshReserve[97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E]",
+        "RefreshObligation[E3HKGFky7S7LKfq7DGGWQakmfbJJA8MfFZ4K4ULvY8S2]",
+        "borrowObligationLiquidityV2"
+      ],
+      "programs": [
+        "ComputeBudget111111111111111111111111111111",
+        "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+        "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+        "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+        "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+        "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+        "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+        "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+        "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+        "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+        "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD"
+      ]
+    },
+    "deposit": {
+      "bytes": 889,
+      "keys": 20,
+      "signatures": 1,
+      "fitsPacket": true,
+      "instructionCount": 6,
+      "labels": [
+        "AddComputeBudget[1000000]",
+        "initUserMetadata[Dtm4sosUtmfi1oShhPmA9BK66nyajhtfNYFexuthYLv7]",
+        "InitObligation[E3HKGFky7S7LKfq7DGGWQakmfbJJA8MfFZ4K4ULvY8S2]",
+        "RefreshReserve[UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d]",
+        "RefreshObligation[E3HKGFky7S7LKfq7DGGWQakmfbJJA8MfFZ4K4ULvY8S2]",
+        "depositReserveLiquidityAndObligationCollateralV2"
+      ],
+      "programs": [
+        "ComputeBudget111111111111111111111111111111",
+        "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+        "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+        "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+        "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+        "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD"
+      ]
+    },
+    "borrow": {
+      "bytes": 857,
+      "keys": 20,
+      "signatures": 1,
+      "fitsPacket": true,
+      "instructionCount": 6,
+      "labels": [
+        "AddComputeBudget[1000000]",
+        "RefreshReserve[UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d]",
+        "InitObligationForFarm[97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E, E3HKGFky7S7LKfq7DGGWQakmfbJJA8MfFZ4K4ULvY8S2]",
+        "RefreshReserve[97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E]",
+        "RefreshObligation[E3HKGFky7S7LKfq7DGGWQakmfbJJA8MfFZ4K4ULvY8S2]",
+        "borrowObligationLiquidityV2"
+      ],
+      "programs": [
+        "ComputeBudget111111111111111111111111111111",
+        "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+        "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+        "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+        "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+        "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD"
+      ]
+    },
+    "repayAvailableProceeds": {
+      "bytes": 737,
+      "keys": 17,
+      "signatures": 1,
+      "fitsPacket": true,
+      "instructionCount": 5,
+      "labels": [
+        "AddComputeBudget[1000000]",
+        "RefreshReserve[UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d]",
+        "RefreshReserve[97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E]",
+        "RefreshObligation[E3HKGFky7S7LKfq7DGGWQakmfbJJA8MfFZ4K4ULvY8S2]",
+        "repayObligationLiquidityV2(reserve=97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E)(obligation=E3HKGFky7S7LKfq7DGGWQakmfbJJA8MfFZ4K4ULvY8S2)"
+      ],
+      "programs": [
+        "ComputeBudget111111111111111111111111111111",
+        "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+        "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+        "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+        "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD"
+      ]
+    },
+    "repay": {
+      "bytes": 737,
+      "keys": 17,
+      "signatures": 1,
+      "fitsPacket": true,
+      "instructionCount": 5,
+      "labels": [
+        "AddComputeBudget[1000000]",
+        "RefreshReserve[UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d]",
+        "RefreshReserve[97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E]",
+        "RefreshObligation[E3HKGFky7S7LKfq7DGGWQakmfbJJA8MfFZ4K4ULvY8S2]",
+        "repayObligationLiquidityV2(reserve=97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E)(obligation=E3HKGFky7S7LKfq7DGGWQakmfbJJA8MfFZ4K4ULvY8S2)"
+      ],
+      "programs": [
+        "ComputeBudget111111111111111111111111111111",
+        "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+        "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+        "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+        "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD"
+      ]
+    },
+    "withdrawCollateral": {
+      "bytes": 723,
+      "keys": 17,
+      "signatures": 1,
+      "fitsPacket": true,
+      "instructionCount": 4,
+      "labels": [
+        "AddComputeBudget[1000000]",
+        "RefreshReserve[UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d]",
+        "RefreshObligation[E3HKGFky7S7LKfq7DGGWQakmfbJJA8MfFZ4K4ULvY8S2]",
+        "withdrawObligationCollateralAndRedeemReserveCollateralV2"
+      ],
+      "programs": [
+        "ComputeBudget111111111111111111111111111111",
+        "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+        "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+        "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD"
+      ]
+    }
+  },
+  "events": [
+    {
+      "step": "Kamino-only combined alternative",
+      "loadedAtSlot": "478604306",
+      "bytes": 1219,
+      "keys": 27,
+      "result": "simulation passed",
+      "simulation": {
+        "logs": [
+          "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+          "Program ComputeBudget111111111111111111111111111111 success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: InitUserMetadata",
+          "Program 11111111111111111111111111111111 invoke [2]",
+          "Program 11111111111111111111111111111111 success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 8431 of 999850 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: InitObligation",
+          "Program 11111111111111111111111111111111 invoke [2]",
+          "Program 11111111111111111111111111111111 success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 16462 of 991419 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: InitObligationFarmsForReserve",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr invoke [2]",
+          "Program log: Instruction: InitializeUser",
+          "Program 11111111111111111111111111111111 invoke [3]",
+          "Program 11111111111111111111111111111111 success",
+          "Program log: InitializeUser: user 4bwappEbsaJZT8bmeYwJv6eyiTeAXysffeBirfuEhX73 farm 82eHAjSXZEyA3UpBxTjVYXF4QJmAEtLR6kvWXQca7mqd ts 1796650224",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr consumed 35947 of 961362 compute units",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 50633 of 974957 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshReserve",
+          "Program log: Token: SPYx Price: 733.6024",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 24692 of 924324 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshObligation",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 5059 of 899632 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: DepositReserveLiquidityAndObligationCollateralV2",
+          "Program log: DepositReserveLiquidityAndObligationCollateral Reserve UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d amount 100000000",
+          "Program log: pnl: Deposit reserve liquidity 100000000 and obligation collateral 99870728",
+          "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb invoke [2]",
+          "Program log: Instruction: TransferChecked",
+          "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb consumed 3350 of 835325 compute units",
+          "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb success",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 119 of 828927 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 67513 of 894573 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshReserve",
+          "Program log: Token: SPYx Price: 733.6024",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 15034 of 827060 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshReserve",
+          "Program log: Token: USDC Price: 0.9998",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 23792 of 812026 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshObligation",
+          "Program log: Deposit: SPYx amount: 99999999.9502 value: 733.6024",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 18865 of 788234 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: BorrowObligationLiquidityV2",
+          "Program log: borrow_size Exact(10000000)",
+          "Program log: Requested: Exact(10000000), calculated: borrow_amount_f 10000000.0000, receive_amount 10000000",
+          "Program log: Last refreshed borrows (outside elevation group) 5681051505034",
+          "Program log: pnl: Borrow obligation liquidity 10000000 with origination_fee 0",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 105 of 723386 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program log: RefreshObligationFarmsForReserve Debt",
+          "Program log: RefreshObligationFarmsForReserve amount 10000000 slot 478604294",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr invoke [2]",
+          "Program log: Instruction: SetStakeDelegated",
+          "Program log: SetStakeDelegated: prev:0 -> new:10000000 ts:1796650224",
+          "Program log: farm_operations::refresh_global_rewards ts=1796650224",
+          "Program log: time_passed=25238897 reward_type=Proportional cumulative_amt=0 decimal_adjusted_amt=0 oracle_adjusted_amt=0 ",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr consumed 7344 of 715629 compute units",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 62603 of 769369 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success"
+        ],
+        "units": "293234",
+        "error": null
+      },
+      "execution": null,
+      "committedUsdc": "0"
+    },
+    {
+      "step": "cross-program ALT probe",
+      "lookupTable": "7XQ1BqUxACjPQzA6qK7D3qMFTGbcaPtLWhFDBiAWF6DL",
+      "setup": [
+        {
+          "bytes": 252,
+          "keys": 4,
+          "result": "local execution confirmed",
+          "simulation": {
+            "logs": [
+              "Program AddressLookupTab1e1111111111111111111111111 invoke [1]",
+              "Program log: Instruction: CreateLookupTable",
+              "Program 11111111111111111111111111111111 invoke [2]",
+              "Program 11111111111111111111111111111111 success",
+              "Program 11111111111111111111111111111111 invoke [2]",
+              "Program 11111111111111111111111111111111 success",
+              "Program 11111111111111111111111111111111 invoke [2]",
+              "Program 11111111111111111111111111111111 success",
+              "Program AddressLookupTab1e1111111111111111111111111 consumed 10517 of 200000 compute units",
+              "Program AddressLookupTab1e1111111111111111111111111 success"
+            ],
+            "units": "10517",
+            "error": null
+          },
+          "execution": {
+            "logs": [
+              "Program AddressLookupTab1e1111111111111111111111111 invoke [1]",
+              "Program log: Instruction: CreateLookupTable",
+              "Program 11111111111111111111111111111111 invoke [2]",
+              "Program 11111111111111111111111111111111 success",
+              "Program 11111111111111111111111111111111 invoke [2]",
+              "Program 11111111111111111111111111111111 success",
+              "Program 11111111111111111111111111111111 invoke [2]",
+              "Program 11111111111111111111111111111111 success",
+              "Program AddressLookupTab1e1111111111111111111111111 consumed 10517 of 200000 compute units",
+              "Program AddressLookupTab1e1111111111111111111111111 success"
+            ],
+            "units": "10517",
+            "error": null
+          }
+        },
+        {
+          "bytes": 892,
+          "keys": 4,
+          "result": "local execution confirmed",
+          "simulation": {
+            "logs": [
+              "Program AddressLookupTab1e1111111111111111111111111 invoke [1]",
+              "Program log: Instruction: ExtendLookupTable",
+              "Program 11111111111111111111111111111111 invoke [2]",
+              "Program 11111111111111111111111111111111 success",
+              "Program AddressLookupTab1e1111111111111111111111111 consumed 11657 of 200000 compute units",
+              "Program AddressLookupTab1e1111111111111111111111111 success"
+            ],
+            "units": "11657",
+            "error": null
+          },
+          "execution": {
+            "logs": [
+              "Program AddressLookupTab1e1111111111111111111111111 invoke [1]",
+              "Program log: Instruction: ExtendLookupTable",
+              "Program 11111111111111111111111111111111 invoke [2]",
+              "Program 11111111111111111111111111111111 success",
+              "Program AddressLookupTab1e1111111111111111111111111 consumed 11657 of 200000 compute units",
+              "Program AddressLookupTab1e1111111111111111111111111 success"
+            ],
+            "units": "11657",
+            "error": null
+          }
+        },
+        {
+          "bytes": 892,
+          "keys": 4,
+          "result": "local execution confirmed",
+          "simulation": {
+            "logs": [
+              "Program AddressLookupTab1e1111111111111111111111111 invoke [1]",
+              "Program log: Instruction: ExtendLookupTable",
+              "Program 11111111111111111111111111111111 invoke [2]",
+              "Program 11111111111111111111111111111111 success",
+              "Program AddressLookupTab1e1111111111111111111111111 consumed 11658 of 200000 compute units",
+              "Program AddressLookupTab1e1111111111111111111111111 success"
+            ],
+            "units": "11658",
+            "error": null
+          },
+          "execution": {
+            "logs": [
+              "Program AddressLookupTab1e1111111111111111111111111 invoke [1]",
+              "Program log: Instruction: ExtendLookupTable",
+              "Program 11111111111111111111111111111111 invoke [2]",
+              "Program 11111111111111111111111111111111 success",
+              "Program AddressLookupTab1e1111111111111111111111111 consumed 11658 of 200000 compute units",
+              "Program AddressLookupTab1e1111111111111111111111111 success"
+            ],
+            "units": "11658",
+            "error": null
+          }
+        }
+      ],
+      "bytes": 762,
+      "keys": 6,
+      "result": "simulation passed",
+      "simulation": {
+        "logs": [
+          "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+          "Program ComputeBudget111111111111111111111111111111 success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: InitUserMetadata",
+          "Program 11111111111111111111111111111111 invoke [2]",
+          "Program 11111111111111111111111111111111 success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 8431 of 999850 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: InitObligation",
+          "Program 11111111111111111111111111111111 invoke [2]",
+          "Program 11111111111111111111111111111111 success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 16462 of 991419 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: InitObligationFarmsForReserve",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr invoke [2]",
+          "Program log: Instruction: InitializeUser",
+          "Program 11111111111111111111111111111111 invoke [3]",
+          "Program 11111111111111111111111111111111 success",
+          "Program log: InitializeUser: user 4bwappEbsaJZT8bmeYwJv6eyiTeAXysffeBirfuEhX73 farm 82eHAjSXZEyA3UpBxTjVYXF4QJmAEtLR6kvWXQca7mqd ts 1796650224",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr consumed 35947 of 961362 compute units",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 50633 of 974957 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshReserve",
+          "Program log: Token: SPYx Price: 733.6024",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 24692 of 924324 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshObligation",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 5059 of 899632 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: DepositReserveLiquidityAndObligationCollateralV2",
+          "Program log: DepositReserveLiquidityAndObligationCollateral Reserve UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d amount 100000000",
+          "Program log: pnl: Deposit reserve liquidity 100000000 and obligation collateral 99870728",
+          "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb invoke [2]",
+          "Program log: Instruction: TransferChecked",
+          "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb consumed 3350 of 835325 compute units",
+          "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb success",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 119 of 828927 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 67513 of 894573 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshReserve",
+          "Program log: Token: SPYx Price: 733.6024",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 15034 of 827060 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshReserve",
+          "Program log: Token: USDC Price: 0.9998",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 23792 of 812026 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshObligation",
+          "Program log: Deposit: SPYx amount: 99999999.9502 value: 733.6024",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 18865 of 788234 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: BorrowObligationLiquidityV2",
+          "Program log: borrow_size Exact(10000000)",
+          "Program log: Requested: Exact(10000000), calculated: borrow_amount_f 10000000.0000, receive_amount 10000000",
+          "Program log: Last refreshed borrows (outside elevation group) 5681051505034",
+          "Program log: pnl: Borrow obligation liquidity 10000000 with origination_fee 0",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 105 of 723386 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program log: RefreshObligationFarmsForReserve Debt",
+          "Program log: RefreshObligationFarmsForReserve amount 10000000 slot 478604295",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr invoke [2]",
+          "Program log: Instruction: SetStakeDelegated",
+          "Program log: SetStakeDelegated: prev:0 -> new:10000000 ts:1796650224",
+          "Program log: farm_operations::refresh_global_rewards ts=1796650224",
+          "Program log: time_passed=25238897 reward_type=Proportional cumulative_amt=0 decimal_adjusted_amt=0 oracle_adjusted_amt=0 ",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr consumed 7344 of 715629 compute units",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 62603 of 769369 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL invoke [1]",
+          "Program log: CreateIdempotent",
+          "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL consumed 8837 of 706766 compute units",
+          "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL success",
+          "Program EMBERpYNE6ehWmXymZZS2skiFmCa9V5dp14e1iduM5qy invoke [1]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 689171 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 119 of 687838 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program EMBERpYNE6ehWmXymZZS2skiFmCa9V5dp14e1iduM5qy consumed 10225 of 697929 compute units",
+          "Program EMBERpYNE6ehWmXymZZS2skiFmCa9V5dp14e1iduM5qy success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [1]",
+          "Program log: Phoenix Eternal: DepositFunds",
+          "Program log: Transferring 10000000 tokens to global vault",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 682444 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program log: Updating global configuration",
+          "Program log: Deposit completed successfully",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [2]",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 620 of 678900 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [2]",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 466 of 677274 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 11027 of 687704 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [1]",
+          "Program log: Phoenix Eternal: Place Market Order",
+          "Program log: Attempting to add position to trader",
+          "Program log: GHkq1eHeZGi96RmGPZ23e3BDEcdfpPzsPwpYdm17SWgc",
+          "Program log: Successfully added position to selected trader",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [2]",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 620 of 642420 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [2]",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 466 of 640791 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 36588 of 676677 compute units",
+          "Program return: EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih AAAAAAAAAAAAAAAAAAAAAPf4FgAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success"
+        ],
+        "units": "359911",
+        "error": null
+      },
+      "execution": null,
+      "projected": {
+        "usdc": "0",
+        "loanDebts": [
+          "11529215046068469760000000"
+        ],
+        "positionLots": [
+          "1"
+        ]
+      },
+      "committedState": {
+        "spyx": "100000000",
+        "usdc": "0",
+        "deposits": [],
+        "borrows": [],
+        "accounts": {
+          "E3HKGFky7S7LKfq7DGGWQakmfbJJA8MfFZ4K4ULvY8S2": null,
+          "HwUhCxktuPiTXiXEBHXTfGNuc28aVECZDTSs2MgvELMA": {
+            "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "lamports": "1488440",
+            "sha256": "0103ee1d28770599dc320cabd9549de1b6370ae5a90ae277f1ce867786ab3493"
+          },
+          "6taZFvs8r3PFdXpjE5dokPbQpEhsictTzcZvhvLn96p7": {
+            "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+            "lamports": "1488440",
+            "sha256": "2f4d953136658406044ef2aa6658bfa4742c7cba6ab14ae11c76f03bf2150321"
+          },
+          "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d": {
+            "owner": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+            "lamports": "60913920",
+            "sha256": "1c0e56a96a6491bb39ab53954b442461b4e95378b49715854aeb631a38cef2cb"
+          },
+          "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E": {
+            "owner": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+            "lamports": "60913920",
+            "sha256": "45b357bd899b6c931a8a95fa05a36e9a82107be4523a5e38fe7e101e3dbc202c"
+          }
+        }
+      }
+    },
+    {
+      "step": "deposit",
+      "loadedAtSlot": "478604317",
+      "before": {
+        "spyx": "100000000",
+        "usdc": "0",
+        "deposits": [],
+        "borrows": [],
+        "accounts": {
+          "E3HKGFky7S7LKfq7DGGWQakmfbJJA8MfFZ4K4ULvY8S2": null,
+          "HwUhCxktuPiTXiXEBHXTfGNuc28aVECZDTSs2MgvELMA": {
+            "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "lamports": "1488440",
+            "sha256": "0103ee1d28770599dc320cabd9549de1b6370ae5a90ae277f1ce867786ab3493"
+          },
+          "6taZFvs8r3PFdXpjE5dokPbQpEhsictTzcZvhvLn96p7": {
+            "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+            "lamports": "1488440",
+            "sha256": "2f4d953136658406044ef2aa6658bfa4742c7cba6ab14ae11c76f03bf2150321"
+          },
+          "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d": {
+            "owner": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+            "lamports": "60913920",
+            "sha256": "1c0e56a96a6491bb39ab53954b442461b4e95378b49715854aeb631a38cef2cb"
+          },
+          "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E": {
+            "owner": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+            "lamports": "60913920",
+            "sha256": "45b357bd899b6c931a8a95fa05a36e9a82107be4523a5e38fe7e101e3dbc202c"
+          }
+        }
+      },
+      "after": {
+        "spyx": "0",
+        "usdc": "0",
+        "deposits": [
+          {
+            "reserve": "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d",
+            "cTokenAmount": "99870728"
+          }
+        ],
+        "borrows": [],
+        "accounts": {
+          "E3HKGFky7S7LKfq7DGGWQakmfbJJA8MfFZ4K4ULvY8S2": {
+            "owner": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+            "lamports": "17637760",
+            "sha256": "b24e4b7b81b1863d21a99f672826aa119a0c26a5fc2855257231e9af3c47eb2e"
+          },
+          "HwUhCxktuPiTXiXEBHXTfGNuc28aVECZDTSs2MgvELMA": {
+            "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "lamports": "1488440",
+            "sha256": "5a1c52bba2b02f2b9755bf9c3a51be39f5f81467863e905af318fc215f130ba5"
+          },
+          "6taZFvs8r3PFdXpjE5dokPbQpEhsictTzcZvhvLn96p7": {
+            "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+            "lamports": "1488440",
+            "sha256": "2f4d953136658406044ef2aa6658bfa4742c7cba6ab14ae11c76f03bf2150321"
+          },
+          "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d": {
+            "owner": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+            "lamports": "60913920",
+            "sha256": "7c580a968c8f7c056d37afcd1eaeca4eb8856c7e741a146dad0689e9da8689a3"
+          },
+          "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E": {
+            "owner": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+            "lamports": "60913920",
+            "sha256": "45b357bd899b6c931a8a95fa05a36e9a82107be4523a5e38fe7e101e3dbc202c"
+          }
+        }
+      },
+      "bytes": 889,
+      "keys": 20,
+      "result": "local execution confirmed",
+      "simulation": {
+        "logs": [
+          "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+          "Program ComputeBudget111111111111111111111111111111 success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: InitUserMetadata",
+          "Program 11111111111111111111111111111111 invoke [2]",
+          "Program 11111111111111111111111111111111 success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 8431 of 999850 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: InitObligation",
+          "Program 11111111111111111111111111111111 invoke [2]",
+          "Program 11111111111111111111111111111111 success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 16462 of 991419 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshReserve",
+          "Program log: Token: SPYx Price: 733.6024",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 24692 of 974957 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshObligation",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 5059 of 950265 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: DepositReserveLiquidityAndObligationCollateralV2",
+          "Program log: DepositReserveLiquidityAndObligationCollateral Reserve UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d amount 100000000",
+          "Program log: pnl: Deposit reserve liquidity 100000000 and obligation collateral 99870728",
+          "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb invoke [2]",
+          "Program log: Instruction: TransferChecked",
+          "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb consumed 3350 of 885958 compute units",
+          "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb success",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 119 of 879560 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 67513 of 945206 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success"
+        ],
+        "units": "122307",
+        "error": null
+      },
+      "execution": {
+        "logs": [
+          "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+          "Program ComputeBudget111111111111111111111111111111 success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: InitUserMetadata",
+          "Program 11111111111111111111111111111111 invoke [2]",
+          "Program 11111111111111111111111111111111 success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 8431 of 999850 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: InitObligation",
+          "Program 11111111111111111111111111111111 invoke [2]",
+          "Program 11111111111111111111111111111111 success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 16462 of 991419 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshReserve",
+          "Program log: Token: SPYx Price: 733.6024",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 24692 of 974957 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshObligation",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 5059 of 950265 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: DepositReserveLiquidityAndObligationCollateralV2",
+          "Program log: DepositReserveLiquidityAndObligationCollateral Reserve UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d amount 100000000",
+          "Program log: pnl: Deposit reserve liquidity 100000000 and obligation collateral 99870728",
+          "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb invoke [2]",
+          "Program log: Instruction: TransferChecked",
+          "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb consumed 3350 of 885958 compute units",
+          "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb success",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 119 of 879560 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 67513 of 945206 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success"
+        ],
+        "units": "122307",
+        "error": null
+      }
+    },
+    {
+      "step": "borrow",
+      "loadedAtSlot": "478604320",
+      "before": {
+        "spyx": "0",
+        "usdc": "0",
+        "deposits": [
+          {
+            "reserve": "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d",
+            "cTokenAmount": "99870728"
+          }
+        ],
+        "borrows": [],
+        "accounts": {
+          "E3HKGFky7S7LKfq7DGGWQakmfbJJA8MfFZ4K4ULvY8S2": {
+            "owner": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+            "lamports": "17637760",
+            "sha256": "b24e4b7b81b1863d21a99f672826aa119a0c26a5fc2855257231e9af3c47eb2e"
+          },
+          "HwUhCxktuPiTXiXEBHXTfGNuc28aVECZDTSs2MgvELMA": {
+            "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "lamports": "1488440",
+            "sha256": "5a1c52bba2b02f2b9755bf9c3a51be39f5f81467863e905af318fc215f130ba5"
+          },
+          "6taZFvs8r3PFdXpjE5dokPbQpEhsictTzcZvhvLn96p7": {
+            "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+            "lamports": "1488440",
+            "sha256": "2f4d953136658406044ef2aa6658bfa4742c7cba6ab14ae11c76f03bf2150321"
+          },
+          "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d": {
+            "owner": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+            "lamports": "60913920",
+            "sha256": "7c580a968c8f7c056d37afcd1eaeca4eb8856c7e741a146dad0689e9da8689a3"
+          },
+          "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E": {
+            "owner": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+            "lamports": "60913920",
+            "sha256": "45b357bd899b6c931a8a95fa05a36e9a82107be4523a5e38fe7e101e3dbc202c"
+          }
+        }
+      },
+      "after": {
+        "spyx": "0",
+        "usdc": "10000000",
+        "deposits": [
+          {
+            "reserve": "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d",
+            "cTokenAmount": "99870728"
+          }
+        ],
+        "borrows": [
+          {
+            "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+            "borrowedAmountSf": "11529215046068469760000000"
+          }
+        ],
+        "accounts": {
+          "E3HKGFky7S7LKfq7DGGWQakmfbJJA8MfFZ4K4ULvY8S2": {
+            "owner": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+            "lamports": "17637760",
+            "sha256": "45ee79f4ddcc1dcd71a9fde23c191ec7f17bc6e5f11d445319d155e4dcd267a8"
+          },
+          "HwUhCxktuPiTXiXEBHXTfGNuc28aVECZDTSs2MgvELMA": {
+            "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "lamports": "1488440",
+            "sha256": "5a1c52bba2b02f2b9755bf9c3a51be39f5f81467863e905af318fc215f130ba5"
+          },
+          "6taZFvs8r3PFdXpjE5dokPbQpEhsictTzcZvhvLn96p7": {
+            "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+            "lamports": "1488440",
+            "sha256": "a63642a77648d111ece7a9973345549c625f5ae1aedb7363cc1428486e092525"
+          },
+          "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d": {
+            "owner": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+            "lamports": "60913920",
+            "sha256": "2f5eba6d06d5676934a20f68e695065fc9f3bd24655b7c8e7c92b6476bd5e246"
+          },
+          "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E": {
+            "owner": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+            "lamports": "60913920",
+            "sha256": "8f9841b184c7994992ba45a9beb3a98339e07d510496ef951d512d943166c5e6"
+          }
+        }
+      },
+      "bytes": 857,
+      "keys": 20,
+      "result": "local execution confirmed",
+      "simulation": {
+        "logs": [
+          "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+          "Program ComputeBudget111111111111111111111111111111 success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshReserve",
+          "Program log: Token: SPYx Price: 733.6024",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 15034 of 999850 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: InitObligationFarmsForReserve",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr invoke [2]",
+          "Program log: Instruction: InitializeUser",
+          "Program 11111111111111111111111111111111 invoke [3]",
+          "Program 11111111111111111111111111111111 success",
+          "Program log: InitializeUser: user 4bwappEbsaJZT8bmeYwJv6eyiTeAXysffeBirfuEhX73 farm 82eHAjSXZEyA3UpBxTjVYXF4QJmAEtLR6kvWXQca7mqd ts 1796650224",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr consumed 35947 of 971221 compute units",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 50633 of 984816 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshReserve",
+          "Program log: Token: USDC Price: 0.9998",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 23792 of 934183 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshObligation",
+          "Program log: Deposit: SPYx amount: 99999999.9502 value: 733.6024",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 18865 of 910391 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: BorrowObligationLiquidityV2",
+          "Program log: borrow_size Exact(10000000)",
+          "Program log: Requested: Exact(10000000), calculated: borrow_amount_f 10000000.0000, receive_amount 10000000",
+          "Program log: Last refreshed borrows (outside elevation group) 5681051505034",
+          "Program log: pnl: Borrow obligation liquidity 10000000 with origination_fee 0",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 105 of 845791 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program log: RefreshObligationFarmsForReserve Debt",
+          "Program log: RefreshObligationFarmsForReserve amount 10000000 slot 478604295",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr invoke [2]",
+          "Program log: Instruction: SetStakeDelegated",
+          "Program log: SetStakeDelegated: prev:0 -> new:10000000 ts:1796650224",
+          "Program log: farm_operations::refresh_global_rewards ts=1796650224",
+          "Program log: time_passed=25238897 reward_type=Proportional cumulative_amt=0 decimal_adjusted_amt=0 oracle_adjusted_amt=0 ",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr consumed 7344 of 838034 compute units",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 62321 of 891526 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success"
+        ],
+        "units": "170795",
+        "error": null
+      },
+      "execution": {
+        "logs": [
+          "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+          "Program ComputeBudget111111111111111111111111111111 success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshReserve",
+          "Program log: Token: SPYx Price: 733.6024",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 15034 of 999850 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: InitObligationFarmsForReserve",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr invoke [2]",
+          "Program log: Instruction: InitializeUser",
+          "Program 11111111111111111111111111111111 invoke [3]",
+          "Program 11111111111111111111111111111111 success",
+          "Program log: InitializeUser: user 4bwappEbsaJZT8bmeYwJv6eyiTeAXysffeBirfuEhX73 farm 82eHAjSXZEyA3UpBxTjVYXF4QJmAEtLR6kvWXQca7mqd ts 1796650224",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr consumed 35947 of 971221 compute units",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 50633 of 984816 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshReserve",
+          "Program log: Token: USDC Price: 0.9998",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 23792 of 934183 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshObligation",
+          "Program log: Deposit: SPYx amount: 99999999.9502 value: 733.6024",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 18865 of 910391 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: BorrowObligationLiquidityV2",
+          "Program log: borrow_size Exact(10000000)",
+          "Program log: Requested: Exact(10000000), calculated: borrow_amount_f 10000000.0000, receive_amount 10000000",
+          "Program log: Last refreshed borrows (outside elevation group) 5681051505034",
+          "Program log: pnl: Borrow obligation liquidity 10000000 with origination_fee 0",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 105 of 845791 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program log: RefreshObligationFarmsForReserve Debt",
+          "Program log: RefreshObligationFarmsForReserve amount 10000000 slot 478604295",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr invoke [2]",
+          "Program log: Instruction: SetStakeDelegated",
+          "Program log: SetStakeDelegated: prev:0 -> new:10000000 ts:1796650224",
+          "Program log: farm_operations::refresh_global_rewards ts=1796650224",
+          "Program log: time_passed=25238897 reward_type=Proportional cumulative_amt=0 decimal_adjusted_amt=0 oracle_adjusted_amt=0 ",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr consumed 7344 of 838034 compute units",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 62321 of 891526 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success"
+        ],
+        "units": "170795",
+        "error": null
+      }
+    },
+    {
+      "step": "repayAvailableProceeds",
+      "loadedAtSlot": "478604322",
+      "before": {
+        "spyx": "0",
+        "usdc": "9988949",
+        "deposits": [
+          {
+            "reserve": "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d",
+            "cTokenAmount": "99870728"
+          }
+        ],
+        "borrows": [
+          {
+            "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+            "borrowedAmountSf": "11529215046068469760000000"
+          }
+        ],
+        "accounts": {
+          "E3HKGFky7S7LKfq7DGGWQakmfbJJA8MfFZ4K4ULvY8S2": {
+            "owner": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+            "lamports": "17637760",
+            "sha256": "45ee79f4ddcc1dcd71a9fde23c191ec7f17bc6e5f11d445319d155e4dcd267a8"
+          },
+          "HwUhCxktuPiTXiXEBHXTfGNuc28aVECZDTSs2MgvELMA": {
+            "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "lamports": "1488440",
+            "sha256": "5a1c52bba2b02f2b9755bf9c3a51be39f5f81467863e905af318fc215f130ba5"
+          },
+          "6taZFvs8r3PFdXpjE5dokPbQpEhsictTzcZvhvLn96p7": {
+            "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+            "lamports": "1488440",
+            "sha256": "f49d45c2b168f0c05b1ac207f58e3ee1386952e0bd0fb743512898da7f52f664"
+          },
+          "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d": {
+            "owner": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+            "lamports": "60913920",
+            "sha256": "2f5eba6d06d5676934a20f68e695065fc9f3bd24655b7c8e7c92b6476bd5e246"
+          },
+          "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E": {
+            "owner": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+            "lamports": "60913920",
+            "sha256": "8f9841b184c7994992ba45a9beb3a98339e07d510496ef951d512d943166c5e6"
+          }
+        }
+      },
+      "after": {
+        "spyx": "0",
+        "usdc": "0",
+        "deposits": [
+          {
+            "reserve": "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d",
+            "cTokenAmount": "99870728"
+          }
+        ],
+        "borrows": [
+          {
+            "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+            "borrowedAmountSf": "12740935547410265931776"
+          }
+        ],
+        "accounts": {
+          "E3HKGFky7S7LKfq7DGGWQakmfbJJA8MfFZ4K4ULvY8S2": {
+            "owner": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+            "lamports": "17637760",
+            "sha256": "8d4b01b9555e673898dfe1e00524c1814580fe99a1b2b51bb259be630a8dc972"
+          },
+          "HwUhCxktuPiTXiXEBHXTfGNuc28aVECZDTSs2MgvELMA": {
+            "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "lamports": "1488440",
+            "sha256": "5a1c52bba2b02f2b9755bf9c3a51be39f5f81467863e905af318fc215f130ba5"
+          },
+          "6taZFvs8r3PFdXpjE5dokPbQpEhsictTzcZvhvLn96p7": {
+            "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+            "lamports": "1488440",
+            "sha256": "2f4d953136658406044ef2aa6658bfa4742c7cba6ab14ae11c76f03bf2150321"
+          },
+          "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d": {
+            "owner": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+            "lamports": "60913920",
+            "sha256": "fbaaf75d2025920261d381d7a79ce29825aca1284998ea78793c70e30af53e8f"
+          },
+          "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E": {
+            "owner": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+            "lamports": "60913920",
+            "sha256": "4a3ec42d146eaa2a07efe9c50c0fc804c0f594142a4b8fcf7a8a8c88c9fbfc5e"
+          }
+        }
+      },
+      "bytes": 737,
+      "keys": 17,
+      "result": "local execution confirmed",
+      "simulation": {
+        "logs": [
+          "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+          "Program ComputeBudget111111111111111111111111111111 success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshReserve",
+          "Program log: Token: SPYx Price: 733.6024",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 15034 of 999850 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshReserve",
+          "Program log: Token: USDC Price: 0.9998",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 14147 of 984816 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshObligation",
+          "Program log: Borrow: USDC amount: 10000000.0000 value: 9.9983 value_bf: 9.9983",
+          "Program log: Deposit: SPYx amount: 99999999.9502 value: 733.6024",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 28074 of 970669 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RepayObligationLiquidityV2",
+          "Program log: Last refreshed borrows (outside elevation group) 5681061505034",
+          "Program log: pnl: Repaying obligation liquidity 9988949 liquidity_amount 9988949",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 105 of 904780 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program log: RefreshObligationFarmsForReserve Debt",
+          "Program log: RefreshObligationFarmsForReserve amount 11051 slot 478604446",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr invoke [2]",
+          "Program log: Instruction: SetStakeDelegated",
+          "Program log: SetStakeDelegated: prev:10000000 -> new:11051 ts:1796650224",
+          "Program log: farm_operations::refresh_global_rewards ts=1796650224",
+          "Program log: time_passed=25238897 reward_type=Proportional cumulative_amt=0 decimal_adjusted_amt=0 oracle_adjusted_amt=0 ",
+          "Program log: farm_operations::user_refresh_reward reward_index 0 Global stake 5673224721726 User stake 10000000 prev_reward_tally 14761127849274970000000 rpt 1476112784927497",
+          "Program log: farm_operations::user_refresh_reward reward 0, new_reward_tally (scaled) 14761127849274970000000",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr consumed 12800 of 897013 compute units",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 59742 of 942595 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success"
+        ],
+        "units": "117147",
+        "error": null
+      },
+      "execution": {
+        "logs": [
+          "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+          "Program ComputeBudget111111111111111111111111111111 success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshReserve",
+          "Program log: Token: SPYx Price: 733.6024",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 15034 of 999850 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshReserve",
+          "Program log: Token: USDC Price: 0.9998",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 14147 of 984816 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshObligation",
+          "Program log: Borrow: USDC amount: 10000000.0000 value: 9.9983 value_bf: 9.9983",
+          "Program log: Deposit: SPYx amount: 99999999.9502 value: 733.6024",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 28074 of 970669 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RepayObligationLiquidityV2",
+          "Program log: Last refreshed borrows (outside elevation group) 5681061505034",
+          "Program log: pnl: Repaying obligation liquidity 9988949 liquidity_amount 9988949",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 105 of 904780 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program log: RefreshObligationFarmsForReserve Debt",
+          "Program log: RefreshObligationFarmsForReserve amount 11051 slot 478604446",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr invoke [2]",
+          "Program log: Instruction: SetStakeDelegated",
+          "Program log: SetStakeDelegated: prev:10000000 -> new:11051 ts:1796650224",
+          "Program log: farm_operations::refresh_global_rewards ts=1796650224",
+          "Program log: time_passed=25238897 reward_type=Proportional cumulative_amt=0 decimal_adjusted_amt=0 oracle_adjusted_amt=0 ",
+          "Program log: farm_operations::user_refresh_reward reward_index 0 Global stake 5673224721726 User stake 10000000 prev_reward_tally 14761127849274970000000 rpt 1476112784927497",
+          "Program log: farm_operations::user_refresh_reward reward 0, new_reward_tally (scaled) 14761127849274970000000",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr consumed 12800 of 897013 compute units",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 59742 of 942595 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success"
+        ],
+        "units": "117147",
+        "error": null
+      }
+    },
+    {
+      "step": "residual debt",
+      "amount": "11052",
+      "collateralStillPledged": true
+    },
+    {
+      "step": "local repayment top-up",
+      "amount": "11053",
+      "note": "Explicit synthetic wallet funding, not trade proceeds."
+    },
+    {
+      "step": "repay",
+      "loadedAtSlot": "478604323",
+      "before": {
+        "spyx": "0",
+        "usdc": "11053",
+        "deposits": [
+          {
+            "reserve": "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d",
+            "cTokenAmount": "99870728"
+          }
+        ],
+        "borrows": [
+          {
+            "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+            "borrowedAmountSf": "12740935547410265931776"
+          }
+        ],
+        "accounts": {
+          "E3HKGFky7S7LKfq7DGGWQakmfbJJA8MfFZ4K4ULvY8S2": {
+            "owner": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+            "lamports": "17637760",
+            "sha256": "8d4b01b9555e673898dfe1e00524c1814580fe99a1b2b51bb259be630a8dc972"
+          },
+          "HwUhCxktuPiTXiXEBHXTfGNuc28aVECZDTSs2MgvELMA": {
+            "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "lamports": "1488440",
+            "sha256": "5a1c52bba2b02f2b9755bf9c3a51be39f5f81467863e905af318fc215f130ba5"
+          },
+          "6taZFvs8r3PFdXpjE5dokPbQpEhsictTzcZvhvLn96p7": {
+            "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+            "lamports": "1488440",
+            "sha256": "e157227a9f384df6e745072a67b1241fc43d228842ddab1366717b1ea3735818"
+          },
+          "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d": {
+            "owner": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+            "lamports": "60913920",
+            "sha256": "fbaaf75d2025920261d381d7a79ce29825aca1284998ea78793c70e30af53e8f"
+          },
+          "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E": {
+            "owner": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+            "lamports": "60913920",
+            "sha256": "4a3ec42d146eaa2a07efe9c50c0fc804c0f594142a4b8fcf7a8a8c88c9fbfc5e"
+          }
+        }
+      },
+      "after": {
+        "spyx": "0",
+        "usdc": "2",
+        "deposits": [
+          {
+            "reserve": "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d",
+            "cTokenAmount": "99870728"
+          }
+        ],
+        "borrows": [],
+        "accounts": {
+          "E3HKGFky7S7LKfq7DGGWQakmfbJJA8MfFZ4K4ULvY8S2": {
+            "owner": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+            "lamports": "17637760",
+            "sha256": "95c8cb809563421287b0576a55bc454dd827cd5caed1c396a2158678367866ca"
+          },
+          "HwUhCxktuPiTXiXEBHXTfGNuc28aVECZDTSs2MgvELMA": {
+            "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "lamports": "1488440",
+            "sha256": "5a1c52bba2b02f2b9755bf9c3a51be39f5f81467863e905af318fc215f130ba5"
+          },
+          "6taZFvs8r3PFdXpjE5dokPbQpEhsictTzcZvhvLn96p7": {
+            "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+            "lamports": "1488440",
+            "sha256": "ec683611a04e29cfcc1f75ed20462aa37045dbb34bd917a12ea34ac763df78c5"
+          },
+          "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d": {
+            "owner": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+            "lamports": "60913920",
+            "sha256": "fbaaf75d2025920261d381d7a79ce29825aca1284998ea78793c70e30af53e8f"
+          },
+          "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E": {
+            "owner": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+            "lamports": "60913920",
+            "sha256": "fe49967556e166f35795290030dde03a9bde404c80f61cae371d3572d8eb5306"
+          }
+        }
+      },
+      "bytes": 737,
+      "keys": 17,
+      "result": "local execution confirmed",
+      "simulation": {
+        "logs": [
+          "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+          "Program ComputeBudget111111111111111111111111111111 success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshReserve",
+          "Program log: Token: SPYx Price: 733.6024",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 15034 of 999850 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshReserve",
+          "Program log: Token: USDC Price: 0.9998",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 14147 of 984816 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshObligation",
+          "Program log: Borrow: USDC amount: 11051.0000 value: 0.0110 value_bf: 0.0110",
+          "Program log: Deposit: SPYx amount: 99999999.9502 value: 733.6024",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 27979 of 970669 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RepayObligationLiquidityV2",
+          "Program log: Last refreshed borrows (outside elevation group) 5681051516085",
+          "Program log: pnl: Repaying obligation liquidity 11051 liquidity_amount 18446744073709551615",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 105 of 908151 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program log: RefreshObligationFarmsForReserve Debt",
+          "Program log: Obligation has no borrows",
+          "Program log: RefreshObligationFarmsForReserve amount 0 slot 478604446",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr invoke [2]",
+          "Program log: Instruction: SetStakeDelegated",
+          "Program log: SetStakeDelegated: prev:11051 -> new:0 ts:1796650224",
+          "Program log: farm_operations::refresh_global_rewards ts=1796650224",
+          "Program log: time_passed=25238897 reward_type=Proportional cumulative_amt=0 decimal_adjusted_amt=0 oracle_adjusted_amt=0 ",
+          "Program log: farm_operations::user_refresh_reward reward_index 0 Global stake 5673214732777 User stake 11051 prev_reward_tally 16312522386233769347 rpt 1476112784927497",
+          "Program log: farm_operations::user_refresh_reward reward 0, new_reward_tally (scaled) 16312522386233769347",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr consumed 12668 of 899559 compute units",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 57159 of 942690 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success"
+        ],
+        "units": "114469",
+        "error": null
+      },
+      "execution": {
+        "logs": [
+          "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+          "Program ComputeBudget111111111111111111111111111111 success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshReserve",
+          "Program log: Token: SPYx Price: 733.6024",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 15034 of 999850 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshReserve",
+          "Program log: Token: USDC Price: 0.9998",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 14147 of 984816 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshObligation",
+          "Program log: Borrow: USDC amount: 11051.0000 value: 0.0110 value_bf: 0.0110",
+          "Program log: Deposit: SPYx amount: 99999999.9502 value: 733.6024",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 27979 of 970669 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RepayObligationLiquidityV2",
+          "Program log: Last refreshed borrows (outside elevation group) 5681051516085",
+          "Program log: pnl: Repaying obligation liquidity 11051 liquidity_amount 18446744073709551615",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 105 of 908151 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program log: RefreshObligationFarmsForReserve Debt",
+          "Program log: Obligation has no borrows",
+          "Program log: RefreshObligationFarmsForReserve amount 0 slot 478604446",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr invoke [2]",
+          "Program log: Instruction: SetStakeDelegated",
+          "Program log: SetStakeDelegated: prev:11051 -> new:0 ts:1796650224",
+          "Program log: farm_operations::refresh_global_rewards ts=1796650224",
+          "Program log: time_passed=25238897 reward_type=Proportional cumulative_amt=0 decimal_adjusted_amt=0 oracle_adjusted_amt=0 ",
+          "Program log: farm_operations::user_refresh_reward reward_index 0 Global stake 5673214732777 User stake 11051 prev_reward_tally 16312522386233769347 rpt 1476112784927497",
+          "Program log: farm_operations::user_refresh_reward reward 0, new_reward_tally (scaled) 16312522386233769347",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr consumed 12668 of 899559 compute units",
+          "Program FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 57159 of 942690 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success"
+        ],
+        "units": "114469",
+        "error": null
+      }
+    },
+    {
+      "step": "withdrawCollateral",
+      "loadedAtSlot": "478604324",
+      "before": {
+        "spyx": "0",
+        "usdc": "2",
+        "deposits": [
+          {
+            "reserve": "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d",
+            "cTokenAmount": "99870728"
+          }
+        ],
+        "borrows": [],
+        "accounts": {
+          "E3HKGFky7S7LKfq7DGGWQakmfbJJA8MfFZ4K4ULvY8S2": {
+            "owner": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+            "lamports": "17637760",
+            "sha256": "95c8cb809563421287b0576a55bc454dd827cd5caed1c396a2158678367866ca"
+          },
+          "HwUhCxktuPiTXiXEBHXTfGNuc28aVECZDTSs2MgvELMA": {
+            "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "lamports": "1488440",
+            "sha256": "5a1c52bba2b02f2b9755bf9c3a51be39f5f81467863e905af318fc215f130ba5"
+          },
+          "6taZFvs8r3PFdXpjE5dokPbQpEhsictTzcZvhvLn96p7": {
+            "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+            "lamports": "1488440",
+            "sha256": "ec683611a04e29cfcc1f75ed20462aa37045dbb34bd917a12ea34ac763df78c5"
+          },
+          "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d": {
+            "owner": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+            "lamports": "60913920",
+            "sha256": "fbaaf75d2025920261d381d7a79ce29825aca1284998ea78793c70e30af53e8f"
+          },
+          "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E": {
+            "owner": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+            "lamports": "60913920",
+            "sha256": "fe49967556e166f35795290030dde03a9bde404c80f61cae371d3572d8eb5306"
+          }
+        }
+      },
+      "after": {
+        "spyx": "99999999",
+        "usdc": "2",
+        "deposits": [],
+        "borrows": [],
+        "accounts": {
+          "E3HKGFky7S7LKfq7DGGWQakmfbJJA8MfFZ4K4ULvY8S2": null,
+          "HwUhCxktuPiTXiXEBHXTfGNuc28aVECZDTSs2MgvELMA": {
+            "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "lamports": "1488440",
+            "sha256": "6360a03e2aac9145f4d7bcde711274b2a9897ede3a7dd81329363d35ad8eab8e"
+          },
+          "6taZFvs8r3PFdXpjE5dokPbQpEhsictTzcZvhvLn96p7": {
+            "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+            "lamports": "1488440",
+            "sha256": "ec683611a04e29cfcc1f75ed20462aa37045dbb34bd917a12ea34ac763df78c5"
+          },
+          "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d": {
+            "owner": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+            "lamports": "60913920",
+            "sha256": "31b7a1ddcb54b28a4ee8da91cae0023938e853f165ac26f5a3aa52def4946f92"
+          },
+          "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E": {
+            "owner": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+            "lamports": "60913920",
+            "sha256": "fe49967556e166f35795290030dde03a9bde404c80f61cae371d3572d8eb5306"
+          }
+        }
+      },
+      "bytes": 723,
+      "keys": 17,
+      "result": "local execution confirmed",
+      "simulation": {
+        "logs": [
+          "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+          "Program ComputeBudget111111111111111111111111111111 success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshReserve",
+          "Program log: Token: SPYx Price: 733.6024",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 15034 of 999850 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshObligation",
+          "Program log: Deposit: SPYx amount: 99999999.9502 value: 733.6024",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 18865 of 984816 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: WithdrawObligationCollateralAndRedeemReserveCollateralV2",
+          "Program log: pnl: Withdraw obligation collateral 99870728 and redeem reserve collateral 99999999",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 123 of 925194 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb invoke [2]",
+          "Program log: Instruction: TransferChecked",
+          "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb consumed 3350 of 921523 compute units",
+          "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb success",
+          "Program log: Closing account",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 50625 of 965951 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success"
+        ],
+        "units": "84674",
+        "error": null
+      },
+      "execution": {
+        "logs": [
+          "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+          "Program ComputeBudget111111111111111111111111111111 success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshReserve",
+          "Program log: Token: SPYx Price: 733.6024",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 15034 of 999850 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: RefreshObligation",
+          "Program log: Deposit: SPYx amount: 99999999.9502 value: 733.6024",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 18865 of 984816 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD invoke [1]",
+          "Program log: Instruction: WithdrawObligationCollateralAndRedeemReserveCollateralV2",
+          "Program log: pnl: Withdraw obligation collateral 99870728 and redeem reserve collateral 99999999",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 123 of 925194 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb invoke [2]",
+          "Program log: Instruction: TransferChecked",
+          "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb consumed 3350 of 921523 compute units",
+          "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb success",
+          "Program log: Closing account",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD consumed 50625 of 965951 compute units",
+          "Program KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD success"
+        ],
+        "units": "84674",
+        "error": null
+      }
+    },
+    {
+      "step": "collateral release reconciliation",
+      "depositRaw": "100000000",
+      "withdrawnRaw": "99999999",
+      "roundingDeltaRaw": "1"
+    }
+  ]
+}
