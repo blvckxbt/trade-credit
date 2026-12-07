@@ -28,9 +28,17 @@ function fixtureIx(ix: FixtureInstruction, replace: Map<string, Address>) {
     keys: ix.accounts.map(meta => ({ pubkey: new PublicKey(replace.get(meta.pubkey) ?? meta.pubkey), isWritable: meta.isWritable, isSigner: meta.isSigner })) })
 }
 
+export interface JointPhoenix {
+  traderAddress: Address
+  opening: (amount: bigint) => TransactionInstruction[]
+  close: TransactionInstruction
+  withdraw: (amount: bigint) => TransactionInstruction[]
+  availableAt: () => bigint
+  settle: (borrowed: bigint, opened?: boolean) => void
+}
+
 export async function phoenixLocal(output: string, connectLoan?: (
-  simulation: LiteSVM, signer: Keypair, trade: (borrowed: bigint) => void,
-  atomicTrade: (amount: bigint) => { instructions: TransactionInstruction[]; traderAddress: Address },
+  simulation: LiteSVM, signer: Keypair, phoenix: JointPhoenix,
 ) => Promise<boolean>, fixtureClock?: { slot: bigint; blockTime: bigint }) {
   const events: unknown[] = []
   const actions: Record<string, unknown> = {}
@@ -141,34 +149,42 @@ export async function phoenixLocal(output: string, connectLoan?: (
       }, { tickSize: market.tickSizeInQuoteLotsPerBaseLot, baseLotsDecimals: market.baseLotDecimals })
       return fromKit(buildPlaceMarketOrderIxResolved({ exchange, market: marketContext, trader, orderPacket }))
     }
-    function trade(amount: bigint) {
-      if (connectLoan) {
-        const base = getState()
-        if (base.collateralQuoteLots !== 0n || base.positions.length || base.usdc !== amount) {
-          throw new Error('Joint fixture trader may fund margin only with confirmed borrowed USDC.')
+    const baseUnits = connectLoan ? '0.01' : '1.00'
+    const open = order(Side.Bid, baseUnits, false)
+    const close = order(Side.Ask, baseUnits, true)
+    const deposit = (amount: bigint) => buildDepositIxsResolved({ exchange, trader, amount }).instructions.map(fromKit)
+    const withdraw = (amount: bigint) => buildWithdrawIxsResolved({ exchange, trader, amount }).instructions.map(fromKit)
+    function availableAt() {
+      const account = simulation.getAccount(exchange.globalConfigurationAddress)
+      if (!account.exists) throw new Error('Missing fixture exchange configuration.')
+      const configuration = decodeGlobalConfiguration(account.data)
+      return getTrader().lastDepositSlot + configuration.depositCooldownPeriodInSlots + 1n
+    }
+    function trade(amount: bigint, opened = false) {
+      const base = getState()
+      if (connectLoan && !opened && (base.collateralQuoteLots !== 0n || base.positions.length || base.usdc !== amount)) {
+        throw new Error('Joint fixture trader may fund margin only with confirmed borrowed USDC.')
+      }
+      if (!opened) {
+        const crossStage = [ComputeBudgetProgram.setComputeUnitLimit({ units: 1_400_000 }), ...deposit(amount), open]
+        const combined = transact(simulation, crossStage, signingKey, [signingKey], 'simulate')
+        events.push({ step: 'Phoenix-only deposit and open', ...combined })
+        const beforeRollback = getState()
+        const impossibleTransfer = SystemProgram.transfer({ fromPubkey: signingKey.publicKey, toPubkey: payer.publicKey,
+          lamports: (simulation.getBalance(trader.authority) ?? 0n) + 1_000_000_000n })
+        const rollback = transact(simulation, [...crossStage, impossibleTransfer],
+          signingKey, [signingKey], 'check-rollback')
+        const afterRollback = getState()
+        if (rollback.result !== 'expected local failure' ||
+            !rollback.execution?.logs.some(line => line.includes('insufficient lamports')) ||
+            pretty(beforeRollback) !== pretty(afterRollback)) {
+          throw new Error('Rollback did not preserve the position and token accounts.')
         }
+        events.push({ step: 'Phoenix rollback on later instruction error', before: beforeRollback, after: afterRollback, ...rollback })
       }
-      const deposit = buildDepositIxsResolved({ exchange, trader, amount }).instructions.map(fromKit)
-      const baseUnits = connectLoan ? '0.01' : '1.00'
-      const open = order(Side.Bid, baseUnits, false)
-      const close = order(Side.Ask, baseUnits, true)
-      const crossStage = [ComputeBudgetProgram.setComputeUnitLimit({ units: 1_400_000 }), ...deposit, open]
-      const combined = transact(simulation, crossStage, signingKey, [signingKey], 'simulate')
-      events.push({ step: 'Phoenix-only deposit and open', ...combined })
-      const beforeRollback = getState()
-      const impossibleTransfer = SystemProgram.transfer({ fromPubkey: signingKey.publicKey, toPubkey: payer.publicKey,
-        lamports: (simulation.getBalance(trader.authority) ?? 0n) + 1_000_000_000n })
-      const rollback = transact(simulation, [...crossStage, impossibleTransfer],
-        signingKey, [signingKey], 'check-rollback')
-      const afterRollback = getState()
-      if (rollback.result !== 'expected local failure' ||
-          !rollback.execution?.logs.some(line => line.includes('insufficient lamports')) ||
-          pretty(beforeRollback) !== pretty(afterRollback)) {
-        throw new Error('Rollback did not preserve the position and token accounts.')
-      }
-      events.push({ step: 'Phoenix rollback on later instruction error', before: beforeRollback, after: afterRollback, ...rollback })
-      const startingCollateral = getState().collateralQuoteLots
-      const stages = [['deposit', deposit], ['open', [open]], ['closeReduceOnly', [close]]] as const
+      const startingCollateral = connectLoan ? 0n : base.collateralQuoteLots
+      const stages = opened ? [['closeReduceOnly', [close]]] as const :
+        [['deposit', deposit(amount)], ['open', [open]], ['closeReduceOnly', [close]]] as const
       function runStage(label: string, instructions: TransactionInstruction[]) {
         const { message, ...details } = inspectV0(instructions, signingKey.publicKey)
         actions[label] = { ...details, instructionCount: message.compiledInstructions.length,
@@ -192,27 +208,21 @@ export async function phoenixLocal(output: string, connectLoan?: (
       const before = getState()
       const withdrawable = before.collateralQuoteLots - startingCollateral
       if (before.positions.length || withdrawable <= 0n) throw new Error('No confirmed session-only proceeds to withdraw.')
-      const configurationAccount = simulation.getAccount(exchange.globalConfigurationAddress)
-      if (!configurationAccount.exists) throw new Error('Missing fixture exchange configuration.')
-      const configuration = decodeGlobalConfiguration(configurationAccount.data)
-      const cooldown = configuration.depositCooldownPeriodInSlots
-      const nextSlot = getTrader().lastDepositSlot + cooldown + 1n
+      const nextSlot = availableAt()
       if (simulation.getClock().slot < nextSlot) {
-        events.push({ step: 'withdrawal cooldown', slots: cooldown, fromSlot: simulation.getClock().slot, toSlot: nextSlot })
+        events.push({ step: 'withdrawal cooldown', fromSlot: simulation.getClock().slot, toSlot: nextSlot })
         simulation.warpToSlot(nextSlot)
       }
-      const withdraw = buildWithdrawIxsResolved({ exchange, trader, amount: withdrawable }).instructions.map(fromKit)
-      const withdrawn = runStage('withdraw', withdraw)
+      const withdrawn = runStage('withdraw', withdraw(withdrawable))
       if (withdrawn.collateralQuoteLots !== startingCollateral || withdrawn.usdc - before.usdc !== withdrawable) {
         throw new Error('Withdrawal did not preserve the unrelated fixture margin.')
       }
     }
     if (connectLoan) {
-      if (!await connectLoan(simulation, signingKey, trade, amount => ({
-        instructions: [...buildDepositIxsResolved({ exchange, trader, amount }).instructions.map(fromKit),
-          order(Side.Bid, '0.01', false)],
-        traderAddress: trader.traderAccount,
-      }))) throw new Error('Shared Kamino settlement did not complete.')
+      if (!await connectLoan(simulation, signingKey, {
+        opening: amount => [...deposit(amount), open],
+        close, withdraw, availableAt, settle: trade, traderAddress: trader.traderAccount,
+      })) throw new Error('Shared Kamino settlement did not complete.')
     } else trade(100_000_000n)
     completed = true
   } catch (error) {

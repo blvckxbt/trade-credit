@@ -1,14 +1,14 @@
 import { createRoot } from 'react-dom/client'
 import { createDemo } from '../integrations/demo/index.ts'
 import { CreditWidget } from './CreditWidget.tsx'
-import market from '../../artifacts/evidence/solana/helius-markets.json'
+import market from './market-snapshot.json'
 import '../styles.css'
 
 const { sdk } = createDemo()
-createRoot(document.getElementById('widget-root')!).render(<main className="shell dashboard">
+createRoot(document.getElementById('widget-root')!).render(<main className="shell dashboard widget-page">
   <div className="dashboard-heading">
     <div><p className="eyebrow">Independent consumer</p><h1>Trade Credit SDK</h1>
-      <p>Embeddable React example with its own local SDK session.</p></div>
+      <p>Embeddable React widget with its own simulated session.</p></div>
     <a className="button button-outline" href="./index.html#app">Dashboard</a>
   </div>
   <div className="dashboard-grid">

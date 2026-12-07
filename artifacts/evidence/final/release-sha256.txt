@@ -1,0 +1,11 @@
+
+> trade-credit@0.1.0 verify:release
+> node scripts/verify-release.mjs
+
+b70a563d0288f91fd319753c8ff9bdcda0ddf2864a975c1b17b136df9f5df7e7  dist/assets/index-Bc377oiM.js
+af2bd38cea0b400bcdf9c61670ad8deb9ad18cc8a77a2189e62a223245690b9c  dist/assets/styles-CFStRcGJ.css
+9eab7d143d1cf892ab2244b3ac26c4e32105ad68f386841b20779ce67631621d  dist/assets/styles-JcWkpp5x.js
+a5fe73997ee38cd5b41148202d961ed11d8506912f8923d8e543afc290396db7  dist/assets/widget-DhupcOwW.js
+e37069626582ab2aaf5cdce50593cc928e48353cb7dece6264dd4c4768ed47e7  dist/index.html
+925ac24336b944cbd4e52c0ffa10f241f342ea1f9524bf947b46c50a4cd212ca  dist/widget.html
+Release contains only static demo assets. Secret, wallet/RPC and CSP checks passed.

@@ -6,7 +6,15 @@ A self-custody trader who wants to fund a perp from tokenized equities has to ma
 
 This is a **Solana hackathon prototype**. The project currently runs as an end-to-end **offline simulation** with original fixtures. The separate Solana lab executes the intended Kamino lending and Phoenix perps path locally with deployed program code and synthetic balances. The project has no new lending pool, exchange or custody system. It has no affiliation with either protocol.
 
-![Trade Credit dashboard](artifacts/screenshots/02-dashboard-desktop.png)
+[Open the public demo](https://trade-credit-solana.blithe-melon-7722.chatgpt.site/) · [Open the standalone widget](https://trade-credit-solana.blithe-melon-7722.chatgpt.site/widget)
+
+![Trade Credit dashboard](artifacts/evidence/final/screens/02-dashboard-desktop.png)
+
+## What the proof established
+
+Kamino and Phoenix committed the joint opening in a single 762-byte transaction inside LiteSVM. A later Phoenix instruction failure rolled back both legs. Close & Repay remains sequential in the demo workflow. A fixed partial repayment fit an atomic simulation after cooldown, while full repayment from the tested trade proceeds failed.
+
+The browser is an offline simulation. The Solana lab executes deployed programs locally with synthetic funds. The mainnet component reads public market data. [Competition trace and replay commands](docs/COMPETITION.md) · [Dependency audit](docs/AUDIT.md) · [Submission brief](docs/SUBMISSION.md)
 
 ## Run
 
@@ -19,7 +27,9 @@ npm run typecheck
 npm run lint
 npm test
 npm run example
+npm run pack:sdk
 npm run build
+npm run verify:release
 npm run demo        # http://127.0.0.1:4173
 ```
 

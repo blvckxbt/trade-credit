@@ -1,0 +1,18 @@
+
+> trade-credit@0.1.0 test:e2e
+> playwright test
+
+
+Running 7 tests using 1 worker
+
+(node:24424) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/release.spec.ts:3:1 › both production pages disclose demo mode and deny network connections (2.4s)
+  ✓  2 tests/e2e/release.spec.ts:23:1 › landing and widget fit a 320 pixel viewport (368ms)
+  ✓  3 tests/e2e/widget.spec.ts:3:1 › independent widget runs with its own SDK session (597ms)
+  ✓  4 tests/e2e/workflow.spec.ts:14:1 › 1440 desktop profit, repayment and explicit release (524ms)
+  ✓  5 tests/e2e/workflow.spec.ts:30:1 › 390 mobile loss runs offline and preserves collateral until manual repayment (503ms)
+  ✓  6 tests/e2e/workflow.spec.ts:57:1 › reload reconciles unknown borrow before resumption (452ms)
+  ✓  7 tests/e2e/workflow.spec.ts:74:1 › blocks over-limit margin, cancels by keyboard and unwinds no fill (457ms)
+
+  7 passed (10.0s)

@@ -35,3 +35,12 @@ console.log(ledger.repaid, ledger.debt, ledger.payout)
 The repo also exposes `CreditWidget` from `src/widget/CreditWidget.tsx`. Create a host-owned SDK session and pass it with `<CreditWidget sdk={sdk} />`. The independent page at `/widget.html` runs the full simulated lifecycle. Its mainnet data display uses captured public market metadata. The widget has no RPC credential or signer.
 
 The SDK exports `nextSolanaAction` for lab workflows that have already reconciled balances and account ownership. The helper chooses the next safe sequential action using confirmed debt, session proceeds and observed position lots. It cannot broadcast transactions. The verified joint implementation calls it before repayment and collateral release. [Integration lab](SOLANA_LAB.md)
+
+
+## Install without this repository
+
+`npm run pack:sdk` makes `artifacts/release/trade-credit-sdk-0.1.0.tgz`. Install the tarball from another project, import the core from `trade-credit-sdk`, or import the optional fixtures from `trade-credit-sdk/demo`. The archive contains ESM and TypeScript declarations. The pack script verifies a separate empty consumer using the tarball with no dashboard imports or dependencies. The package is private and can be distributed as a file.
+
+```sh
+npm install ./trade-credit-sdk-0.1.0.tgz
+```

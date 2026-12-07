@@ -15,7 +15,9 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "example": "node --disable-warning=ExperimentalWarning --experimental-strip-types examples/dex-integration/demo.ts",
-    "capture": "node scripts/capture.mjs"
+    "capture": "node scripts/capture.mjs",
+    "verify:release": "node scripts/verify-release.mjs",
+    "pack:sdk": "node scripts/pack-sdk.mjs"
   },
   "dependencies": {
     "lucide-react": "1.52.0",

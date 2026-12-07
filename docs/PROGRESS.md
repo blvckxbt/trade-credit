@@ -1,5 +1,9 @@
 # Progress
 
+## Competition release
+
+Atomic opening committed in LiteSVM. Rollback preserved both ledger states, and atomic settlement was evaluated before and after the withdrawal cooldown. The independent SDK package and browser release passed verification. The [competition evidence](COMPETITION.md) records current results.
+
 ## Solana follow-up
 
 The original offline dashboard and CLI remain compatible. The `integration/solana` branch adds public market reads, official SDK instruction building, independent and joint LiteSVM execution, an atomic opening simulation using a real local ALT, and a separately tested React widget. Mainnet writes and production onboarding have not been attempted. [Current evidence](SOLANA_LAB.md)

@@ -1,0 +1,12 @@
+{
+  "kamino": {
+    "maxLtvPct": 73,
+    "liquidationLtvPct": 75,
+    "borrowAprPct": 6.079616766728122,
+    "reserveSnapshotSlot": "478600110"
+  },
+  "phoenix": {
+    "onchainSymbol": "SOL",
+    "assetMapSlot": "478600111"
+  }
+}

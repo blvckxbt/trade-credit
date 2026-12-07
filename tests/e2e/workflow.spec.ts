@@ -27,12 +27,12 @@ test('1440 desktop profit, repayment and explicit release', async ({ page }) => 
   await expect(page.getByTestId('pledged-collateral')).toHaveText('0.00 SPYx')
 })
 
-test('390 mobile loss runs offline and preserves collateral until manual repayment', async ({ page, context }) => {
+test('390 mobile loss runs offline and preserves collateral until manual repayment', async ({ page, context, baseURL }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   const requests: string[] = []
   await page.route('**/*', route => {
     const url = new URL(route.request().url())
-    if (url.hostname === '127.0.0.1') return route.continue()
+    if (url.origin === new URL(baseURL ?? 'http://127.0.0.1:4173').origin) return route.continue()
     requests.push(url.href)
     return route.abort()
   })

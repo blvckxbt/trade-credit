@@ -10,3 +10,5 @@ test-results/
 artifacts/trade-credit-demo.zip
 
 .program-cache/
+
+artifacts/release/

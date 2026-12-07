@@ -1,5 +1,7 @@
 # Solana integration lab
 
+For the executed atomic opening, cross-protocol rollback, settlement evaluation and updated audit, see the [competition evidence](COMPETITION.md).
+
 The app and the independently embedded React widget keep their demo controls and synthetic balances. A separate Node package prepares real instructions with the official Kamino Lend and Phoenix Rise SDKs, reads mainnet through Solana RPC and executes locally in LiteSVM. No RPC method can simulate, sign or broadcast a mainnet transaction through this package. The RPC transport permits account reads and ledger metadata only. Local transactions use a generated test signer or documented public fixture signers.
 
 ## Reproduce

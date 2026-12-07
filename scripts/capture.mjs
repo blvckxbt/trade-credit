@@ -3,7 +3,7 @@ import { chromium } from '@playwright/test'
 
 const base = process.env.TRADE_CREDIT_URL ?? 'http://127.0.0.1:4173'
 const browser = await chromium.launch({ executablePath: process.env.TRADE_CREDIT_CHROME })
-const folder = 'artifacts/screenshots'
+const folder = process.env.TRADE_CREDIT_SCREENSHOTS ?? 'artifacts/screenshots'
 await mkdir(folder, { recursive: true })
 
 try {

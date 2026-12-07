@@ -1,0 +1,5 @@
+
+> joint
+> node --disable-warning=ExperimentalWarning --experimental-strip-types joint.mts ../../artifacts/evidence/final --execute-opening
+
+Atomic opening and sequential settlement executed in LiteSVM.
