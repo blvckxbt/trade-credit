@@ -1,0 +1,63 @@
+# Trade Credit
+
+**Use tokenized stocks as collateral to access perpetual markets without selling them upfront.**
+
+A self-custody trader who wants to fund a perp from tokenized equities has to manage the loan, the margin account and repayment across venues. Trade Credit shows the full workflow with one session: pledge SPYx, borrow USDC, trade a SOL perpetual, and repay from the actual proceeds. Debt and margin stay visible independently.
+
+This is a **Solana hackathon prototype**. The project currently runs as an end-to-end **offline simulation** with original fixtures. The intended venue path is Kamino lending and Phoenix perpetuals. The project has no new lending pool, exchange or custody system. It has no affiliation with either protocol.
+
+![Trade Credit dashboard](artifacts/screenshots/02-dashboard-desktop.png)
+
+## Run
+
+Use Node 22.12+ or 24, and the locked npm dependencies.
+
+```sh
+npm ci
+npm run dev         # http://127.0.0.1:5173
+npm run typecheck
+npm run lint
+npm test
+npm run example
+npm run build
+npm run demo        # http://127.0.0.1:4173
+```
+
+For browser verification run `npx playwright install chromium`, then `npm run test:e2e` after building. You can point `TRADE_CREDIT_CHROME` to an installed Chromium executable. See [static deployment instructions](docs/DEPLOY.md).
+
+## Try a trade
+
+Launch the demo. Review a $1,000 loan against $5,000 of SPYx, then confirm a $2,000 SOL-PERP long at 2×. Close and repay. Switch scenarios using **Reset demo** and the **Scenario lab**.
+
+| Scenario | Available USDC | Repaid | Remaining debt | USDC returned |
+| --- | ---: | ---: | ---: | ---: |
+| Profit +$200 | 1,200 | 1,005 | 0 | 195 |
+| Loss −$300 | 700 | 700 | 305 | 0 |
+| No fill | 1,000 | 1,000 | 5 | 0 |
+
+Release the collateral after full repayment, or apply demo wallet USDC to the residual debt. For recovery, try **Borrow confirmation times out**, refresh the page, then **Reconcile session**. It restores confirmed actions without repeating the loan.
+
+## How it works
+
+```mermaid
+flowchart LR
+  UI[React dashboard] --> SDK[Trade Credit TypeScript SDK]
+  CLI[Independent CLI consumer] --> SDK
+  SDK --> QA[Quote and isolation checks]
+  SDK --> Steps[Reviewed sequential workflow]
+  QA --> Demo[Offline lending and perps models]
+  Steps --> Demo
+  Demo --> Ledger[Confirmed synthetic ledger]
+  Ledger --> SDK
+```
+
+The [SDK](docs/SDK.md) exposes quote, open and close plans, status and reconciliation. The dashboard and [standalone consumer](examples/dex-integration/demo.ts) use the same SDK. Run `npm run example` to reproduce profit and loss through the public module. [Verification logs](artifacts/evidence/verification.txt)
+
+## Integration and limits
+
+- **DEMO** supports one synthetic SPYx/USDC/SOL-PERP session, long and short at 1× or 2×, fill and settlement failures, and explicit recovery.
+- **LOCAL INTEGRATION / LIVE READ ONLY** are unavailable. Program instruction construction, protocol account state, wallet onboarding, atomicity and real execution have not been verified. See the [integration matrix](docs/INTEGRATION.md).
+- **Cross-chain ingress** is a [roadmap item](docs/CROSS_CHAIN.md). An eligible xBridge transfer would settle on Solana before borrowing.
+- Collateral and perp margin face separate liquidation conditions. The loan can survive a loss of all trading margin. The demo models simplified rates, price bounds and P&L, and uses zero fees and funding. This prototype is unaudited. See [risk model](docs/RISK.md).
+
+[Kamino lending SDK](https://github.com/Kamino-Finance/klend-sdk) · [Phoenix Perps SDK](https://github.com/Ellipsis-Labs/rise-public) · [SPYx issuer](https://assets.backed.fi/products/sp500-xstock) · [Solana hackathon](https://hackathons.solana.com/hackathons/perps-and-prediction-markets)

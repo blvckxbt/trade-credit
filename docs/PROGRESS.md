@@ -1,0 +1,40 @@
+# Progress
+
+Verified on December 7, 2026 in Vladivostok time. The submission deadline is December 9 at 07:00 local time. See [contest checks](CONTEST.md).
+
+| Gate | Status | Evidence / next action |
+| --- | --- | --- |
+| P0 Sources and environment | PARTIAL | Deadline, public signup instructions, sources and actual SDK release manifests verified. The submission form requires login. Protocol access and organizer eligibility are unconfirmed. |
+| P1 Technical spike | BLOCKED | Level D. Published types and candidate lending path verified statically. SDK builders, account snapshots, isolated onboarding, joint/local transactions and atomicity are blocked on permission and compatible fixtures. [Integration matrix](INTEGRATION.md) · [SDK package observations](../artifacts/evidence/sdk-packages.txt) |
+| P2 Risk engine | PASS | Demo quote gates, bigint base units, amount and price bounds, scope checks, confirmed repayment and liquidation scenarios. See unit test results below. |
+| P3 Demo adapter | PASS | Deterministic profit, loss, no/partial fill and interrupted/unknown workflow. Replay after reload and no duplicate borrow are tested. |
+| P3A SDK | PASS | React app and independent CLI run the same SDK against synthetic adapters. `npm run example` asserts both settlement outcomes. [SDK documentation](SDK.md) |
+| P3B Cross-chain | TODO | Optional work deferred. [Roadmap](CROSS_CHAIN.md) |
+| P4 UI | PASS | English landing, dashboard, review dialog, mobile result, scenario controls, risk notices, journal and builder notes. Tested at desktop 1440 and mobile 390. [Screenshots](../artifacts/screenshots/) |
+| P5 Quality | PARTIAL | Typecheck, lint, 24 unit and 4 browser tests, build and npm audit passed. Provider instruction/account validation remains unavailable under P1. CI is configured locally and has no hosted run. |
+| P6 Handoff build | PASS | Static handoff verified. Preview returned HTTP 200 on loopback. Portable `dist` archive verified. Public deployment requires authorization. [Instructions](DEPLOY.md) · [dist checks](../artifacts/evidence/dist-check.txt) |
+| P7 Submission package | PARTIAL | English pitch, 85–90s demo script, screenshots, architecture diagram and logs prepared. A public entry link, eligibility confirmation and the authenticated form are owner actions. [Pitch](SUBMISSION.md) · [Script](DEMO_SCRIPT.md) |
+| P8 Acceptance | PARTIAL | Clean install, dev tooling, build, profit/loss, offline mobile and recovery verified. Real integration and the live submission are outstanding. [Full local verification](../artifacts/evidence/verification.txt) |
+
+## Reproduce
+
+```sh
+npm ci
+npm run typecheck
+npm run lint
+npm test
+npm run example
+npm run build
+npm run test:e2e
+npm audit
+```
+
+Local acceptance used Node 22.23.5 and npm 10.9.9. `npm ci` was run with the populated offline cache. Browser tests used local Chrome and required local loopback access. The mobile loss path ran with external requests blocked and the browser explicitly offline after page load. [Audit output](../artifacts/evidence/npm-audit.json)
+
+The initial cached toolchain audit reported 16 advisories. Vite, Vitest, ESLint, TypeScript tooling and cross-spawn were updated, and the final full npm audit returned zero findings. Vite emits a non-blocking client directive warning from lucide-react. Static checks found no common private key patterns, provider API keys or production RPC endpoints in the output.
+
+## Before the deadline
+
+- Confirm applicant eligibility, payout conditions and whether the organizer will accept the current evidence level. Confirm protocol permission separately before entering either service.
+- Choose one actual entry link, such as a hosted demo, repo or demo video. The offline archive and recording script are ready. The owner authorizes publication.
+- Register, sign in, check any form-only requirements and submit under the main track. The public deadline is December 8, 21:00 UTC.

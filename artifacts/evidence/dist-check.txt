@@ -1,0 +1,12 @@
+Production artifact checks
+No common private keys, provider API keys, or live RPC endpoints matched in dist.
+dist/assets/index-CDPrkgHO.css
+dist/assets/index-Vi78wuqF.js
+dist/index.html
+Archive:  artifacts/trade-credit-demo.zip
+    testing: dist/                    OK
+    testing: dist/index.html          OK
+    testing: dist/assets/             OK
+    testing: dist/assets/index-CDPrkgHO.css   OK
+    testing: dist/assets/index-Vi78wuqF.js   OK
+No errors detected in compressed data of artifacts/trade-credit-demo.zip.

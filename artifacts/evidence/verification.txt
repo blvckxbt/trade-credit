@@ -1,0 +1,89 @@
+v22.23.5
+10.9.9
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 154 packages in 2s
+
+48 packages are looking for funding
+  run `npm fund` for details
+
+> trade-credit@0.1.0 typecheck
+> tsc --noEmit
+
+
+> trade-credit@0.1.0 lint
+> eslint .
+
+
+> trade-credit@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <workspace>/trade-credit
+
+
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+   Start at  22:56:01
+   Duration  154ms (transform 68%, tests 16%, import 13%, worker 3%)
+
+
+> trade-credit@0.1.0 example
+> node --disable-warning=ExperimentalWarning --experimental-strip-types examples/dex-integration/demo.ts
+
+DEMO profit: repaid 1005 USDC · debt 0 USDC · payout 195 USDC
+DEMO loss: repaid 700 USDC · debt 305 USDC · payout 0 USDC
+
+> trade-credit@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 1902 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.62 kB │ gzip:  0.37 kB
+dist/assets/index-CDPrkgHO.css   16.51 kB │ gzip:  4.55 kB
+dist/assets/index-Vi78wuqF.js   269.06 kB │ gzip: 83.67 kB
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/lucide-react/dist/esm/context.mjs" may not be preserved when bundling.
+   ╭─[ node_modules/lucide-react/dist/esm/context.mjs:2:1 ]
+   │
+ 2 │ "use client";
+   │ ──────┬──────
+   │       ╰──────── module level directive may not be preserved
+   │
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/lucide-react/dist/esm/Icon.mjs" may not be preserved when bundling.
+   ╭─[ node_modules/lucide-react/dist/esm/Icon.mjs:2:1 ]
+   │
+ 2 │ "use client";
+   │ ──────┬──────
+   │       ╰──────── module level directive may not be preserved
+   │
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+✓ built in 615ms
+
+> trade-credit@0.1.0 test:e2e
+> playwright test
+
+
+Running 4 tests using 1 worker
+
+(node:9899) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/workflow.spec.ts:14:1 › 1440 desktop profit, repayment and explicit release (1.8s)
+  ✓  2 tests/e2e/workflow.spec.ts:30:1 › 390 mobile loss runs offline and preserves collateral until manual repayment (1.6s)
+  ✓  3 tests/e2e/workflow.spec.ts:57:1 › reload reconciles unknown borrow before resumption (585ms)
+  ✓  4 tests/e2e/workflow.spec.ts:74:1 › blocks over-limit margin, cancels by keyboard and unwinds no fill (513ms)
+
+  4 passed (6.7s)
+
+> trade-credit@0.1.0 capture
+> node scripts/capture.mjs
+
+Preview HTTP 200
