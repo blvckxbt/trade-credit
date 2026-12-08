@@ -21,7 +21,12 @@ export function App() {
   const [workspace, setWorkspace] = useState<WorkspaceMode>(window.location.hash === '#wallet' ? 'wallet' : 'demo')
   const walletState = useWalletPortfolio()
   const isApp = route === '#app' || route === '#wallet'
-  const headerBadge = !isApp || workspace === 'demo' ? 'DEMO' : workspace === 'sandbox' ? 'SANDBOX · LITESVM' : 'LIVE · READ ONLY'
+  const isLabMode = import.meta.env.DEV && import.meta.env.MODE === 'lab'
+  const headerBadge = !isApp || workspace === 'demo'
+    ? 'DEMO'
+    : workspace === 'sandbox'
+      ? (isLabMode ? 'SANDBOX · LITESVM' : 'PROOF · LITESVM')
+      : 'LIVE · READ ONLY'
   useEffect(() => {
     const navigate = () => {
       const next = window.location.hash

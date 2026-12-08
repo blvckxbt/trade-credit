@@ -5,8 +5,12 @@ import { join } from 'node:path'
 
 const files = (await readdir('dist', { recursive: true, withFileTypes: true }))
   .filter(entry => entry.isFile()).map(entry => join(entry.parentPath, entry.name)).sort()
-const trace = 'dist/evidence/litesvm-run.json'
-for (const file of ['dist/index.html', 'dist/widget.html', 'dist/evidence.html', trace]) {
+const pinnedTraces = {
+  'dist/evidence/litesvm-run.json': '4f3777456b01348e59b4761a5e239f17ef15f18c14d03eb4c3a3ee081b5088a9',
+  'dist/evidence/profit-litesvm.json': '197384b68fca8c9c226d18eb17aa70c59e83c00494104583cb098d5d4d57a7be',
+  'dist/evidence/loss-regression-litesvm.json': '4b081a2a239e596123dd9abc91c91535d96263bc3c1ed162e398bb6e48152ab4',
+}
+for (const file of ['dist/index.html', 'dist/widget.html', 'dist/evidence.html', ...Object.keys(pinnedTraces)]) {
   assert.ok(files.includes(file), 'Missing public file: ' + file)
 }
 const forbidden = {
@@ -14,18 +18,19 @@ const forbidden = {
   'signing, RPC hosts and local lab': /sendRawTransaction|signAndSendTransaction|(?:solana:)?signTransaction|signMessage|simulateTransaction|signAllTransactions|requestAirdrop|mainnet\.helius-rpc\.com|api\.mainnet\.solana\.com|\/api\/local-(?:lab|sandbox)|getTokenAccountsByOwner/i,
 }
 for (const file of files) {
-  assert.match(file, /^dist\/(?:index\.html|widget\.html|evidence\.html|evidence\/litesvm-run\.json|assets\/[A-Za-z0-9_-]+\.(?:css|js))$/,
+  assert.match(file, /^dist\/(?:index\.html|widget\.html|evidence\.html|evidence\/(?:litesvm-run|profit-litesvm|loss-regression-litesvm)\.json|assets\/[A-Za-z0-9_-]+\.(?:css|js))$/,
     'Unexpected release asset')
   const bytes = await readFile(file)
   const contents = bytes.toString('utf8')
   const hash = createHash('sha256').update(bytes).digest('hex')
+  const expectedHash = pinnedTraces[file]
   for (const [label, pattern] of Object.entries(forbidden)) {
-    if (file === trace && label === 'signing, RPC hosts and local lab') continue
+    if (expectedHash && label === 'signing, RPC hosts and local lab') continue
     assert.ok(!pattern.test(contents), label + ' detected in ' + file)
   }
-  if (file === trace) {
-    assert.equal(hash, '4f3777456b01348e59b4761a5e239f17ef15f18c14d03eb4c3a3ee081b5088a9',
-      'The downloadable public trace changed after review.')
+  if (expectedHash) {
+    assert.equal(hash, expectedHash,
+      'The downloadable public trace changed after review: ' + file)
   }
   if (file.endsWith('.html')) {
     const policy = file.endsWith('/index.html') ? "connect-src 'self'" : "connect-src 'none'"

@@ -12,6 +12,7 @@ import { minimumDemoMargin, parseUsdc, spyx, stepLabels } from './sdk/index.ts'
 import type { CreditQuote, Ledger, Outcome, Side, Leverage, WorkflowPlan } from './sdk/index.ts'
 import { WalletPanel } from './wallet/WalletPanel.tsx'
 import type { WalletPortfolioState } from './wallet/WalletPanel.tsx'
+import { LiteSvmProofPanel } from './LiteSvmProofPanel.tsx'
 
 export type WorkspaceMode = 'demo' | 'sandbox' | 'wallet'
 
@@ -197,18 +198,20 @@ export function Dashboard({
     <div className="dashboard-heading">
       <div><p className="eyebrow"><Activity size={15} /> Trade workspace</p><h1>Overview</h1>
         <p>{workspace === 'sandbox'
-          ? 'Execute real Kamino and Phoenix programs in an isolated local LiteSVM VM with test funds.'
+          ? sandboxAvailable
+            ? 'Execute real Kamino and Phoenix programs in an isolated local LiteSVM VM with test funds.'
+            : 'Verified Kamino Lend and Phoenix Rise bytecode execution proofs from isolated local LiteSVM runs.'
           : workspace === 'wallet'
             ? 'Inspect real xStocks held at your Solana mainnet address and their collateral availability (read only).'
             : 'Simulated SPYx collateral lending and SOL perpetual trading. Switch to Live Wallet to inspect real mainnet xStocks.'}</p></div>
-      <span className="chip"><span className="status-dot" /> {workspace === 'sandbox' ? 'Local LiteSVM Sandbox' : workspace === 'wallet' ? 'Mainnet Read Only' : 'Simulated Demo Mode'}</span>
+      <span className="chip"><span className="status-dot" /> {workspace === 'sandbox' ? (sandboxAvailable ? 'Local LiteSVM Sandbox' : 'LiteSVM Proof · Read Only') : workspace === 'wallet' ? 'Mainnet Read Only' : 'Simulated Demo Mode'}</span>
     </div>
 
-    <div className={'segments mode-switcher' + (sandboxAvailable ? ' tabs-3' : '')} role="group" aria-label="Workspace execution mode">
+    <div className="segments mode-switcher tabs-3" role="group" aria-label="Workspace execution mode">
       <button type="button" className={workspace === 'demo' ? 'selected long' : ''} aria-pressed={workspace === 'demo'}
         onClick={() => onWorkspaceChange?.('demo')}>Demo Mode (Simulated)</button>
-      {sandboxAvailable && <button type="button" className={workspace === 'sandbox' ? 'selected long' : ''} aria-pressed={workspace === 'sandbox'}
-        onClick={() => onWorkspaceChange?.('sandbox')}>Sandbox Trading (Local LiteSVM)</button>}
+      <button type="button" className={workspace === 'sandbox' ? 'selected long' : ''} aria-pressed={workspace === 'sandbox'}
+        onClick={() => onWorkspaceChange?.('sandbox')}>{sandboxAvailable ? 'Sandbox Trading (Local LiteSVM)' : 'LiteSVM Proof'}</button>
       <button type="button" className={workspace === 'wallet' ? 'selected long' : ''} aria-pressed={workspace === 'wallet'}
         onClick={() => onWorkspaceChange?.('wallet')}>Live Wallet (Read Only)</button>
     </div>
@@ -220,8 +223,10 @@ export function Dashboard({
       </div>
     )}
 
-    {workspace === 'sandbox' && SandboxPanel ? (
-      <Suspense fallback={<p className="panel-note">Loading Local LiteSVM Sandbox...</p>}><SandboxPanel /></Suspense>
+    {workspace === 'sandbox' ? (
+      SandboxPanel
+        ? <Suspense fallback={<p className="panel-note">Loading Local LiteSVM Sandbox...</p>}><SandboxPanel /></Suspense>
+        : <LiteSvmProofPanel />
     ) : workspace === 'wallet' ? (
       <WalletPanel state={walletState} />
     ) : <>
