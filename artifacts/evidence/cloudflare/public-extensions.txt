@@ -1,0 +1,3 @@
+Phantom detected and opened its real extension flow on https://trade-credit.pages.dev/wallet (/onboarding.html).
+Solflare detected on HTTPS. Connect activated its real extension page /wallet.html.
+No real account authorization performed. Wallet API uses a separate verified public address.

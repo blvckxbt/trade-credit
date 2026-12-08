@@ -1,5 +1,9 @@
 # Progress
 
+## Cloudflare Pages production
+
+Cloudflare Pages serves the full interface, the reviewed evidence trace and one read-only wallet function. The Helius credential is an encrypted production binding. The production API verified finalized SPYx holdings, and the published evidence matched the reviewed SHA-256. The local execution endpoint stays outside the deployment. [Production](https://trade-credit.pages.dev/) · [HTTPS route and RPC verification](../artifacts/evidence/cloudflare/public-http.txt) · [Deployment](DEPLOY.md)
+
 ## Final publication package
 
 Technical Evidence presents the confirmed opening, rollback and sequential settlement and links to the reviewed JSON. The local tests cover the four pages and download integrity. The final Vercel build has four static pages and one read-only balance function. The local execution endpoint stays on localhost. Official Phantom 26.45.0 and Solflare 2.44.2 registered through Wallet Standard in clean Chromium profiles on localhost. Wallet approval on the public Vercel domain still requires an active deployment. [Recorded trace](../public/evidence/litesvm-run.json) · [Video script](DEMO_SCRIPT.md)

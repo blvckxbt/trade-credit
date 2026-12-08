@@ -14,3 +14,5 @@ artifacts/trade-credit-demo.zip
 artifacts/release/
 artifacts/evidence/local-ui/
 .vercel/
+.wrangler/
+.dev.vars*

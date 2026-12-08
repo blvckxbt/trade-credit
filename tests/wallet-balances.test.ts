@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { isPublicKey, parseXStocks, walletBalances } from '../server/wallet-balances.ts'
+import { onRequest as pagesWalletBalances } from '../functions/api/wallet-balances.ts'
 
 const address = '11111111111111111111111111111111'
 const token2022 = 'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb'
@@ -85,5 +86,43 @@ describe('read-only Solana portfolio', () => {
     const failure = await walletBalances(request(), endpoint)
     expect(failure.status).toBe(502)
     expect(await failure.text()).not.toContain('server-test-marker')
+  })
+
+  it('requires a Pages secret and keeps invalid requests away from RPC', async () => {
+    const rpc = vi.fn()
+    vi.stubGlobal('fetch', rpc)
+    expect((await pagesWalletBalances({ request: request(), env: {} })).status).toBe(503)
+    expect((await pagesWalletBalances({ request: request(undefined, 'POST'), env: {} })).status).toBe(405)
+    expect((await pagesWalletBalances({ request: request('address=invalid'), env: { HELIUS_API_KEY: 'test-binding' } })).status).toBe(400)
+    expect(rpc).not.toHaveBeenCalled()
+  })
+
+  it('uses the Pages binding only for the fixed Helius host and read operations', async () => {
+    const binding = 'test-binding'
+    const rpc = vi.fn()
+      .mockResolvedValueOnce(Response.json({ result: mainnet }))
+      .mockResolvedValueOnce(Response.json({ result: { context: { slot: 123 }, value: [] } }))
+    vi.stubGlobal('fetch', rpc)
+    const response = await pagesWalletBalances({ request: request(), env: { HELIUS_API_KEY: binding } })
+    expect(response.status).toBe(200)
+    expect(await response.text()).not.toContain(binding)
+    const calls = rpc.mock.calls.map(([url, options]) => ({
+      host: url.hostname, key: url.searchParams.get('api-key'), method: JSON.parse(options.body).method,
+    }))
+    expect(calls).toEqual([
+      { host: 'mainnet.helius-rpc.com', key: binding, method: 'getGenesisHash' },
+      { host: 'mainnet.helius-rpc.com', key: binding, method: 'getTokenAccountsByOwner' },
+    ])
+  })
+
+  it('does not forward the Helius request across redirects', async () => {
+    const rpc = vi.fn().mockResolvedValue(new Response(null, {
+      status: 302, headers: { location: 'https://other.example/' },
+    }))
+    vi.stubGlobal('fetch', rpc)
+    const response = await pagesWalletBalances({ request: request(), env: { HELIUS_API_KEY: 'test-binding' } })
+    expect(response.status).toBe(502)
+    expect(rpc).toHaveBeenCalledTimes(1)
+    expect(rpc.mock.calls[0][1].redirect).toBe('manual')
   })
 })

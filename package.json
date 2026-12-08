@@ -10,6 +10,7 @@
     "dev": "vite --host 127.0.0.1",
     "dev:lab": "vite --host 127.0.0.1 --strictPort --mode lab",
     "build": "tsc --noEmit && vite build",
+    "build:pages": "npm run build && npm run verify:release && node scripts/stage-pages.mjs",
     "demo": "vite preview --host 127.0.0.1",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",

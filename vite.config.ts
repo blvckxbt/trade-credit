@@ -18,7 +18,7 @@ function browserBoundary(): Plugin {
       for (const chunk of Object.values(bundle)) {
         if (chunk.type !== 'chunk') continue
         for (const id of Object.keys(chunk.modules)) {
-          if (/\/(scripts\/solana|src\/lab|server|api)\//.test(id) && !id.includes('/node_modules/')) {
+          if (/\/(scripts\/solana|src\/lab|server|api|functions)\//.test(id) && !id.includes('/node_modules/')) {
             this.error('Server or local lab module in browser build: ' + id)
           }
           const parts = id.split('/node_modules/').at(-1)?.split('/')

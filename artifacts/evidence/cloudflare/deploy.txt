@@ -1,0 +1,15 @@
+
+ ⛅️ wrangler 4.171.1
+────────────────────
+✨ Compiled Worker successfully
+Uploading... (0/14)
+Uploading... (4/14)
+Uploading... (9/14)
+Uploading... (14/14)
+✨ Success! Uploaded 14 files (3.15 sec)
+
+✨ Uploading _headers
+✨ Uploading Functions bundle
+✨ Uploading _routes.json
+🌎 Deploying...
+✨ Deployment complete! Take a peek over at https://0097fe4d.trade-credit.pages.dev

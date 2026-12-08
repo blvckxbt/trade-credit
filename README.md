@@ -6,7 +6,7 @@ A self-custody trader who wants to fund a perp from tokenized equities has to ma
 
 This is a **Solana hackathon prototype**. Demo Mode runs the trading workflow with synthetic balances. Wallet connects Phantom and Solflare to read actual xStocks from mainnet. The local browser lab executes the fixed Kamino and Phoenix workflow in LiteSVM with deployed program code and synthetic balances. The project has no affiliation with either protocol.
 
-[Open the public demo](https://trade-credit-solana.blithe-melon-7722.chatgpt.site/) · [Open the standalone widget](https://trade-credit-solana.blithe-melon-7722.chatgpt.site/widget)
+[Open Demo Mode](https://trade-credit.pages.dev/#app) · [Live Wallet](https://trade-credit.pages.dev/wallet) · [Standalone widget](https://trade-credit.pages.dev/widget) · [Technical Evidence](https://trade-credit.pages.dev/evidence)
 
 ![Trade Credit dashboard](artifacts/evidence/final/screens/02-dashboard-desktop.png)
 

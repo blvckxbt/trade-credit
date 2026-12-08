@@ -93,7 +93,7 @@ async function rpcRead(endpoint: URL, method: ReadMethod, params: unknown[], sig
   const response = await fetch(endpoint, {
     method: 'POST', headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
-    signal, redirect: 'error',
+    signal, redirect: 'manual',
   })
   if (!response.ok) throw new Error('Solana RPC request failed.')
   const { result, error } = await response.json() as { result?: unknown; error?: unknown }
@@ -102,10 +102,12 @@ async function rpcRead(endpoint: URL, method: ReadMethod, params: unknown[], sig
 }
 
 function json(value: unknown, status = 200, headers?: Record<string, string>) {
-  return Response.json(value, { status, headers: { 'cache-control': 'no-store', ...headers } })
+  return Response.json(value, { status, headers: {
+    'cache-control': 'no-store', 'referrer-policy': 'no-referrer', 'x-content-type-options': 'nosniff', ...headers,
+  } })
 }
 
-export async function walletBalances(request: Request, rpc = process.env.TRADE_CREDIT_READ_RPC ?? publicRpc) {
+export async function walletBalances(request: Request, rpc: string | null = publicRpc) {
   if (request.method !== 'GET') return json({ error: 'Use GET.' }, 405, { allow: 'GET' })
   const query = new URL(request.url).searchParams
   const addresses = query.getAll('address')
@@ -113,6 +115,7 @@ export async function walletBalances(request: Request, rpc = process.env.TRADE_C
   if (addresses.length !== 1 || !isPublicKey(address) || query.size !== 1) {
     return json({ error: 'Provide one valid Solana public address.' }, 400)
   }
+  if (!rpc) return json({ error: 'Wallet read service is unavailable.' }, 503)
   try {
     const endpoint = new URL(rpc)
     if (endpoint.protocol !== 'https:' || endpoint.username || endpoint.password) throw new Error('Invalid RPC configuration.')

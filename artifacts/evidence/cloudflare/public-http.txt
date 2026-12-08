@@ -1,0 +1,25 @@
+200 https://trade-credit.pages.dev/
+200 https://trade-credit.pages.dev/
+200 https://trade-credit.pages.dev/wallet
+200 https://trade-credit.pages.dev/widget
+200 https://trade-credit.pages.dev/evidence
+200 https://trade-credit.pages.dev/evidence/litesvm-run.json
+{
+  "slot": 478865192,
+  "registrySize": 1520,
+  "holdings": [
+    {
+      "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+      "symbol": "SPYx",
+      "raw": "3386651",
+      "amount": "0.03411963",
+      "accounts": 1,
+      "frozenAccounts": 0
+    }
+  ]
+}
+cache-control: no-store
+referrer-policy: no-referrer
+x-content-type-options: nosniff
+Public trace SHA-256: 4f3777456b01348e59b4761a5e239f17ef15f18c14d03eb4c3a3ee081b5088a9
+LiteSVM routes absent. POST and caller-supplied RPC method denied.

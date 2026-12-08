@@ -2,7 +2,7 @@
 
 **Solana Perps and Prediction Markets Hackathon · Main track**
 
-[Public demo](https://trade-credit-solana.blithe-melon-7722.chatgpt.site/) · [Standalone React widget](https://trade-credit-solana.blithe-melon-7722.chatgpt.site/widget)
+[Public demo](https://trade-credit.pages.dev/) · [Live Wallet](https://trade-credit.pages.dev/wallet) · [Standalone React widget](https://trade-credit.pages.dev/widget) · [Technical Evidence and JSON](https://trade-credit.pages.dev/evidence)
 
 ## Short pitch
 
