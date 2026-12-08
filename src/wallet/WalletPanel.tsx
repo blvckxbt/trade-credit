@@ -1,12 +1,23 @@
+import { Check, Copy } from 'lucide-react'
+import { useState } from 'react'
 import { collateralAvailability, summarizeCollateral } from './collateral.ts'
+import { shortAddress } from './HeaderWallet.tsx'
 import { useWalletPortfolio, walletProviders } from './useWalletPortfolio.ts'
 
-export function WalletPanel({ standalone = false }: { standalone?: boolean }) {
+export type WalletPortfolioState = ReturnType<typeof useWalletPortfolio>
+
+function WalletPanelInner({ state, standalone }: { state: WalletPortfolioState; standalone: boolean }) {
   const {
     discovered, wallet, accounts, address, busy, walletError, current, portfolio, failed,
     connect, disconnect, selectAccount, refresh,
-  } = useWalletPortfolio()
+  } = state
+  const [copied, setCopied] = useState(false)
   const summary = portfolio ? summarizeCollateral(portfolio.holdings) : null
+
+  async function copyAddr() {
+    if (!address) return
+    try { await navigator.clipboard.writeText(address); setCopied(true); setTimeout(() => setCopied(false), 1600) } catch {}
+  }
 
   return <div className={standalone ? 'wallet-stack' : 'wallet-terminal'} data-testid="live-wallet-panel">
     <section className="panel product-panel">
@@ -37,7 +48,10 @@ export function WalletPanel({ standalone = false }: { standalone?: boolean }) {
             {accounts.map(account => <option key={account.address} value={account.address}>{account.label ?? account.address}</option>)}
           </select>
         </label>}
-        {address ? <p className="wallet-address">{address}</p> :
+        {address ? <div className="wallet-addr-row">
+          <code className="wallet-address" title={address}>{standalone ? address : shortAddress(address)}</code>
+          <button type="button" className="button button-quiet small" onClick={() => void copyAddr()}>{copied ? <><Check size={13} /> Copied</> : <><Copy size={13} /> Copy</>}</button>
+        </div> :
           <p role="status">No authorized mainnet account is available. Switch to a Solana account or reconnect.</p>}
         <div className="hero-actions">
           {address && <button className="button button-outline" disabled={!current} onClick={refresh}>Refresh balances</button>}
@@ -71,4 +85,12 @@ export function WalletPanel({ standalone = false }: { standalone?: boolean }) {
       </>}
     </section>}
   </div>
+}
+
+function StandaloneWalletPanel({ standalone }: { standalone: boolean }) {
+  return <WalletPanelInner state={useWalletPortfolio()} standalone={standalone} />
+}
+
+export function WalletPanel({ standalone = false, state }: { standalone?: boolean; state?: WalletPortfolioState }) {
+  return state ? <WalletPanelInner state={state} standalone={standalone} /> : <StandaloneWalletPanel standalone={standalone} />
 }

@@ -1,17 +1,18 @@
 import { useState } from 'react'
 import { Check, ChevronDown, Copy, RefreshCw, Wallet, X } from 'lucide-react'
 import { collateralAvailability, summarizeCollateral } from './collateral.ts'
-import { useWalletPortfolio, walletProviders } from './useWalletPortfolio.ts'
+import { walletProviders } from './useWalletPortfolio.ts'
+import type { WalletPortfolioState } from './WalletPanel.tsx'
 
 export function shortAddress(value: string) {
   return value.length > 12 ? value.slice(0, 4) + '...' + value.slice(-4) : value
 }
 
-export function HeaderWallet() {
+export function HeaderWallet({ state }: { state: WalletPortfolioState }) {
   const {
     discovered, wallet, accounts, address, busy, walletError, current, portfolio, failed,
     connect, disconnect, selectAccount, refresh,
-  } = useWalletPortfolio()
+  } = state
   const [open, setOpen] = useState(false)
   const [copied, setCopied] = useState(false)
   const summary = portfolio ? summarizeCollateral(portfolio.holdings) : null

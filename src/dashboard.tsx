@@ -10,6 +10,10 @@ import type { DemoOptions } from './integrations/demo/index.ts'
 import { decimal, inputAmount, signedUsd, usd } from './presentation.ts'
 import { minimumDemoMargin, parseUsdc, spyx, stepLabels } from './sdk/index.ts'
 import type { CreditQuote, Ledger, Outcome, Side, Leverage, WorkflowPlan } from './sdk/index.ts'
+import { WalletPanel } from './wallet/WalletPanel.tsx'
+import type { WalletPortfolioState } from './wallet/WalletPanel.tsx'
+
+export type WorkspaceMode = 'demo' | 'sandbox' | 'wallet'
 
 const key = 'trade-credit:demo-events:v1'
 const initialOptions: DemoOptions = { outcome: 'profit', fill: 'full', interrupt: 'none' }
@@ -60,9 +64,11 @@ function ReviewDialog({ children, onCancel }: { children: ReactNode; onCancel: (
 export function Dashboard({
   workspace = 'demo',
   onWorkspaceChange,
+  walletState,
 }: {
-  workspace?: 'demo' | 'sandbox'
-  onWorkspaceChange?: (next: 'demo' | 'sandbox') => void
+  workspace?: WorkspaceMode
+  onWorkspaceChange?: (next: WorkspaceMode) => void
+  walletState?: WalletPortfolioState
 } = {}) {
   const [demo, setDemo] = useState(() => createDemo({ checkpoint: storage('load'), save: value => storage('save', value) }))
   const [status, setStatus] = useState(demo.sdk.getSessionStatus)
@@ -192,16 +198,22 @@ export function Dashboard({
       <div><p className="eyebrow"><Activity size={15} /> Trade workspace</p><h1>Overview</h1>
         <p>{workspace === 'sandbox'
           ? 'Execute real Kamino and Phoenix programs in an isolated local LiteSVM VM with test funds.'
-          : 'Simulated SPYx collateral lending and SOL perpetual trading. Connect your wallet in the header to view real mainnet xStocks.'}</p></div>
-      <span className="chip"><span className="status-dot" /> {workspace === 'sandbox' ? 'Local LiteSVM Sandbox' : 'Simulated Demo Mode'}</span>
+          : workspace === 'wallet'
+            ? 'Inspect real xStocks held at your Solana mainnet address and their collateral availability (read only).'
+            : 'Simulated SPYx collateral lending and SOL perpetual trading. Switch to Live Wallet to inspect real mainnet xStocks.'}</p></div>
+      <span className="chip"><span className="status-dot" /> {workspace === 'sandbox' ? 'Local LiteSVM Sandbox' : workspace === 'wallet' ? 'Mainnet Read Only' : 'Simulated Demo Mode'}</span>
     </div>
 
-    {sandboxAvailable ? <div className="segments mode-switcher" role="group" aria-label="Workspace execution mode">
+    <div className={'segments mode-switcher' + (sandboxAvailable ? ' tabs-3' : '')} role="group" aria-label="Workspace execution mode">
       <button type="button" className={workspace === 'demo' ? 'selected long' : ''} aria-pressed={workspace === 'demo'}
         onClick={() => onWorkspaceChange?.('demo')}>Demo Mode (Simulated)</button>
-      <button type="button" className={workspace === 'sandbox' ? 'selected long' : ''} aria-pressed={workspace === 'sandbox'}
-        onClick={() => onWorkspaceChange?.('sandbox')}>Sandbox Trading (Local LiteSVM)</button>
-    </div> : (
+      {sandboxAvailable && <button type="button" className={workspace === 'sandbox' ? 'selected long' : ''} aria-pressed={workspace === 'sandbox'}
+        onClick={() => onWorkspaceChange?.('sandbox')}>Sandbox Trading (Local LiteSVM)</button>}
+      <button type="button" className={workspace === 'wallet' ? 'selected long' : ''} aria-pressed={workspace === 'wallet'}
+        onClick={() => onWorkspaceChange?.('wallet')}>Live Wallet (Read Only)</button>
+    </div>
+
+    {workspace === 'demo' && !sandboxAvailable && (
       <div className="demo-divider" aria-label="Demo Mode boundary">
         <p className="eyebrow">Demo Mode · Synthetic balances</p>
         <p>Local LiteSVM Sandbox runs via <code>npm run dev:lab</code>. <a className="inline-link" href="./evidence.html">View Technical Evidence &amp; local replay guide</a></p>
@@ -210,6 +222,8 @@ export function Dashboard({
 
     {workspace === 'sandbox' && SandboxPanel ? (
       <Suspense fallback={<p className="panel-note">Loading Local LiteSVM Sandbox...</p>}><SandboxPanel /></Suspense>
+    ) : workspace === 'wallet' ? (
+      <WalletPanel state={walletState} />
     ) : <>
 
     <div className="stats">

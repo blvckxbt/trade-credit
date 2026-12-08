@@ -17,4 +17,5 @@ artifacts/evidence/local-ui/
 .wrangler/
 .dev.vars*
 TRADE_CREDIT_FULL_AUDIT.pdf
+TRADE_CREDIT_FINAL_RELEASE_REPORT.pdf
 artifacts/audit/

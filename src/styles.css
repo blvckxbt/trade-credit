@@ -293,7 +293,9 @@ select { padding-inline: 7px; }
 @media (max-width: 700px) {
   .eligibility-badge { margin-left: 0; }
 }
-.mode-switcher { max-width: 460px; margin: 0 0 16px; }
+.mode-switcher { max-width: 500px; margin: 0 0 16px; }
+.mode-switcher.tabs-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 720px; }
+@media (max-width: 700px) { .mode-switcher.tabs-3 { grid-template-columns: 1fr; } }
 .sandbox-journal { padding: 15px 17px; }
 .sandbox-steps { display: grid; gap: 8px; margin-top: 12px; }
 .sandbox-step { border: 1px solid var(--border); border-radius: 9px; padding: 9px 12px; background: #101619; }

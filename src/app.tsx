@@ -4,8 +4,10 @@ import {
   Layers3, MoveUpRight, ShieldCheck, Terminal,
 } from 'lucide-react'
 import { Dashboard } from './dashboard.tsx'
+import type { WorkspaceMode } from './dashboard.tsx'
 import { Brand } from './brand.tsx'
 import { HeaderWallet } from './wallet/HeaderWallet.tsx'
+import { useWalletPortfolio } from './wallet/useWalletPortfolio.ts'
 
 const phases = [
   { Icon: Layers3, title: 'Pledge SPYx', subtitle: 'Tokenized equity collateral', value: '$5,000' },
@@ -16,8 +18,10 @@ const phases = [
 
 export function App() {
   const [route, setRoute] = useState(window.location.hash)
-  const [workspace, setWorkspace] = useState<'demo' | 'sandbox'>('demo')
+  const [workspace, setWorkspace] = useState<WorkspaceMode>('demo')
+  const walletState = useWalletPortfolio()
   const isApp = route === '#app'
+  const headerBadge = !isApp || workspace === 'demo' ? 'DEMO' : workspace === 'sandbox' ? 'SANDBOX · LITESVM' : 'LIVE · READ ONLY'
   useEffect(() => {
     const navigate = () => setRoute(window.location.hash)
     window.addEventListener('hashchange', navigate)
@@ -42,12 +46,12 @@ export function App() {
           <a href="./evidence.html">Technical Evidence</a>
         </nav>
         <div className="header-actions">
-          <span className="mode"><span /> {isApp && workspace === 'sandbox' ? 'SANDBOX · LITESVM' : 'DEMO'}</span>
-          {isApp ? <HeaderWallet /> : <a className="button button-outline small" href="#app">Open demo</a>}
+          <span className="mode"><span /> {headerBadge}</span>
+          {isApp ? <HeaderWallet state={walletState} /> : <a className="button button-outline small" href="#app">Open demo</a>}
         </div>
       </div>
     </header>
-    <div hidden={!isApp}><Dashboard workspace={workspace} onWorkspaceChange={setWorkspace} /></div>
+    <div hidden={!isApp}><Dashboard workspace={workspace} onWorkspaceChange={setWorkspace} walletState={walletState} /></div>
     {!isApp && <main id="landing-content" tabIndex={-1} className="shell">
       <section className="hero">
         <div className="hero-copy">
@@ -56,9 +60,9 @@ export function App() {
           <p>Use tokenized stocks as collateral to access perpetual markets without selling them upfront.</p>
           <div className="hero-actions">
             <a href="#app" className="button button-primary">Launch demo</a>
-            <a href="./wallet.html" className="button button-outline">Connect wallet</a>
+            <a href="./evidence.html" className="button button-outline">Technical Evidence</a>
           </div>
-          <p className="hero-note">Demo Mode uses test balances. Wallet connection is read only.</p>
+          <p className="hero-note">Simulated Demo Mode, read-only Live Wallet tab, and local LiteSVM proof.</p>
         </div>
         <div className="flow-preview" aria-label="Illustrative trade lifecycle">
           <div className="panel flow-panel">
