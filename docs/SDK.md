@@ -34,6 +34,19 @@ console.log(ledger.repaid, ledger.debt, ledger.payout)
 
 The repo also exposes `CreditWidget` from `src/widget/CreditWidget.tsx`. Create a host-owned SDK session and pass it with `<CreditWidget sdk={sdk} />`. The independent page at `/widget.html` runs the full simulated lifecycle. Its mainnet data display uses captured public market metadata. The widget has no RPC credential or signer.
 
+```tsx
+import { useState } from 'react'
+import { createDemo } from 'trade-credit-sdk/demo'
+import { CreditWidget } from './trade-credit/src/widget/CreditWidget'
+
+export function EmbeddedTradeCredit() {
+  const [{ sdk }] = useState(createDemo)
+  return <CreditWidget sdk={sdk} />
+}
+```
+
+In this example, the React component is imported from a Trade Credit checkout alongside the host. Include its [stylesheet](../src/styles.css) in an isolated demo host or adapt the class names to your interface. The [standalone widget entry](../src/widget/entry.tsx) demonstrates the same integration and the browser suite verifies that its session stays independent. [Widget test](../tests/e2e/widget.spec.ts)
+
 The SDK exports `nextSolanaAction` for lab workflows that have already reconciled balances and account ownership. The helper chooses the next safe sequential action using confirmed debt, session proceeds and observed position lots. It cannot broadcast transactions. The verified joint implementation calls it before repayment and collateral release. [Integration lab](SOLANA_LAB.md)
 
 

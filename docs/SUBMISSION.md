@@ -12,7 +12,7 @@ Trade with your stocks. Trade Credit is an embeddable credit layer for decentral
 
 A holder can assemble this workflow manually across lending and perps interfaces. That leaves them to track steps, transfer amounts and recovery after partial fills or failed actions. Trade Credit gives the loan and trade a shared session, from quote through settlement and collateral release.
 
-The public browser demo uses simulated positions and balances. The dashboard, standalone widget and SDK consumer use the same TypeScript core. A compatible DEX or wallet could use it to offer “Trade with Stocks” after verifying a venue adapter. The local execution proof uses existing Kamino lending and Phoenix trading programs.
+**Demo Mode** runs the trading workflow with simulated positions and balances. The dashboard, standalone React widget and independent consumer use the same TypeScript SDK core. **Live Wallet** connects Phantom or Solflare through Wallet Standard and reads finalized xStocks balances from Solana mainnet. **Local Protocol Execution** runs deployed Kamino and Phoenix program code with synthetic balances and separate fixture signers. [Capability matrix](IMPLEMENTATION_AUDIT.md)
 
 ## What to try
 
@@ -32,21 +32,15 @@ Potential revenue could come from eligible Phoenix Flight builder fees. The draf
 
 ## Current evidence and roadmap
 
-The separate LiteSVM lab reads public mainnet state and executes deployed programs with synthetic funding. A 762-byte Kamino and Phoenix opening committed in LiteSVM. A later Phoenix failure rolled back both programs. After cooldown, a fixed partial repayment fit one simulated transaction. The recorded local closure repaid 9.988949 USDC, left 0.011052 USDC due and released the available collateral only after a separate wallet payment. The market snapshot is read-only. [Competition traces](COMPETITION.md) · [Lab versions and market provenance](SOLANA_LAB.md)
+The browser-triggered LiteSVM run committed a **762-byte opening at 359,412 CU**. Kamino recorded the collateral and loan, and Phoenix recorded a filled SOL position. A separate rejected transaction preserved the state of all 25 checked accounts. The fee payer paid its local fee. The executed close and repayment ran sequentially. The trade returned 9.988949 USDC, leaving 0.011052 USDC due. The lab released the available SPYx after a separate fixture wallet repayment. A fixed partial repayment passed a separate atomic simulation after cooldown. [Download the program logs and state changes](../public/evidence/litesvm-run.json) · [Lab versions and market provenance](SOLANA_LAB.md)
 
-The offline SDK tests cover no fill, partial fill, delayed confirmations, stale inputs and liquidity limits. The local program proof covers confirmed fills, insufficient proceeds and Phoenix withdrawal cooldown. Live venue onboarding, live margin-credit timing, measured user time or signature savings and a third-party production integration remain unverified. [Public browser tests](../artifacts/evidence/final/browser-public.txt) · [SDK workflow tests](../tests/workflow.test.ts)
+The balance API verified actual SPYx and other xStocks at a finalized mainnet slot on a public address. Browser tests cover the Phantom and Solflare Wallet Standard interface, account changes, disconnect and the absence of signing calls. The TypeScript tests cover no fill, partial fill, delayed confirmations, stale inputs and liquidity limits in Demo Mode. Venue onboarding and trading on mainnet remain outside this submission. [Wallet audit](IMPLEMENTATION_AUDIT.md) · [Wallet RPC evidence](../artifacts/evidence/wallet-audit/wallet-live-public-address.json) · [SDK workflow tests](../tests/workflow.test.ts)
 
 Roadmap covers eligible bridged xStocks settling on Solana before borrowing, additional adapters and more supported collateral. [Cross-chain roadmap](CROSS_CHAIN.md)
 
-## 90-second walkthrough
+## Recording
 
-“You can hold tokenized stocks and still lack the USDC to trade a perpetual. Selling part of the portfolio gives up that exposure. Borrowing manually leaves you to move funds, track two risks and reconcile the loan when you exit.
-
-“Trade Credit gives that loan and trade one workflow. Start with SPYx, borrow USDC from Kamino and fund a SOL perp on Phoenix. Loan health and perp margin stay visible separately. Here’s the loss scenario in the browser demo. Closing the perp applies its proceeds and leaves the remaining debt on screen. The collateral stays pledged until there’s enough USDC to clear the loan.
-
-“In a separate LiteSVM run, the deployed Kamino and Phoenix programs committed the opening in one local transaction. We recorded both state changes and tested rollback. We also executed the sequential close and repay with synthetic balances. The browser demo simulates trading and shows a read-only market snapshot.
-
-“The same TypeScript core runs in this separate widget. A DEX or wallet can start with the SDK and verify its own adapter. Trade with your stocks. Don’t sell them.”
+The 90-second script covers the synthetic loss case, read-only wallet and actual local execution in separate shots. [Recording script](DEMO_SCRIPT.md)
 
 ## Before submitting
 

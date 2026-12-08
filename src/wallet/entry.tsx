@@ -118,7 +118,7 @@ function WalletPage() {
     </div></header>
     <main className="shell dashboard wallet-page">
       <div className="dashboard-heading">
-        <div><p className="eyebrow">Solana mainnet · Read only</p><h1>Wallet balances</h1>
+        <div><p className="eyebrow">Live Wallet · Solana mainnet · Read only</p><h1>Wallet balances</h1>
           <p>Connect Phantom or Solflare to view xStocks held at your public address.</p></div>
       </div>
       <section className="panel product-panel">

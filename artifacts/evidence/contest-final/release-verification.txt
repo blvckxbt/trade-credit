@@ -1,0 +1,7 @@
+Contest release verification, December 8, 2026.
+Local checks: lint and TypeScript build passed; 31 unit tests and 11 Chromium browser tests passed.
+Evidence routes: Technical Evidence fits the 320px viewport, serves the complete LiteSVM trace and matches its reviewed SHA-256.
+Vercel CLI 68.7.0: production prebuild contains four HTML pages and one read-only Node.js wallet function. It excludes the LiteSVM runner.
+Gitleaks 8.30.1: no secrets found in the Vercel output and the exact GitHub source snapshot. CLI binary archive checked against published SHA-256.
+Live extension localhost smoke: Phantom 26.45.0 and Solflare 2.44.2 discovered via Wallet Standard in clean Chromium profiles. Connect opened the actual extension flows. Fresh profiles supplied no authorized accounts.
+Wallet Standard tests verify account authorization, account change and disconnect using test interfaces. The production HTTPS authorization remains pending.

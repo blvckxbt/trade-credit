@@ -14,7 +14,7 @@ This is a **Solana hackathon prototype**. Demo Mode runs the trading workflow wi
 
 Kamino and Phoenix committed the joint opening in a single 762-byte transaction inside LiteSVM. A later Phoenix instruction failure rolled back both legs. Close & Repay remains sequential in the demo workflow. A fixed partial repayment fit an atomic simulation after cooldown, while full repayment from the tested trade proceeds failed.
 
-Demo Mode and the standalone widget use the offline adapter. The local browser lab invokes a fresh run and exposes program logs and account state. [Implementation audit](docs/IMPLEMENTATION_AUDIT.md) · [Competition trace and replay commands](docs/COMPETITION.md) · [Dependency audit](docs/AUDIT.md) · [Submission brief](docs/SUBMISSION.md)
+Demo Mode and the standalone widget use the offline adapter. Live Wallet reads finalized xStocks for the authorized account. Technical Evidence includes the browser-triggered program trace and reproducible commands. [Download the recorded trace](public/evidence/litesvm-run.json) · [Implementation audit](docs/IMPLEMENTATION_AUDIT.md) · [Dependency audit](docs/AUDIT.md) · [Submission brief](docs/SUBMISSION.md)
 
 ## Run
 

@@ -1,5 +1,9 @@
 # Progress
 
+## Final publication package
+
+Technical Evidence presents the confirmed opening, rollback and sequential settlement and links to the reviewed JSON. The local tests cover the four pages and download integrity. The final Vercel build has four static pages and one read-only balance function. The local execution endpoint stays on localhost. Official Phantom 26.45.0 and Solflare 2.44.2 registered through Wallet Standard in clean Chromium profiles on localhost. Wallet approval on the public Vercel domain still requires an active deployment. [Recorded trace](../public/evidence/litesvm-run.json) · [Video script](DEMO_SCRIPT.md)
+
 ## Wallet and browser replay audit
 
 Wallet reads xStocks on Solana mainnet through a read-only API after Phantom or Solflare authorizes an address. Demo Mode stays offline. A separate local page executed the fixed Kamino and Phoenix cycle in LiteSVM, including an atomic opening, rollback and sequential settlement. Vercel configuration serves the wallet balance API while keeping the local runner and its dependencies out of the deployment. Real extension approval on the eventual deployed HTTPS origin remains to be verified. [Capability matrix](IMPLEMENTATION_AUDIT.md) · [Vercel and local setup](DEPLOY.md)

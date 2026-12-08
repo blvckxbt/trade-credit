@@ -37,6 +37,7 @@ export function App() {
         <nav aria-label="Main navigation">
           <a href="#how">How it works</a>
           <a href="#builders">For builders</a>
+          <a href="./evidence.html">Technical Evidence</a>
         </nav>
         <div className="header-actions">
           <span className="mode"><span /> DEMO</span>
@@ -93,13 +94,14 @@ export function App() {
           <article className="panel"><ArrowDownRight /><h3>Close and settle</h3><p>Apply confirmed USDC to the debt. You can release SPYx once the debt is cleared. Trading losses can leave a balance due.</p></article>
         </div>
         <dl className="mode-notes" aria-label="Execution modes">
-          <div><dt>Browser demo</dt><dd>Simulated trading and balances. No wallet connection.</dd></div>
-          <div><dt>Local blockchain test</dt><dd>Kamino and Phoenix executed in LiteSVM with test balances.
+          <div><dt>Demo Mode</dt><dd>Simulated trading and balances.</dd></div>
+          <div><dt>Local Protocol Execution</dt><dd>Local blockchain test. Kamino and Phoenix executed in LiteSVM with test balances.
             {import.meta.env.DEV && import.meta.env.MODE === 'lab' && <> <a href="./lab.html">Open local lab</a></>}</dd></div>
-          <div><dt>Solana mainnet</dt><dd>Read-only market snapshot and wallet balances.</dd></div>
+          <div><dt>Live Wallet</dt><dd>Read-only market snapshot and Solana mainnet wallet balances.</dd></div>
         </dl>
         <p className="source-row">Protocol references <a href="https://github.com/Kamino-Finance/klend-sdk">Kamino SDK <ArrowUpRight size={13} /></a>
           <a href="https://docs.phoenix.trade/">Phoenix docs <ArrowUpRight size={13} /></a></p>
+        <a className="button button-outline small" href="./evidence.html">Technical Evidence <ArrowUpRight size={15} /></a>
       </section>
       <section id="builders" className="builders panel">
         <div><p className="eyebrow"><Boxes size={16} /> For builders</p>

@@ -154,6 +154,9 @@ svg { flex-shrink: 0; vertical-align: middle; }
 .lab-evidence summary { cursor: pointer; }
 .lab-evidence summary small { display: block; color: var(--muted); margin: 5px 0 0 14px; }
 .lab-evidence pre { max-height: 360px; overflow: auto; font-size: 12px; }
+.evidence-code { overflow-x: auto; padding: 14px; background: var(--bg); border: 1px solid var(--border); font-size: 12px; }
+.evidence-page .panel-note { display: block; overflow-wrap: anywhere; }
+.evidence-page .rows dd { min-width: 0; overflow-wrap: anywhere; }
 .segments { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; margin: 0 0 10px; padding: 3px; border: 1px solid #2a373d; border-radius: 9px; background: #101619; }
 .segments button { color: var(--muted); border: 1px solid transparent; border-radius: 6px; background: transparent; min-height: 32px; font-size: 12px; font-weight: 650; }
 .segments .long.selected { color: var(--accent); background: #1b362d; border-color: #305047; }

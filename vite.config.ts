@@ -63,5 +63,5 @@ function localApis(enableLab: boolean): Plugin {
 export default defineConfig(({ mode }) => ({
   base: './',
   plugins: [browserBoundary(), localApis(mode === 'lab')],
-  build: { rolldownOptions: { input: ['index.html', 'widget.html', 'wallet.html'] } },
+  build: { rolldownOptions: { input: ['index.html', 'widget.html', 'wallet.html', 'evidence.html'] } },
 }))
