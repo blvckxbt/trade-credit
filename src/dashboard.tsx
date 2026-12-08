@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 import {
   Activity, ArrowDownLeft, ArrowRight, ArrowUpRight, CircleDollarSign, CircleHelp, ClipboardList, FlaskConical,
@@ -13,6 +13,8 @@ import type { CreditQuote, Ledger, Outcome, Side, Leverage, WorkflowPlan } from 
 
 const key = 'trade-credit:demo-events:v1'
 const initialOptions: DemoOptions = { outcome: 'profit', fill: 'full', interrupt: 'none' }
+const sandboxAvailable = import.meta.env.DEV && import.meta.env.MODE === 'lab'
+const SandboxPanel = sandboxAvailable ? lazy(() => import('./lab/SandboxPanel.tsx')) : null
 
 function storage(action: 'load' | 'save' | 'reset', value?: string) {
   try {
@@ -55,7 +57,13 @@ function ReviewDialog({ children, onCancel }: { children: ReactNode; onCancel: (
   </dialog>
 }
 
-export function Dashboard() {
+export function Dashboard({
+  workspace = 'demo',
+  onWorkspaceChange,
+}: {
+  workspace?: 'demo' | 'sandbox'
+  onWorkspaceChange?: (next: 'demo' | 'sandbox') => void
+} = {}) {
   const [demo, setDemo] = useState(() => createDemo({ checkpoint: storage('load'), save: value => storage('save', value) }))
   const [status, setStatus] = useState(demo.sdk.getSessionStatus)
   const [options, setOptions] = useState(initialOptions)
@@ -151,7 +159,7 @@ export function Dashboard() {
       const completed = await demo.sdk.execute(review.plan, () => true)
       setStatus(completed)
       const messages = {
-        confirmed: statusLabel(completed.ledger, false),
+        confirmed: '',
         failed: 'The simulated action failed. Confirmed steps remain in the journal. You can retry from the latest state.',
         rejected: 'Signature declined. Confirmed steps remain in the journal. Resume or unwind.',
         unknown: 'Borrow confirmation is unknown. Reconcile this session before retrying.',
@@ -182,9 +190,27 @@ export function Dashboard() {
   return <main className="shell dashboard" id="dashboard-content" tabIndex={-1}>
     <div className="dashboard-heading">
       <div><p className="eyebrow"><Activity size={15} /> Trade workspace</p><h1>Overview</h1>
-        <p>Manage your collateral, SOL position, and loan in one place.</p></div>
-      <span className="chip"><span className="status-dot" /> Offline session</span>
+        <p>{workspace === 'sandbox'
+          ? 'Execute real Kamino and Phoenix programs in an isolated local LiteSVM VM with test funds.'
+          : 'Simulated SPYx collateral lending and SOL perpetual trading. Connect your wallet in the header to view real mainnet xStocks.'}</p></div>
+      <span className="chip"><span className="status-dot" /> {workspace === 'sandbox' ? 'Local LiteSVM Sandbox' : 'Simulated Demo Mode'}</span>
     </div>
+
+    {sandboxAvailable ? <div className="segments mode-switcher" role="group" aria-label="Workspace execution mode">
+      <button type="button" className={workspace === 'demo' ? 'selected long' : ''} aria-pressed={workspace === 'demo'}
+        onClick={() => onWorkspaceChange?.('demo')}>Demo Mode (Simulated)</button>
+      <button type="button" className={workspace === 'sandbox' ? 'selected long' : ''} aria-pressed={workspace === 'sandbox'}
+        onClick={() => onWorkspaceChange?.('sandbox')}>Sandbox Trading (Local LiteSVM)</button>
+    </div> : (
+      <div className="demo-divider" aria-label="Demo Mode boundary">
+        <p className="eyebrow">Demo Mode · Synthetic balances</p>
+        <p>Local LiteSVM Sandbox runs via <code>npm run dev:lab</code>. <a className="inline-link" href="./evidence.html">View Technical Evidence &amp; local replay guide</a></p>
+      </div>
+    )}
+
+    {workspace === 'sandbox' && SandboxPanel ? (
+      <Suspense fallback={<p className="panel-note">Loading Local LiteSVM Sandbox...</p>}><SandboxPanel /></Suspense>
+    ) : <>
 
     <div className="stats">
       <article className="panel"><div><Layers3 size={17} /> Collateral value</div><strong>{usd(collateralValue)}</strong><small>SPYx in this demo</small></article>
@@ -362,5 +388,6 @@ export function Dashboard() {
       <div className="review-actions"><button className="button button-outline" onClick={() => setReview(null)}>Cancel</button>
         <button className="button button-primary" disabled={busy} onClick={() => void confirm()}>{review.label} <ArrowRight size={16} /></button></div>
     </ReviewDialog>}
+    </>}
   </main>
 }

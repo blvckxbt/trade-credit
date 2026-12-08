@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, Boxes, CircleDollarSign,
-  Layers3, MoveUpRight, ShieldCheck, Terminal, Wallet,
+  Layers3, MoveUpRight, ShieldCheck, Terminal,
 } from 'lucide-react'
 import { Dashboard } from './dashboard.tsx'
 import { Brand } from './brand.tsx'
+import { HeaderWallet } from './wallet/HeaderWallet.tsx'
 
 const phases = [
   { Icon: Layers3, title: 'Pledge SPYx', subtitle: 'Tokenized equity collateral', value: '$5,000' },
@@ -15,6 +16,7 @@ const phases = [
 
 export function App() {
   const [route, setRoute] = useState(window.location.hash)
+  const [workspace, setWorkspace] = useState<'demo' | 'sandbox'>('demo')
   const isApp = route === '#app'
   useEffect(() => {
     const navigate = () => setRoute(window.location.hash)
@@ -40,13 +42,12 @@ export function App() {
           <a href="./evidence.html">Technical Evidence</a>
         </nav>
         <div className="header-actions">
-          <span className="mode"><span /> DEMO</span>
-          {isApp ? <a className="button button-quiet small" href="./wallet.html">Wallet <Wallet size={15} /></a> :
-            <a className="button button-outline small" href="#app">Open demo</a>}
+          <span className="mode"><span /> {isApp && workspace === 'sandbox' ? 'SANDBOX · LITESVM' : 'DEMO'}</span>
+          {isApp ? <HeaderWallet /> : <a className="button button-outline small" href="#app">Open demo</a>}
         </div>
       </div>
     </header>
-    <div hidden={!isApp}><Dashboard /></div>
+    <div hidden={!isApp}><Dashboard workspace={workspace} onWorkspaceChange={setWorkspace} /></div>
     {!isApp && <main id="landing-content" tabIndex={-1} className="shell">
       <section className="hero">
         <div className="hero-copy">
@@ -96,7 +97,7 @@ export function App() {
         <dl className="mode-notes" aria-label="Execution modes">
           <div><dt>Demo Mode</dt><dd>Simulated trading and balances.</dd></div>
           <div><dt>Local Protocol Execution</dt><dd>Local blockchain test. Kamino and Phoenix executed in LiteSVM with test balances.
-            {import.meta.env.DEV && import.meta.env.MODE === 'lab' && <> <a href="./lab.html">Open local lab</a></>}</dd></div>
+            {import.meta.env.DEV && import.meta.env.MODE === 'lab' && <> <a href="#app" onClick={() => setWorkspace('sandbox')}>Open Sandbox Trading</a></>}</dd></div>
           <div><dt>Live Wallet</dt><dd>Read-only market snapshot and Solana mainnet wallet balances.</dd></div>
         </dl>
         <p className="source-row">Protocol references <a href="https://github.com/Kamino-Finance/klend-sdk">Kamino SDK <ArrowUpRight size={13} /></a>

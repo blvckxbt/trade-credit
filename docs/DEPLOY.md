@@ -48,7 +48,7 @@ npm --prefix scripts/solana ci
 npm run dev:lab
 ```
 
-Open [local program execution](http://127.0.0.1:5173/lab.html). Run the fixed workflow to execute the deployed programs in LiteSVM. Download the run's JSON from the browser or open `artifacts/evidence/local-ui/<run-id>/`. The endpoint accepts same-origin requests on loopback with an empty body. It stays outside production. For an alternate read-only RPC, set `TRADE_CREDIT_READ_RPC` in the local server process environment before launch.
+Open [Dashboard Sandbox Trading](http://127.0.0.1:5173/#app) and switch to **Sandbox Trading (Local LiteSVM)** to execute deployed Kamino and Phoenix programs step by step inside a persistent LiteSVM VM. Download the run's JSON from the browser or open `artifacts/evidence/local-ui/<run-id>/`. The local sandbox and legacy `/lab.html` endpoints accept same-origin requests on loopback with an empty body and stay completely outside production. For an alternate read-only RPC, set `TRADE_CREDIT_READ_RPC` in the local server process environment before launch.
 
 ## Existing public demo
 

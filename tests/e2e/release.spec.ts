@@ -1,24 +1,33 @@
 import { createHash } from 'node:crypto'
 import { expect, test } from '@playwright/test'
 
-test('both production pages disclose demo mode and deny network connections', async ({ page }) => {
-  for (const route of ['/', '/widget.html']) {
-    await page.goto(route)
-    await expect(page.getByText('DEMO', { exact: true })).toBeVisible()
-    if (route === '/') {
-      const modes = page.getByLabel('Execution modes')
-      await expect(modes).toContainText('Local blockchain test')
-      await expect(modes).toContainText('Read-only market snapshot')
-    } else await expect(page.getByRole('complementary', { name: 'Mainnet snapshot' })).toBeVisible()
-    const result = await page.evaluate(async () => {
-      const violation = new Promise<string>(resolve => {
-        document.addEventListener('securitypolicyviolation', event => resolve(event.effectiveDirective), { once: true })
-      })
-      const request = fetch(new URL('./index.html', location.href)).then(() => 'network enabled', () => violation)
-      return Promise.race([request, new Promise(resolve => setTimeout(() => resolve('no policy event'), 2000))])
+test('production pages disclose demo mode and enforce network boundaries', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByText('DEMO', { exact: true })).toBeVisible()
+  const modes = page.getByLabel('Execution modes')
+  await expect(modes).toContainText('Local blockchain test')
+  await expect(modes).toContainText('Read-only market snapshot')
+  const indexCsp = await page.evaluate(async () => {
+    const violation = new Promise<string>(resolve => {
+      document.addEventListener('securitypolicyviolation', event => resolve(event.effectiveDirective), { once: true })
     })
-    expect(result).toBe('connect-src')
-  }
+    const sameOrigin = await fetch('./index.html').then(response => response.ok)
+    const blocked = await fetch('https://example.invalid/rpc').then(() => 'network enabled', () => violation)
+    return { sameOrigin, blocked }
+  })
+  expect(indexCsp).toEqual({ sameOrigin: true, blocked: 'connect-src' })
+
+  await page.goto('/widget.html')
+  await expect(page.getByText('DEMO', { exact: true })).toBeVisible()
+  await expect(page.getByRole('complementary', { name: 'Mainnet snapshot' })).toBeVisible()
+  const widgetCsp = await page.evaluate(async () => {
+    const violation = new Promise<string>(resolve => {
+      document.addEventListener('securitypolicyviolation', event => resolve(event.effectiveDirective), { once: true })
+    })
+    const request = fetch(new URL('./widget.html', location.href)).then(() => 'network enabled', () => violation)
+    return Promise.race([request, new Promise(resolve => setTimeout(() => resolve('no policy event'), 2000))])
+  })
+  expect(widgetCsp).toBe('connect-src')
 })
 
 test('landing and widget fit a 320 pixel viewport', async ({ page }) => {

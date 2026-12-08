@@ -11,7 +11,7 @@ for (const file of ['dist/index.html', 'dist/wallet.html', 'dist/widget.html', '
 }
 const forbidden = {
   credentials: /-----BEGIN [^-]+PRIVATE KEY-----|(?:api[-_]?key|access[-_]?token)(?:=|%3D)[A-Za-z0-9_-]{10,}|(?:AKIA|ASIA)[A-Z0-9]{16}|gh[pousr]_[A-Za-z0-9_]{20,}|sk-(?:proj-)?[A-Za-z0-9_-]{25,}/i,
-  'signing, RPC hosts and local lab': /sendRawTransaction|signAndSendTransaction|(?:solana:)?signTransaction|signMessage|simulateTransaction|signAllTransactions|requestAirdrop|mainnet\.helius-rpc\.com|api\.mainnet\.solana\.com|\/api\/local-lab|getTokenAccountsByOwner/i,
+  'signing, RPC hosts and local lab': /sendRawTransaction|signAndSendTransaction|(?:solana:)?signTransaction|signMessage|simulateTransaction|signAllTransactions|requestAirdrop|mainnet\.helius-rpc\.com|api\.mainnet\.solana\.com|\/api\/local-(?:lab|sandbox)|getTokenAccountsByOwner/i,
 }
 for (const file of files) {
   assert.match(file, /^dist\/(?:index\.html|wallet\.html|widget\.html|evidence\.html|evidence\/litesvm-run\.json|assets\/[A-Za-z0-9_-]+\.(?:css|js))$/,
@@ -28,7 +28,7 @@ for (const file of files) {
       'The downloadable public trace changed after review.')
   }
   if (file.endsWith('.html')) {
-    const policy = file.endsWith('/wallet.html') ? "connect-src 'self'" : "connect-src 'none'"
+    const policy = file.endsWith('/index.html') || file.endsWith('/wallet.html') ? "connect-src 'self'" : "connect-src 'none'"
     assert.ok(contents.includes('Content-Security-Policy') && contents.replaceAll("&#39;", "'").includes(policy),
       'Restrict browser network connections in ' + file)
     assert.ok(!/<script[^>]+src=["'](?:[a-z]+:)?\/\//i.test(contents), 'External script in ' + file)

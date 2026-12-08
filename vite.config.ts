@@ -9,7 +9,7 @@ function browserBoundary(): Plugin {
     name: 'trade-credit-browser-boundary',
     apply: 'build',
     transformIndexHtml(_html, { path }) {
-      const connect = path === '/wallet.html' ? "'self'" : "'none'"
+      const connect = path === '/index.html' || path === '/wallet.html' ? "'self'" : "'none'"
       const content = contentPolicy + '; connect-src ' + connect
       return [{ tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content }, injectTo: 'head-prepend' }]
     },
@@ -48,10 +48,19 @@ function localApis(enableLab: boolean): Plugin {
     async configureServer(server) {
       server.middlewares.use(balances)
       if (enableLab) {
-        const { localLab } = await import('./server/local-lab.ts')
+        const [{ localLab }, { localSandbox }] = await Promise.all([
+          import('./server/local-lab.ts'),
+          import('./server/local-sandbox.ts'),
+        ])
         const run = localLab(server.config.root)
-        server.middlewares.use((request, response, next) =>
-          request.url?.split('?')[0] === '/api/local-lab' ? void run(request, response) : next())
+        const sandbox = localSandbox(server.config.root)
+        server.httpServer?.once('close', () => sandbox.close())
+        server.middlewares.use((request, response, next) => {
+          const path = request.url?.split('?')[0] ?? ''
+          if (path === '/api/local-lab') return void run(request, response)
+          if (path === '/api/local-sandbox' || path.startsWith('/api/local-sandbox/')) return void sandbox.handle(request, response)
+          return next()
+        })
       }
     },
     configurePreviewServer(server) {

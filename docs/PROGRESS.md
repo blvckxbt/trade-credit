@@ -1,5 +1,9 @@
 # Progress
 
+## Final UX unification and production release
+
+Moved Phantom and Solflare connection into the shared Dashboard header (`HeaderWallet`) with shortened address, copy button, and a collapsible read-only xStocks portfolio showing collateral availability (`Verified reserve · Read only` for SPYx, `xStock held · Not wired` for AMZNx/other issuer xStocks, frozen account alerts). Unified local `Sandbox Trading (Local LiteSVM)` with Demo Mode's `Collateral` and `Trade ticket` layout, added `Review & Open` modal, real Kamino VM LTV from on-chain oracle & VM debt, explicit Phoenix cooldown slot-warp and residual top-up disclosures, lifecycle progress strip, and collapsed program logs. Fixed `Skip to content` scroll visibility, RPC error styling, global mode badge sync, and stale `/lab.html` links. Redeployed Cloudflare Pages (`https://trade-credit.pages.dev/`) — **12/12 Playwright E2E tests** and **35/35 unit tests** passed, with LiteSVM fully excluded from production. [Production](https://trade-credit.pages.dev/) · [Implementation audit](IMPLEMENTATION_AUDIT.md)
+
 ## Cloudflare Pages production
 
 Cloudflare Pages serves the full interface, the reviewed evidence trace and one read-only wallet function. The Helius credential is an encrypted production binding. The production API verified finalized SPYx holdings, and the published evidence matched the reviewed SHA-256. The local execution endpoint stays outside the deployment. [Production](https://trade-credit.pages.dev/) · [HTTPS route and RPC verification](../artifacts/evidence/cloudflare/public-http.txt) · [Deployment](DEPLOY.md)

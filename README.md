@@ -4,7 +4,7 @@
 
 A self-custody trader who wants to fund a perp from tokenized equities has to manage the loan, the margin account and repayment across venues. Trade Credit shows the full workflow with one session: pledge SPYx, borrow USDC, trade a SOL perpetual, and repay from the actual proceeds. Debt and margin stay visible independently.
 
-This is a **Solana hackathon prototype**. Demo Mode runs the trading workflow with synthetic balances. Wallet connects Phantom and Solflare to read actual xStocks from mainnet. The local browser lab executes the fixed Kamino and Phoenix workflow in LiteSVM with deployed program code and synthetic balances. The project has no affiliation with either protocol.
+This is a **Solana hackathon prototype**. Demo Mode runs the trading workflow with synthetic balances. Live Wallet connects Phantom or Solflare directly from the Dashboard header (or `/wallet`) to read actual xStocks from mainnet in a collapsible read-only portfolio. Locally (`npm run dev:lab`), Sandbox Trading runs deployed Kamino and Phoenix bytecode step by step inside a persistent LiteSVM VM with synthetic test funds. The project has no affiliation with either protocol.
 
 [Open Demo Mode](https://trade-credit.pages.dev/#app) · [Live Wallet](https://trade-credit.pages.dev/wallet) · [Standalone widget](https://trade-credit.pages.dev/widget) · [Technical Evidence](https://trade-credit.pages.dev/evidence)
 
@@ -33,7 +33,7 @@ npm run verify:release
 npm run demo        # http://127.0.0.1:4173
 ```
 
-Open `/wallet.html` on the local dev or preview server to connect Phantom or Solflare and read holdings. Run `npm run dev:lab` with the lab dependencies and program cache installed to access `/lab.html`. Run `npx playwright install chromium`, then `npm run test:e2e` after building. You can point `TRADE_CREDIT_CHROME` to an installed Chromium executable. [Cloudflare Pages, Vercel and local execution](docs/DEPLOY.md)
+Open `/#app` and click **Connect wallet** in the header (or visit `/wallet`) to connect Phantom or Solflare and read xStocks holdings. Run `npm run dev:lab` with the lab dependencies and program cache installed, open `http://127.0.0.1:5173/#app`, and switch to **Sandbox Trading (Local LiteSVM)** to run the step-by-step Kamino and Phoenix workflow. Run `npx playwright install chromium`, then `npm run test:e2e` after building. You can point `TRADE_CREDIT_CHROME` to an installed Chromium executable. [Cloudflare Pages, Vercel and local execution](docs/DEPLOY.md)
 
 ## Try a trade
 

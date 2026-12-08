@@ -12,13 +12,13 @@ Trade with your stocks. Trade Credit is an embeddable credit layer for decentral
 
 A holder can assemble this workflow manually across lending and perps interfaces. That leaves them to track steps, transfer amounts and recovery after partial fills or failed actions. Trade Credit gives the loan and trade a shared session, from quote through settlement and collateral release.
 
-**Demo Mode** runs the trading workflow with simulated positions and balances. The dashboard, standalone React widget and independent consumer use the same TypeScript SDK core. **Live Wallet** connects Phantom or Solflare through Wallet Standard and reads finalized xStocks balances from Solana mainnet. **Local Protocol Execution** runs deployed Kamino and Phoenix program code with synthetic balances and separate fixture signers. All application code, SDK modules, UI, tests, and local LiteSVM proofs were built during this hackathon. [Capability matrix](IMPLEMENTATION_AUDIT.md)
+**Demo Mode** runs the trading workflow with simulated positions and balances. The dashboard, standalone React widget and independent consumer use the same TypeScript SDK core. **Live Wallet** connects Phantom or Solflare directly from the Dashboard header (or `/wallet`) through Wallet Standard and reads finalized xStocks balances from Solana mainnet in a collapsible read-only portfolio. **Sandbox Trading (Local LiteSVM)** runs deployed Kamino and Phoenix bytecode step by step inside a persistent local VM (`npm run dev:lab`) with synthetic fixture balances. All application code, SDK modules, UI, tests, and local LiteSVM proofs were built during this hackathon. [Capability matrix](IMPLEMENTATION_AUDIT.md)
 
 ### Scope transparency (REAL vs SIMULATED vs NOT IMPLEMENTED)
 
-- **REAL:** TypeScript SDK core (quote checks, session isolation, workflow planning, reconciliation), standalone React widget shell, Live Wallet read-only Phantom/Solflare Wallet Standard integration + Solana mainnet xStocks balance API (`/api/wallet-balances`), and local LiteSVM execution of deployed Kamino Lend and Phoenix Rise bytecode with synthetic balances.
-- **SIMULATED:** Browser Dashboard and Widget trades, synthetic SPYx/USDC balances, LTV (`60%` demo liquidation LTV) and liquidation stress scenarios, partial/no fills, and interruption recovery flows.
-- **NOT IMPLEMENTED:** Mainnet signing or live trading transactions, live user Kamino obligations or Phoenix trader positions in `/wallet`, atomic full Close & Repay, and cross-chain ingress (kept on roadmap).
+- **REAL:** TypeScript SDK core (quote checks, session isolation, workflow planning, reconciliation), standalone React widget shell, Header Live Wallet read-only Phantom/Solflare Wallet Standard integration + Solana mainnet xStocks balance API (`/api/wallet-balances`, verified live with Phantom and AMZNx on production), and step-by-step local LiteSVM execution (`Initialize` -> `Atomic Open` -> `Close & Cooldown` -> `Repay` -> `Release`) of deployed Kamino Lend and Phoenix Rise bytecode with synthetic fixture funds.
+- **SIMULATED:** Browser Demo Mode and Widget trades, synthetic SPYx/USDC balances, LTV (`60%` demo liquidation LTV) and liquidation stress scenarios, partial/no fills, and interruption recovery flows.
+- **NOT IMPLEMENTED:** Mainnet signing or live trading transactions, live user Kamino obligations or Phoenix trader positions, editable collateral/leverage parameters inside LiteSVM Sandbox, atomic full Close & Repay, and cross-chain ingress (kept on roadmap).
 
 ## What to try
 

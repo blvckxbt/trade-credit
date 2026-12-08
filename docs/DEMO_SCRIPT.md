@@ -4,34 +4,26 @@
 
 ## Setup before recording
 
-- Open four browser tabs in advance:
-  1. `https://trade-credit.pages.dev/` (Landing and Demo Mode)
-  2. `https://trade-credit.pages.dev/wallet` (Live Wallet, read only)
-  3. `https://trade-credit.pages.dev/evidence` (Technical Evidence and JSON trace)
-  4. `https://trade-credit.pages.dev/widget` (Standalone React widget)
-- Keep the environment label visible in every shot (`DEMO`, `Live Wallet · Solana mainnet · Read only`, `Local Protocol Execution · LiteSVM`).
-- Use only a test wallet or crop the public address in Live Wallet. Never display private keys or signing prompts.
-- Keep spoken numbers tied strictly to their environment (Demo Mode vs Live Wallet vs Local LiteSVM).
+- Open two windows or three tabs in advance:
+  1. `https://trade-credit.pages.dev/` (Public Landing, Demo Mode, and Header Live Wallet)
+  2. `http://127.0.0.1:5173/#app` (Local `npm run dev:lab` switched to **Sandbox Trading (Local LiteSVM)**, VM already initialized to **Ready to trade** for smooth pacing)
+  3. `https://trade-credit.pages.dev/widget` and `https://trade-credit.pages.dev/evidence`
+- Keep the top-right mode badge visible in every shot (`DEMO` on public Demo Mode, `SANDBOX · LITESVM` in local Sandbox Trading).
+- Use a test wallet or keep the shortened header address visible (`7xMo...1111`). Never show private keys or mainnet signing prompts.
 
-## Shot-by-shot script (90s, ~205 words)
+## Shot-by-shot script (90s, ~210 words)
 
-| Time | Mode label | On screen | Voiceover (English) |
+| Time | Mode badge | On screen | Voiceover (English) |
 | --- | --- | --- | --- |
-| 0-12s | DEMO | Landing at `trade-credit.pages.dev`. Scroll briefly to show `xStocks -> Kamino -> Phoenix` and execution modes. | "If you hold tokenized stocks on Solana, you still need USDC to trade perpetuals. Trade Credit gives the collateral loan and the perpetual trade one shared workflow." |
-| 12-34s | SIMULATED (Demo Mode) | Click **Launch demo** (`/#app`). Select **Loss**, click **Review & trade**, then **Trade with stocks**. Point briefly to `20.1% / 60% liquidation LTV` and the separate Collateral risk and Perp margin risk cards. Click **Close & repay** -> **Confirm close & repay**. | "In Demo Mode, synthetic SPYx funds a simulated SOL perpetual. LTV and both liquidation risks stay visible separately. When this example loses three hundred dollars, seven hundred USDC goes toward the loan. Three hundred and five stays due, and the ten SPYx remain pledged until cleared." |
-| 34-48s | REAL (Live Wallet, read only) | Switch to `/wallet` on HTTPS. Connect Phantom or Solflare (no signing prompt). Show authorized account, xStocks holdings (or empty state), and finalized Solana slot. | "Live Wallet connects Phantom or Solflare through Wallet Standard to read actual xStocks on Solana mainnet. It only authorizes the public address with no signature, and reads balances at a finalized slot." |
-| 48-72s | REAL (Local LiteSVM proof) | Switch to `/evidence`. Highlight `762 bytes · 359,412 CU`, `25 accounts preserved`, and sequential settlement (`9.988949 USDC repaid`, `0.011052 USDC still due`). | "Separately, deployed Kamino and Phoenix programs committed the joint opening in one local LiteSVM transaction: 762 bytes and 359,412 compute units. A forced Phoenix failure rolled back all 25 checked accounts. Settlement ran sequentially, and a fixture wallet cleared the small residual debt to release collateral." |
-| 72-83s | REAL SDK + SIMULATED trade | Click **Download Kamino and Phoenix JSON**, briefly show the JSON trace, then switch to `/widget` showing the independent React widget and captured mainnet market snapshot. | "Judges can download the full program logs and before-and-after state, or reproduce the run locally. The standalone React widget runs the same TypeScript SDK core in Demo Mode." |
-| 83-90s | Closing | Return to `trade-credit.pages.dev` landing with URL clearly visible in the address bar. | "Trade Credit. Trade with your stocks. Do not sell them upfront." |
-
-## Fallback line (if recording without an xStocks-funded wallet)
-
-At 34-48s, connect an empty test wallet on `/wallet` to show the read-only empty state and finalized slot, or show the verified public SPYx API response (`/api/wallet-balances`), and say:
-
-> "Live Wallet connects Phantom or Solflare read only with no signature, and the production balance API verified SPYx holdings on Solana mainnet at a finalized slot."
+| 0-10s | DEMO | Landing at `trade-credit.pages.dev`. Click **Launch demo** (`/#app`). | "If you hold tokenized stocks on Solana, you still need USDC to trade perpetuals. Trade Credit unifies the collateral loan and perpetual trade in one workspace." |
+| 10-28s | DEMO (Header Live Wallet) | Click **Connect wallet** in the top-right header -> **Connect Phantom**. Show shortened address, copy control, and the collapsible read-only portfolio showing real mainnet xStocks (for example AMZNx or SPYx), collateral availability status, and finalized slot. Collapse the portfolio. | "Connecting Phantom or Solflare right in the header reads actual xStocks on Solana mainnet at a finalized slot, with no signature and no mainnet execution. Real wallet holdings stay strictly separate from demo and test funds." |
+| 28-48s | SIMULATED (Demo Mode) | Select **Loss**, click **Review & trade** -> **Trade with stocks**. Show `20.1% / 60% liquidation LTV` and the separate Collateral and Perp risk cards. Click **Close & repay** -> **Confirm close & repay**, showing `$305.00` remaining debt and `10.00 SPYx` still pledged. | "In Demo Mode, synthetic SPYx funds a simulated SOL perpetual. LTV and both liquidation risks stay separate. When this trade loses three hundred dollars, seven hundred repays the loan, three hundred and five remains due, and SPYx stays pledged until cleared." |
+| 48-74s | REAL (Sandbox Trading · Local LiteSVM) | Switch to local `Sandbox Trading (Local LiteSVM)` (`SANDBOX · LITESVM` badge). Click **Review & Open** -> **Confirm Borrow & Open** (show 1 SPYx pledged, 10 USDC Kamino debt, 0.01 SOL long on Phoenix, real Kamino VM LTV). Click **Close & Repay** (show Phoenix cooldown slot warp and `$0.011052` residual debt + explicit synthetic top-up notice), then **Repay Residual & Release SPYx**. Expand technical program logs briefly. | "Locally, Sandbox Trading runs deployed Kamino and Phoenix bytecode inside one persistent LiteSVM VM with synthetic test funds. Borrowing and opening commit atomically in one 762-byte transaction after verifying rollback. Closing runs sequentially across the Phoenix cooldown, surfaces the residual debt, and releases SPYx once cleared." |
+| 74-84s | REAL SDK + Public Evidence | Flash `/evidence` (downloadable JSON trace) and `/widget` (independent React widget + mainnet market snapshot). | "Judges can download the full program logs on Technical Evidence, or embed the same TypeScript SDK via the standalone React widget." |
+| 84-90s | Closing | Return to `trade-credit.pages.dev` with URL visible. | "Trade Credit. Trade with your stocks. Do not sell them upfront." |
 
 ## Boundary reminders (do not overclaim in narration)
 
-- **REAL:** TypeScript SDK core, read-only Phantom/Solflare Wallet Standard connection + mainnet xStocks balance API, and local LiteSVM execution of deployed Kamino and Phoenix bytecode with synthetic balances.
-- **SIMULATED:** Browser Dashboard and Widget trading, quotes, LTV/liquidation stress scenarios, and session recovery.
-- **NOT IMPLEMENTED:** Mainnet trading/signing, live user Kamino/Phoenix positions, atomic full Close & Repay, and cross-chain ingress.
+- **REAL:** TypeScript SDK core, read-only Phantom/Solflare Wallet Standard header connection + mainnet xStocks balance API, and step-by-step local LiteSVM execution of deployed Kamino and Phoenix bytecode with synthetic fixture funds.
+- **SIMULATED:** Browser Demo Mode and Widget trades, synthetic balances, LTV/liquidation stress scenarios, and session recovery.
+- **NOT IMPLEMENTED:** Mainnet transaction signing or deposits, live user Kamino/Phoenix positions, configurable parameters inside LiteSVM Sandbox, atomic full Close & Repay, and cross-chain ingress.

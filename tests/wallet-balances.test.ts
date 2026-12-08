@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { isPublicKey, parseXStocks, walletBalances } from '../server/wallet-balances.ts'
 import { onRequest as pagesWalletBalances } from '../functions/api/wallet-balances.ts'
+import { collateralAvailability, summarizeCollateral } from '../src/wallet/collateral.ts'
 
 const address = '11111111111111111111111111111111'
 const token2022 = 'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb'
@@ -124,5 +125,21 @@ describe('read-only Solana portfolio', () => {
     expect(response.status).toBe(502)
     expect(rpc).toHaveBeenCalledTimes(1)
     expect(rpc.mock.calls[0][1].redirect).toBe('manual')
+  })
+})
+
+describe('xStocks collateral availability', () => {
+  it('classifies verified SPYx reserve, unwired xStocks like AMZNx, and frozen accounts honestly', () => {
+    const holdings = [
+      { mint: spyx, symbol: 'SPYx', raw: '100000000', amount: '1', accounts: 1, frozenAccounts: 0 },
+      { mint: 'Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg', symbol: 'AMZNx', raw: '125000000', amount: '1.25', accounts: 1, frozenAccounts: 0 },
+      { mint: spyx, symbol: 'SPYx', raw: '50000000', amount: '0.5', accounts: 1, frozenAccounts: 1 },
+      { mint: spyx, symbol: 'SPYx', raw: '50000000', amount: '0.5', accounts: 2, frozenAccounts: 1 },
+    ]
+    expect(collateralAvailability(holdings[0]).tone).toBe('verified')
+    expect(collateralAvailability(holdings[1]).tone).toBe('neutral')
+    expect(collateralAvailability(holdings[2]).badge).toContain('Frozen')
+    expect(collateralAvailability(holdings[3]).badge).toContain('Partially frozen')
+    expect(summarizeCollateral(holdings)).toEqual({ total: 4, verifiedReserve: 1, unwired: 1, frozen: 2 })
   })
 })

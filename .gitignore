@@ -16,3 +16,5 @@ artifacts/evidence/local-ui/
 .vercel/
 .wrangler/
 .dev.vars*
+TRADE_CREDIT_FULL_AUDIT.pdf
+artifacts/audit/

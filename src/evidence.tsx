@@ -38,7 +38,7 @@ function TechnicalEvidence() {
         <h2>Reproduce locally</h2>
         <p className="panel-note">Use the Trade Credit source checkout and Node.js 22.12+ or 24. The lab installs separately from the browser app.</p>
         <pre className="evidence-code"><code>{setup}</code></pre>
-        <p className="panel-note">Open <code>http://127.0.0.1:5173/lab.html</code> and choose <strong>Run local trade and settlement</strong>. Download the fresh result from the browser.</p>
+        <p className="panel-note">Open <code>http://127.0.0.1:5173/#app</code> and switch to <strong>Sandbox Trading (Local LiteSVM)</strong> to run each Kamino and Phoenix stage step by step and download the fresh JSON trace.</p>
         <p className="panel-note">Kamino Lend 14.0.1 · Phoenix Rise 0.13.0 · LiteSVM 1.6.3</p>
       </section>
       <dl className="mode-notes" aria-label="Execution modes">
