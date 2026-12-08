@@ -5,7 +5,7 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { createInterface } from 'node:readline'
 import type { IncomingMessage, ServerResponse } from 'node:http'
-import type { SandboxState } from '../src/lab/sandbox-types.ts'
+import type { SandboxScenario, SandboxState } from '../src/lab/sandbox-types.ts'
 
 const localAddresses = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1'])
 const postActions = new Map<string, 'reset' | 'open' | 'close' | 'release'>([
@@ -45,7 +45,7 @@ export function localSandbox(root: string) {
     return proc
   }
 
-  function callWorker(action: 'state' | 'reset' | 'open' | 'close' | 'release') {
+  function callWorker(action: 'state' | 'reset' | 'open' | 'close' | 'release', scenario?: SandboxScenario) {
     const proc = ensureWorker()
     const id = randomUUID()
     return new Promise<WorkerReply>((resolveReply, rejectReply) => {
@@ -57,7 +57,7 @@ export function localSandbox(root: string) {
         resolve: r => { clearTimeout(timer); resolveReply(r) },
         reject: e => { clearTimeout(timer); rejectReply(e) },
       }
-      proc.stdin.write(JSON.stringify({ id, action }) + '\n')
+      proc.stdin.write(JSON.stringify({ id, action, ...(scenario ? { scenario } : {}) }) + '\n')
     })
   }
 
@@ -75,9 +75,10 @@ export function localSandbox(root: string) {
       if (!isLocalHost || (request.method !== 'GET' && origin !== 'http://' + host)) {
         send(response, 403, { error: 'Sandbox API accepts same-origin requests on localhost only.' }); return
       }
-      const path = (request.url ?? '').split('?')[0]
+      const parsedUrl = new URL(request.url ?? '/', 'http://localhost')
+      const path = parsedUrl.pathname
       if (request.method === 'GET' && path === '/api/local-sandbox') {
-        if (!child) { send(response, 200, { sessionId: '', stage: 'uninitialized', rpcHost: '', balances: null, steps: [] }); return }
+        if (!child) { send(response, 200, { sessionId: '', scenario: 'profit', stage: 'uninitialized', rpcHost: '', balances: null, steps: [] }); return }
         if (busy) { send(response, 409, { error: 'A LiteSVM sandbox step is currently executing.' }); return }
         busy = true
         try { const r = await callWorker('state'); send(response, 200, r.data) }
@@ -92,7 +93,9 @@ export function localSandbox(root: string) {
       if (busy) { send(response, 409, { error: 'A LiteSVM sandbox step is already in progress.' }); return }
       busy = true
       try {
-        const reply = await callWorker(action)
+        const scenarioParam = parsedUrl.searchParams.get('scenario')
+        const scenario: SandboxScenario | undefined = scenarioParam === 'loss' ? 'loss' : scenarioParam === 'profit' ? 'profit' : undefined
+        const reply = await callWorker(action, scenario)
         if (reply.data.sessionId) {
           const dir = resolve(root, 'artifacts/evidence/local-ui', reply.data.sessionId)
           await mkdir(dir, { recursive: true })

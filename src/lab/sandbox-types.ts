@@ -1,4 +1,5 @@
 export type SandboxStage = 'uninitialized' | 'ready' | 'open' | 'residual_debt' | 'completed'
+export type SandboxScenario = 'profit' | 'loss'
 
 export type SandboxBalances = {
   walletAddress: string
@@ -25,6 +26,10 @@ export type SandboxBalances = {
   kaminoLiquidationLtvPct: number | null
   kaminoLtvPct: string | null
   residualTopUpDisplay: string | null
+  tradeProceedsDisplay: string | null
+  realizedPnlDisplay: string | null
+  netProfitUsdcDisplay: string | null
+  gasSpentSolDisplay: string | null
 }
 
 export type SandboxStepRecord = {
@@ -42,6 +47,7 @@ export type SandboxStepRecord = {
 
 export type SandboxState = {
   sessionId: string
+  scenario: SandboxScenario
   stage: SandboxStage
   rpcHost: string
   balances: SandboxBalances | null

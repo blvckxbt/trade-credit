@@ -5,7 +5,8 @@ import { address, createNoopSigner, lamports } from '@solana/kit'
 import type { Address } from '@solana/kit'
 import { KaminoAction, KaminoMarket, KaminoObligation, Obligation, U64_MAX, VanillaObligation, getAssociatedTokenAddress } from '@kamino-finance/klend-sdk'
 import {
-  buildDepositIxsResolved, buildMarketOrderPacketFromMarketParams, buildPlaceMarketOrderIxResolved, buildWithdrawIxsResolved,
+  buildCancelAllIxResolved, buildDepositIxsResolved, buildLimitOrderPacketFromMarketParams,
+  buildMarketOrderPacketFromMarketParams, buildPlaceLimitOrderIxResolved, buildPlaceMarketOrderIxResolved, buildWithdrawIxsResolved,
   decodeGlobalConfiguration, decodeTrader, EMBER_PROGRAM_ADDRESS, getAssociatedTokenAccountAddress, OrderFlags, PHOENIX_PROGRAM_ADDRESS, Side,
 } from '@ellipsis-labs/rise'
 import type { BuildDepositIxsResolvedInput, BuildPlaceMarketOrderIxResolvedInput, BuildWithdrawIxsResolvedInput } from '@ellipsis-labs/rise'
@@ -15,7 +16,7 @@ import { addLocalTokenBalance, addPrograms, createLocalLookupTable, forkRpc, fro
 import { readKamino } from './markets.mts'
 import { nextSolanaAction } from '../../src/sdk/solana-sequence.ts'
 import { addresses, pretty, readAccounts, rpcHost, safeError } from './rpc.mts'
-import type { SandboxBalances, SandboxStage, SandboxState, SandboxStepRecord } from '../../src/lab/sandbox-types.ts'
+import type { SandboxBalances, SandboxScenario, SandboxStage, SandboxState, SandboxStepRecord } from '../../src/lab/sandbox-types.ts'
 
 type FixtureIx = { name: string; programId: string; accounts: { pubkey: string; isSigner: boolean; isWritable: boolean }[]; dataBase64: string }
 type RiseFixture = {
@@ -81,9 +82,13 @@ async function loadStaticFixtures() {
 
 type Session = {
   sessionId: string
+  scenario: SandboxScenario
   stage: SandboxStage
   simulation: LiteSVM
   signer: Keypair
+  makerSigner: Keypair
+  initialSolLamports: bigint
+  tradeProceedsRaw: bigint | null
   owner: ReturnType<typeof createNoopSigner>
   snapshot: Awaited<ReturnType<typeof readKamino>>
   forkMarket: KaminoMarket
@@ -95,6 +100,7 @@ type Session = {
   phoenixOpening: (amount: bigint) => TransactionInstruction[]
   phoenixClose: TransactionInstruction
   phoenixWithdraw: (amount: bigint) => TransactionInstruction[]
+  shiftMarketUp: () => TransactionInstruction[]
   combinedIxs: TransactionInstruction[]
   steps: SandboxStepRecord[]
 }
@@ -149,6 +155,12 @@ function readBalances(s: Session): SandboxBalances {
     if (collateralUsd > 0) kaminoLtvPct = ((debtUsd / collateralUsd) * 100).toFixed(2)
   }
   const residualTopUpDisplay = debtRaw > usdcRaw ? fmt(debtRaw - usdcRaw + 1n, 6) : null
+  const tradeProceedsDisplay = s.tradeProceedsRaw !== null ? fmt(s.tradeProceedsRaw, 6) : null
+  const realizedPnlRaw = s.tradeProceedsRaw !== null ? s.tradeProceedsRaw - BORROW_USDC : null
+  const realizedPnlDisplay = realizedPnlRaw !== null ? (realizedPnlRaw >= 0n ? '+' : '') + fmt(realizedPnlRaw, 6) : null
+  const netProfitUsdcDisplay = s.stage === 'completed' && s.scenario === 'profit' ? fmt(usdcRaw, 6) : null
+  const gasSpentRaw = s.initialSolLamports - solLamports
+  const gasSpentSolDisplay = gasSpentRaw > 0n ? fmt(gasSpentRaw, 9, 6) : '0.000000'
   return {
     walletAddress: s.signer.publicKey.toBase58(),
     obligationAddress: s.obligationAddress,
@@ -167,15 +179,19 @@ function readBalances(s: Session): SandboxBalances {
     kaminoLiquidationLtvPct,
     kaminoLtvPct,
     residualTopUpDisplay,
+    tradeProceedsDisplay,
+    realizedPnlDisplay,
+    netProfitUsdcDisplay,
+    gasSpentSolDisplay,
   }
 }
 
 function exportState(s: Session | null): SandboxState {
-  if (!s) return { sessionId: '', stage: 'uninitialized', rpcHost, balances: null, steps: [] }
-  return { sessionId: s.sessionId, stage: s.stage, rpcHost, balances: readBalances(s), steps: s.steps }
+  if (!s) return { sessionId: '', scenario: 'profit', stage: 'uninitialized', rpcHost, balances: null, steps: [] }
+  return { sessionId: s.sessionId, scenario: s.scenario, stage: s.stage, rpcHost, balances: readBalances(s), steps: s.steps }
 }
 
-async function initSandbox(): Promise<SandboxState> {
+async function initSandbox(scenario: SandboxScenario = 'profit'): Promise<SandboxState> {
   const { fixture, snapshot, mints } = await loadStaticFixtures()
   const simulation = new LiteSVM().withLogBytesLimit(40_000n)
   simulation.warpToSlot(snapshot.instant.slot)
@@ -277,13 +293,32 @@ async function initSandbox(): Promise<SandboxState> {
   const openIx = order(Side.Bid, false)
   const closeIx = order(Side.Ask, true)
   const withdraw = (amount: bigint) => buildWithdrawIxsResolved({ exchange, trader, amount }).instructions.map(fromKit)
+  const makerActor = fixture.actors.find(i => i.name === 'orderbookTrader')!
+  const makerSigner = keys.get(makerActor.pubkey)!
+  const makerTrader: BuildDepositIxsResolvedInput['trader'] = {
+    authority: address(makerActor.pubkey) as BuildDepositIxsResolvedInput['trader']['authority'],
+    traderAccount: address(makerActor.traderAccount) as BuildDepositIxsResolvedInput['trader']['traderAccount'],
+    usdcTokenAccount: replacement.get(makerActor.fakeUsdcTokenAccount)! as BuildDepositIxsResolvedInput['trader']['usdcTokenAccount'],
+    phoenixTokenAccount: address(makerActor.phoenixTokenAccount) as BuildDepositIxsResolvedInput['trader']['phoenixTokenAccount'],
+  }
+  const shiftMarketUp = () => [
+    fromKit(buildCancelAllIxResolved({ exchange, market: marketCtx, trader: makerTrader })),
+    fromKit(buildPlaceLimitOrderIxResolved({
+      exchange, market: marketCtx, trader: makerTrader,
+      orderPacket: buildLimitOrderPacketFromMarketParams({
+        side: Side.Bid, baseUnits: '0.05', priceUsd: '165',
+      }, { tickSize: market.tickSizeInQuoteLotsPerBaseLot, baseLotsDecimals: market.baseLotDecimals }),
+    })),
+  ]
 
   active = {
-    sessionId: randomUUID(), stage: 'ready', simulation, signer, owner, snapshot, forkMarket,
-    obligationAddress, spyxAta, usdcAta, traderAddress: trader.traderAccount, globalConfigAddress: exchange.globalConfigurationAddress,
-    phoenixOpening: amount => [...deposit(amount), openIx], phoenixClose: closeIx, phoenixWithdraw: withdraw, combinedIxs,
+    sessionId: randomUUID(), scenario, stage: 'ready', simulation, signer, makerSigner,
+    initialSolLamports: simulation.getBalance(owner.address) ?? 0n, tradeProceedsRaw: null,
+    owner, snapshot, forkMarket, obligationAddress, spyxAta, usdcAta, traderAddress: trader.traderAccount,
+    globalConfigAddress: exchange.globalConfigurationAddress,
+    phoenixOpening: amount => [...deposit(amount), openIx], phoenixClose: closeIx, phoenixWithdraw: withdraw, shiftMarketUp, combinedIxs,
     steps: [{
-      step: 'sandbox-init', title: 'Initialize isolated LiteSVM Sandbox VM', protocol: 'LiteSVM',
+      step: 'sandbox-init', title: 'Initialize isolated LiteSVM Sandbox VM (' + (scenario === 'profit' ? 'Profit Scenario' : 'Loss Regression') + ')', protocol: 'LiteSVM',
       result: 'local VM ready',
       note: 'Loaded deployed Kamino, Phoenix and Ember programs. Funded fixture wallet with 1.00000000 synthetic SPYx, 0.000000 USDC and 110.0000 SOL (10 SOL Rise fixture + 100 SOL local gas).',
     }],
@@ -339,6 +374,13 @@ async function closeAndRepay(): Promise<SandboxState> {
   if (!active || active.stage !== 'open') throw new Error('Open a position before closing and repaying.')
   const s = active
   const budget = ComputeBudgetProgram.setComputeUnitLimit({ units: 1_400_000 })
+  if (s.scenario === 'profit') {
+    const shifted = transact(s.simulation, [budget, ...s.shiftMarketUp()], s.makerSigner)
+    s.steps.push(formatStep('controlled-market-shift', 'Controlled test market: fixture maker posts $165.00 SOL bid', 'Phoenix', shifted,
+      { maker: s.makerSigner.publicKey.toBase58(), priorPriceUsd: '~150.00' }, { makerBidUsd: '165.00', sizeSol: '0.05' },
+      'Controlled local test market shift using fixture orderbookTrader so reduce-only close fills above entry (not live market profit).'))
+    if (shifted.result !== 'local execution confirmed') throw new Error('Controlled test market shift failed on Phoenix orderbook.')
+  }
   const beforeClose = readBalances(s)
   const closed = transact(s.simulation, [budget, s.phoenixClose], s.signer)
   const afterClose = readBalances(s)
@@ -360,6 +402,7 @@ async function closeAndRepay(): Promise<SandboxState> {
   }
   const beforeWithdraw = readBalances(s)
   const withdrawn = transact(s.simulation, [budget, ...s.phoenixWithdraw(withdrawable)], s.signer)
+  s.tradeProceedsRaw = withdrawable
   const afterWithdraw = readBalances(s)
   s.steps.push(formatStep('withdraw', 'Withdraw confirmed USDC proceeds from Phoenix', 'Phoenix', withdrawn, beforeWithdraw, afterWithdraw))
   if (withdrawn.result !== 'local execution confirmed') throw new Error('Phoenix withdrawal did not confirm.')
@@ -373,19 +416,46 @@ async function closeAndRepay(): Promise<SandboxState> {
     outstandingDebt: debt, borrowedUsdc: BORROW_USDC, sessionUsdc, sessionMargin: 0n, positionLots: 0n, orderCheck: 'no-fill',
   }, 'settle')
   if (plan.kind !== 'repay') throw new Error('Unexpected settlement action: ' + plan.kind)
+  const fullFromProceeds = sessionUsdc >= debt
   const repayAction = await KaminoAction.buildRepayTxns({
     kaminoMarket: s.forkMarket, owner: s.owner, obligation: obl, useV2Ixs: true, currentLedgerInstant: s.snapshot.instant,
     scopeRefreshConfig: undefined, includeAtaIxs: false, initUserMetadata: NON_INITIAL_META,
-    reserveAddress: addresses.debtReserve, amount: plan.amount.toString(),
+    reserveAddress: addresses.debtReserve, amount: fullFromProceeds ? U64_MAX : plan.amount.toString(),
   })
   const repayIxs = KaminoAction.actionToIxs(repayAction).map(fromKit)
   await mirrorInstructionAccounts(s.simulation, repayIxs, s.snapshot.instant.slot)
   const beforeRepay = readBalances(s)
   const repaid = transact(s.simulation, repayIxs, s.signer)
   const afterRepay = readBalances(s)
-  s.steps.push(formatStep('repayAvailableProceeds', 'Apply confirmed Phoenix USDC proceeds to Kamino loan', 'Kamino', repaid, beforeRepay, afterRepay,
-    'Residual debt of ' + afterRepay.kaminoDebtDisplay + ' USDC keeps SPYx pledged until cleared.'))
-  if (repaid.result !== 'local execution confirmed') throw new Error('Kamino partial repayment did not confirm.')
+  s.steps.push(formatStep(fullFromProceeds ? 'repay' : 'repayAvailableProceeds',
+    fullFromProceeds ? 'Repay full Kamino loan directly from trade proceeds (debt -> 0)' : 'Apply confirmed Phoenix USDC proceeds to Kamino loan',
+    'Kamino', repaid, beforeRepay, afterRepay,
+    fullFromProceeds
+      ? 'Zero synthetic USDC top-up used; trade proceeds (' + fmt(withdrawable, 6) + ' USDC) cleared debt and left ' + afterRepay.usdcDisplay + ' USDC profit.'
+      : 'Residual debt of ' + afterRepay.kaminoDebtDisplay + ' USDC keeps SPYx pledged until cleared.'))
+  if (repaid.result !== 'local execution confirmed') throw new Error('Kamino repayment did not confirm.')
+
+  if (fullFromProceeds && afterRepay.kaminoDebtRaw === '0') {
+    const clearedObl = readObligation(s)
+    if (!clearedObl) throw new Error('Missing Kamino obligation after full repayment.')
+    const withdrawAction = await KaminoAction.buildWithdrawTxns({
+      kaminoMarket: s.forkMarket, owner: s.owner, obligation: clearedObl, useV2Ixs: true, currentLedgerInstant: s.snapshot.instant,
+      scopeRefreshConfig: undefined, includeAtaIxs: false, initUserMetadata: NON_INITIAL_META,
+      reserveAddress: addresses.collateralReserve, amount: U64_MAX,
+    })
+    const withdrawIxs = KaminoAction.actionToIxs(withdrawAction).map(fromKit)
+    await mirrorInstructionAccounts(s.simulation, withdrawIxs, s.snapshot.instant.slot)
+    const beforeRelease = readBalances(s)
+    const released = transact(s.simulation, withdrawIxs, s.signer)
+    const afterRelease = readBalances(s)
+    s.steps.push(formatStep('withdrawCollateral', 'Release pledged SPYx collateral from Kamino', 'Kamino', released, beforeRelease, afterRelease,
+      'Returned ' + afterRelease.spyxDisplay + ' SPYx and kept ' + afterRelease.usdcDisplay + ' USDC net profit in the test wallet.'))
+    if (released.result !== 'local execution confirmed' || BigInt(afterRelease.spyxRaw) < DEPOSIT_SPYX - 1n) {
+      throw new Error('Kamino collateral release did not confirm.')
+    }
+    s.stage = 'completed'
+    return exportState(s)
+  }
   s.stage = BigInt(afterRepay.kaminoDebtRaw) > 0n ? 'residual_debt' : 'completed'
   return exportState(s)
 }
@@ -448,11 +518,11 @@ for await (const line of rl) {
   if (!line.trim()) continue
   let id = ''
   try {
-    const req = JSON.parse(line) as { id: string; action: 'state' | 'reset' | 'open' | 'close' | 'release' }
+    const req = JSON.parse(line) as { id: string; action: 'state' | 'reset' | 'open' | 'close' | 'release'; scenario?: SandboxScenario }
     id = req.id
     let data: SandboxState
     if (req.action === 'state') data = exportState(active)
-    else if (req.action === 'reset') data = await initSandbox()
+    else if (req.action === 'reset') data = await initSandbox(req.scenario === 'loss' ? 'loss' : 'profit')
     else if (req.action === 'open') data = await openPosition()
     else if (req.action === 'close') data = await closeAndRepay()
     else if (req.action === 'release') data = await repayResidualAndRelease()

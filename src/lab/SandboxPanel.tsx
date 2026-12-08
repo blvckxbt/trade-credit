@@ -4,7 +4,7 @@ import {
   Layers3, LockKeyhole, RotateCcw, Terminal, TriangleAlert, X, Zap,
 } from 'lucide-react'
 import { shortAddress } from '../wallet/HeaderWallet.tsx'
-import type { SandboxStage, SandboxState, SandboxStepRecord } from './sandbox-types.ts'
+import type { SandboxScenario, SandboxStage, SandboxState, SandboxStepRecord } from './sandbox-types.ts'
 
 const stageLabels: Record<SandboxStage, string> = {
   uninitialized: 'VM not started',
@@ -18,7 +18,7 @@ const lifecycle = [
   { id: 'sandbox-init', label: 'Initialize' },
   { id: 'cross-program atomic opening', label: 'Atomic Open' },
   { id: 'closeReduceOnly', label: 'Close & Cooldown' },
-  { id: 'repayAvailableProceeds', label: 'Repay' },
+  { id: 'repay', label: 'Repay', alt: 'repayAvailableProceeds' },
   { id: 'withdrawCollateral', label: 'Release' },
 ] as const
 
@@ -93,7 +93,8 @@ function shortNum(display: string, decimals = 2) {
 }
 
 export default function SandboxPanel() {
-  const [state, setState] = useState<SandboxState>({ sessionId: '', stage: 'uninitialized', rpcHost: '', balances: null, steps: [] })
+  const [state, setState] = useState<SandboxState>({ sessionId: '', scenario: 'profit', stage: 'uninitialized', rpcHost: '', balances: null, steps: [] })
+  const [selectedScenario, setSelectedScenario] = useState<SandboxScenario>('profit')
   const [busy, setBusy] = useState('')
   const [notice, setNotice] = useState('')
   const [error, setError] = useState('')
@@ -101,16 +102,22 @@ export default function SandboxPanel() {
 
   useEffect(() => {
     void fetch('/api/local-sandbox', { cache: 'no-store' })
-      .then(async res => { if (res.ok) setState(await res.json() as SandboxState) }).catch(() => {})
+      .then(async res => {
+        if (!res.ok) return
+        const data = await res.json() as SandboxState
+        setState(data)
+        if (data.scenario) setSelectedScenario(data.scenario)
+      }).catch(() => {})
   }, [])
 
-  async function call(action: 'reset' | 'open' | 'close' | 'release', label: string, doneMessage = '') {
+  async function call(action: 'reset' | 'open' | 'close' | 'release', label: string, doneMessage = '', scenario?: SandboxScenario) {
     setBusy(label); setError(''); setNotice(''); setReviewOpen(false)
     try {
-      const res = await fetch('/api/local-sandbox/' + action, { method: 'POST', credentials: 'omit', cache: 'no-store' })
+      const qs = action === 'reset' ? '?scenario=' + (scenario ?? selectedScenario) : ''
+      const res = await fetch('/api/local-sandbox/' + action + qs, { method: 'POST', credentials: 'omit', cache: 'no-store' })
       if (!res.headers.get('content-type')?.includes('application/json')) throw new Error('Start the local lab server with npm run dev:lab.')
       const data = await res.json() as SandboxState & { error?: string }
-      if (data.stage) setState(data)
+      if (data.stage) { setState(data); setSelectedScenario(data.scenario) }
       if (!res.ok) throw new Error(data.error ?? 'Local LiteSVM execution failed.')
       if (doneMessage) setNotice(doneMessage)
     } catch (err) {
@@ -126,7 +133,7 @@ export default function SandboxPanel() {
 
   return <div className="sandbox-root" data-testid="sandbox-panel">
     <ol className="lifecycle-strip" aria-label="Executed LiteSVM stages">{lifecycle.map((item, i) => {
-      const done = doneSteps.has(item.id)
+      const done = doneSteps.has(item.id) || ('alt' in item && doneSteps.has(item.alt))
       return <li key={item.id} className={done ? 'done' : ''}><span>{done ? <Check size={12} /> : i + 1}</span>{item.label}</li>
     })}</ol>
 
@@ -176,15 +183,30 @@ export default function SandboxPanel() {
           <div><strong>SOL-PERP · Long</strong><small>Fixed LiteSVM fixture</small></div>
           <strong className="asset-value">0.01 <small>SOL</small></strong>
         </div>
+        <div className="segments" role="group" aria-label="LiteSVM market scenario">
+          <button type="button" className={selectedScenario === 'profit' ? 'selected long' : ''} disabled={Boolean(busy)}
+            onClick={() => { setSelectedScenario('profit'); if (state.stage !== 'uninitialized') void call('reset', 'Switching VM to Profit Scenario...', 'Switched to Profit Scenario (controlled local test market).', 'profit') }}>
+            Profit (Test Market)
+          </button>
+          <button type="button" className={selectedScenario === 'loss' ? 'selected short' : ''} disabled={Boolean(busy)}
+            onClick={() => { setSelectedScenario('loss'); if (state.stage !== 'uninitialized') void call('reset', 'Switching VM to Loss Regression...', 'Switched to Loss / Residual Debt regression scenario.', 'loss') }}>
+            Loss / Residual (Regression)
+          </button>
+        </div>
         <dl className="rows">
-          <div><dt>Collateral to pledge</dt><dd>1.00 SPYx (fixed)</dd></div>
-          <div><dt>Loan principal</dt><dd>$10.00 USDC (fixed)</dd></div>
+          <div><dt>Scenario mode</dt><dd>{selectedScenario === 'profit' ? 'Controlled test market ($165 maker bid)' : 'Default Rise spread (residual debt)'}</dd></div>
+          <div><dt>Collateral / Loan</dt><dd>1.00 SPYx / $10.00 USDC (fixed)</dd></div>
           <div><dt>Position size</dt><dd>0.01 SOL Long (1 base lot)</dd></div>
-          <div><dt>Opening execution</dt><dd>1 atomic v0 ALT tx (Kamino + Phoenix)</dd></div>
-          <div><dt>Closing execution</dt><dd>Sequential (non-atomic) + cooldown warp</dd></div>
+          <div><dt>Opening / Closing</dt><dd>1 atomic v0 ALT tx / Sequential + cooldown warp</dd></div>
           <div><dt>Phoenix trader</dt><dd>{b ? <CopyAddr value={b.phoenixTraderAddress} /> : 'Not initialized'}</dd></div>
           <div><dt>Phoenix cooldown</dt><dd>{b?.cooldownUntilSlot ? (b.cooldownActive ? 'Active until slot ' + b.cooldownUntilSlot + ' (local VM will warp slot)' : 'Cleared at slot ' + b.slot) : 'None active'}</dd></div>
+          {b?.tradeProceedsDisplay && <div><dt>Phoenix proceeds / P&amp;L</dt><dd className={b.realizedPnlDisplay?.startsWith('+') ? 'positive' : 'risk-text'}>${b.tradeProceedsDisplay} ({b.realizedPnlDisplay} USDC)</dd></div>}
+          {b?.netProfitUsdcDisplay && <div><dt>Net USDC profit kept</dt><dd className="positive" data-testid="sandbox-net-profit">${b.netProfitUsdcDisplay} USDC</dd></div>}
+          {b && b.gasSpentSolDisplay !== '0.000000' && <div><dt>Net local SOL fees/rent</dt><dd>{b.gasSpentSolDisplay} SOL</dd></div>}
         </dl>
+        {state.stage === 'completed' && state.scenario === 'profit' && b?.netProfitUsdcDisplay && <div className="feedback" role="status">
+          <strong>Profit settled from real Phoenix proceeds (zero synthetic USDC top-up):</strong> Kamino loan repaid to $0.000000, {b.spyxDisplay} SPYx released, and <strong>${b.netProfitUsdcDisplay} USDC</strong> profit remains in the test wallet. Controlled local test market only.
+        </div>}
         {state.stage === 'residual_debt' && b && <div className="alert-box">
           <strong>Residual Kamino debt: ${b.kaminoDebtDisplay} USDC.</strong> Trade proceeds could not cover full debt; SPYx stays pledged.
           Clearing requires <strong>+${b.residualTopUpDisplay ?? b.kaminoDebtDisplay} synthetic test USDC</strong> injected from local fixture wallet funding (not trade proceeds).
