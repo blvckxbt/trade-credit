@@ -9,7 +9,7 @@ function browserBoundary(): Plugin {
     name: 'trade-credit-browser-boundary',
     apply: 'build',
     transformIndexHtml(_html, { path }) {
-      const connect = path === '/index.html' || path === '/wallet.html' ? "'self'" : "'none'"
+      const connect = path === '/index.html' ? "'self'" : "'none'"
       const content = contentPolicy + '; connect-src ' + connect
       return [{ tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content }, injectTo: 'head-prepend' }]
     },
@@ -72,5 +72,5 @@ function localApis(enableLab: boolean): Plugin {
 export default defineConfig(({ mode }) => ({
   base: './',
   plugins: [browserBoundary(), localApis(mode === 'lab')],
-  build: { rolldownOptions: { input: ['index.html', 'widget.html', 'wallet.html', 'evidence.html'] } },
+  build: { rolldownOptions: { input: ['index.html', 'widget.html', 'evidence.html'] } },
 }))

@@ -43,7 +43,7 @@ function TechnicalEvidence() {
       </section>
       <dl className="mode-notes" aria-label="Execution modes">
         <div><dt><a href="./index.html#app">Demo Mode</a></dt><dd>Browser trading workflow with synthetic balances.</dd></div>
-        <div><dt><a href="./wallet.html">Live Wallet</a></dt><dd>Phantom and Solflare for read-only xStocks balances.</dd></div>
+        <div><dt><a href="./index.html#wallet">Live Wallet</a></dt><dd>Phantom and Solflare for read-only xStocks balances inside the Dashboard.</dd></div>
         <div><dt>Local Protocol Execution</dt><dd>Fixed test workflow with separate fixture signers and local program state.</dd></div>
       </dl>
     </main>

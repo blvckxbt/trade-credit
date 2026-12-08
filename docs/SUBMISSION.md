@@ -2,7 +2,7 @@
 
 **Solana Perps and Prediction Markets Hackathon · Main track**
 
-[Public demo](https://trade-credit.pages.dev/) · [GitHub repository](https://github.com/blvckxbt/trade-credit) · [Live Wallet](https://trade-credit.pages.dev/wallet) · [Standalone React widget](https://trade-credit.pages.dev/widget) · [Technical Evidence and JSON](https://trade-credit.pages.dev/evidence)
+[Public demo](https://trade-credit.pages.dev/) · [GitHub repository](https://github.com/blvckxbt/trade-credit) · [Live Wallet tab](https://trade-credit.pages.dev/#wallet) · [Standalone React widget](https://trade-credit.pages.dev/widget) · [Technical Evidence and JSON](https://trade-credit.pages.dev/evidence)
 
 ## Short pitch
 
@@ -12,7 +12,7 @@ Trade with your stocks. Trade Credit is an embeddable credit layer for decentral
 
 A holder can assemble this workflow manually across lending and perps interfaces. That leaves them to track steps, transfer amounts and recovery after partial fills or failed actions. Trade Credit gives the loan and trade a shared session, from quote through settlement and collateral release.
 
-**Demo Mode** runs the trading workflow with simulated positions and balances. The dashboard, standalone React widget and independent consumer use the same TypeScript SDK core. **Live Wallet** connects Phantom or Solflare directly from the Dashboard header (or `/wallet`) through Wallet Standard and reads finalized xStocks balances from Solana mainnet in a collapsible read-only portfolio. **Sandbox Trading (Local LiteSVM)** runs deployed Kamino and Phoenix bytecode step by step inside a persistent local VM (`npm run dev:lab`) with synthetic fixture balances. All application code, SDK modules, UI, tests, and local LiteSVM proofs were built during this hackathon. [Capability matrix](IMPLEMENTATION_AUDIT.md)
+**Demo Mode** runs the trading workflow with simulated positions and balances. The dashboard, standalone React widget and independent consumer use the same TypeScript SDK core. **Live Wallet** connects Phantom or Solflare directly inside the Dashboard (header control and **Live Wallet** tab) through Wallet Standard and reads finalized xStocks balances from Solana mainnet without signing. **Sandbox Trading (Local LiteSVM)** runs deployed Kamino and Phoenix bytecode step by step inside a persistent local VM (`npm run dev:lab`) with synthetic fixture balances. All application code, SDK modules, UI, tests, and local LiteSVM proofs were built during this hackathon. [Capability matrix](IMPLEMENTATION_AUDIT.md)
 
 ### Scope transparency (REAL vs SIMULATED vs NOT IMPLEMENTED)
 

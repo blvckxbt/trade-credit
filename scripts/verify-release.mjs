@@ -6,7 +6,7 @@ import { join } from 'node:path'
 const files = (await readdir('dist', { recursive: true, withFileTypes: true }))
   .filter(entry => entry.isFile()).map(entry => join(entry.parentPath, entry.name)).sort()
 const trace = 'dist/evidence/litesvm-run.json'
-for (const file of ['dist/index.html', 'dist/wallet.html', 'dist/widget.html', 'dist/evidence.html', trace]) {
+for (const file of ['dist/index.html', 'dist/widget.html', 'dist/evidence.html', trace]) {
   assert.ok(files.includes(file), 'Missing public file: ' + file)
 }
 const forbidden = {
@@ -14,7 +14,7 @@ const forbidden = {
   'signing, RPC hosts and local lab': /sendRawTransaction|signAndSendTransaction|(?:solana:)?signTransaction|signMessage|simulateTransaction|signAllTransactions|requestAirdrop|mainnet\.helius-rpc\.com|api\.mainnet\.solana\.com|\/api\/local-(?:lab|sandbox)|getTokenAccountsByOwner/i,
 }
 for (const file of files) {
-  assert.match(file, /^dist\/(?:index\.html|wallet\.html|widget\.html|evidence\.html|evidence\/litesvm-run\.json|assets\/[A-Za-z0-9_-]+\.(?:css|js))$/,
+  assert.match(file, /^dist\/(?:index\.html|widget\.html|evidence\.html|evidence\/litesvm-run\.json|assets\/[A-Za-z0-9_-]+\.(?:css|js))$/,
     'Unexpected release asset')
   const bytes = await readFile(file)
   const contents = bytes.toString('utf8')
@@ -28,7 +28,7 @@ for (const file of files) {
       'The downloadable public trace changed after review.')
   }
   if (file.endsWith('.html')) {
-    const policy = file.endsWith('/index.html') || file.endsWith('/wallet.html') ? "connect-src 'self'" : "connect-src 'none'"
+    const policy = file.endsWith('/index.html') ? "connect-src 'self'" : "connect-src 'none'"
     assert.ok(contents.includes('Content-Security-Policy') && contents.replaceAll("&#39;", "'").includes(policy),
       'Restrict browser network connections in ' + file)
     assert.ok(!/<script[^>]+src=["'](?:[a-z]+:)?\/\//i.test(contents), 'External script in ' + file)

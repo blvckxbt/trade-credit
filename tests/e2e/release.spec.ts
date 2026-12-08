@@ -38,14 +38,14 @@ test('landing and widget fit a 320 pixel viewport', async ({ page }) => {
   }
 })
 
-test('wallet permits the same-origin balance route and blocks direct RPC', async ({ page }) => {
-  await page.goto('/wallet.html')
-  await expect(page.getByRole('heading', { name: 'Wallet balances' })).toBeVisible()
+test('wallet tab permits the same-origin balance route and blocks direct RPC', async ({ page }) => {
+  await page.goto('/#wallet')
+  await expect(page.getByRole('heading', { name: 'Connect Solana wallet' })).toBeVisible()
   const result = await page.evaluate(async () => {
     const violation = new Promise<string>(resolve => {
       document.addEventListener('securitypolicyviolation', event => resolve(event.effectiveDirective), { once: true })
     })
-    const sameOrigin = await fetch('/wallet.html').then(response => response.ok)
+    const sameOrigin = await fetch('./index.html').then(response => response.ok)
     const blocked = await fetch('https://example.invalid/rpc').then(() => 'network enabled', () => violation)
     return { sameOrigin, blocked }
   })

@@ -18,12 +18,17 @@ const phases = [
 
 export function App() {
   const [route, setRoute] = useState(window.location.hash)
-  const [workspace, setWorkspace] = useState<WorkspaceMode>('demo')
+  const [workspace, setWorkspace] = useState<WorkspaceMode>(window.location.hash === '#wallet' ? 'wallet' : 'demo')
   const walletState = useWalletPortfolio()
-  const isApp = route === '#app'
+  const isApp = route === '#app' || route === '#wallet'
   const headerBadge = !isApp || workspace === 'demo' ? 'DEMO' : workspace === 'sandbox' ? 'SANDBOX · LITESVM' : 'LIVE · READ ONLY'
   useEffect(() => {
-    const navigate = () => setRoute(window.location.hash)
+    const navigate = () => {
+      const next = window.location.hash
+      setRoute(next)
+      if (next === '#wallet') setWorkspace('wallet')
+      else if (next === '#app') setWorkspace(current => current === 'wallet' ? 'demo' : current)
+    }
     window.addEventListener('hashchange', navigate)
     return () => window.removeEventListener('hashchange', navigate)
   }, [])
@@ -60,9 +65,8 @@ export function App() {
           <p>Use tokenized stocks as collateral to access perpetual markets without selling them upfront.</p>
           <div className="hero-actions">
             <a href="#app" className="button button-primary">Launch demo</a>
-            <a href="./evidence.html" className="button button-outline">Technical Evidence</a>
           </div>
-          <p className="hero-note">Simulated Demo Mode, read-only Live Wallet tab, and local LiteSVM proof.</p>
+          <p className="hero-note">Demo Mode, read-only Live Wallet tab, and local LiteSVM proof in one workspace.</p>
         </div>
         <div className="flow-preview" aria-label="Illustrative trade lifecycle">
           <div className="panel flow-panel">
