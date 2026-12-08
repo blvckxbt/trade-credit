@@ -339,7 +339,7 @@ export function Dashboard() {
         <span className="status-dot" /><div><strong>{stepLabels[item.step]}</strong><p>{item.note}</p></div>
       </li>)}</ol> : <p>Confirmed actions will appear here as you progress.</p>}
     </details>
-    <p className="disclosure">Offline simulation with synthetic balances. Local integration and live read-only are unavailable in this build. No real wallet connection or on-chain execution.</p>
+    <p className="disclosure">Demo Mode runs an offline simulation with synthetic balances and no wallet signing or on-chain execution. Read-only mainnet balances are available separately in Live Wallet, and deployed Kamino and Phoenix bytecode runs separately in the local LiteSVM lab.</p>
 
     {review && <ReviewDialog onCancel={() => setReview(null)}>
       <div className="panel-heading"><div><p className="eyebrow"><CircleDollarSign size={16} /> Demo confirmation</p><h2 id="review-title">{review.title}</h2></div>

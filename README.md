@@ -33,7 +33,7 @@ npm run verify:release
 npm run demo        # http://127.0.0.1:4173
 ```
 
-Open `/wallet.html` on the local dev or preview server to connect Phantom or Solflare and read holdings. Run `npm run dev:lab` with the lab dependencies and program cache installed to access `/lab.html`. Run `npx playwright install chromium`, then `npm run test:e2e` after building. You can point `TRADE_CREDIT_CHROME` to an installed Chromium executable. [Vercel and local execution](docs/DEPLOY.md)
+Open `/wallet.html` on the local dev or preview server to connect Phantom or Solflare and read holdings. Run `npm run dev:lab` with the lab dependencies and program cache installed to access `/lab.html`. Run `npx playwright install chromium`, then `npm run test:e2e` after building. You can point `TRADE_CREDIT_CHROME` to an installed Chromium executable. [Cloudflare Pages, Vercel and local execution](docs/DEPLOY.md)
 
 ## Try a trade
 

@@ -2,7 +2,7 @@
 
 **Solana Perps and Prediction Markets Hackathon · Main track**
 
-[Public demo](https://trade-credit.pages.dev/) · [Live Wallet](https://trade-credit.pages.dev/wallet) · [Standalone React widget](https://trade-credit.pages.dev/widget) · [Technical Evidence and JSON](https://trade-credit.pages.dev/evidence)
+[Public demo](https://trade-credit.pages.dev/) · [GitHub repository](https://github.com/blvckxbt/trade-credit) · [Live Wallet](https://trade-credit.pages.dev/wallet) · [Standalone React widget](https://trade-credit.pages.dev/widget) · [Technical Evidence and JSON](https://trade-credit.pages.dev/evidence)
 
 ## Short pitch
 
@@ -12,13 +12,19 @@ Trade with your stocks. Trade Credit is an embeddable credit layer for decentral
 
 A holder can assemble this workflow manually across lending and perps interfaces. That leaves them to track steps, transfer amounts and recovery after partial fills or failed actions. Trade Credit gives the loan and trade a shared session, from quote through settlement and collateral release.
 
-**Demo Mode** runs the trading workflow with simulated positions and balances. The dashboard, standalone React widget and independent consumer use the same TypeScript SDK core. **Live Wallet** connects Phantom or Solflare through Wallet Standard and reads finalized xStocks balances from Solana mainnet. **Local Protocol Execution** runs deployed Kamino and Phoenix program code with synthetic balances and separate fixture signers. [Capability matrix](IMPLEMENTATION_AUDIT.md)
+**Demo Mode** runs the trading workflow with simulated positions and balances. The dashboard, standalone React widget and independent consumer use the same TypeScript SDK core. **Live Wallet** connects Phantom or Solflare through Wallet Standard and reads finalized xStocks balances from Solana mainnet. **Local Protocol Execution** runs deployed Kamino and Phoenix program code with synthetic balances and separate fixture signers. All application code, SDK modules, UI, tests, and local LiteSVM proofs were built during this hackathon. [Capability matrix](IMPLEMENTATION_AUDIT.md)
+
+### Scope transparency (REAL vs SIMULATED vs NOT IMPLEMENTED)
+
+- **REAL:** TypeScript SDK core (quote checks, session isolation, workflow planning, reconciliation), standalone React widget shell, Live Wallet read-only Phantom/Solflare Wallet Standard integration + Solana mainnet xStocks balance API (`/api/wallet-balances`), and local LiteSVM execution of deployed Kamino Lend and Phoenix Rise bytecode with synthetic balances.
+- **SIMULATED:** Browser Dashboard and Widget trades, synthetic SPYx/USDC balances, LTV (`60%` demo liquidation LTV) and liquidation stress scenarios, partial/no fills, and interruption recovery flows.
+- **NOT IMPLEMENTED:** Mainnet signing or live trading transactions, live user Kamino obligations or Phoenix trader positions in `/wallet`, atomic full Close & Repay, and cross-chain ingress (kept on roadmap).
 
 ## What to try
 
 - Start the default $1,000 trade. A $200 profit repays $1,005 and returns $195 to the user. Release the collateral after repayment.
 - Reset and select Loss. The close repays $700, leaves $305 due, and keeps 10 SPYx pledged. Repay separately with the demo wallet, then release the collateral.
-- Try a borrow timeout and refresh. Reconcile what was confirmed and resume without borrowing twice.
+- Try a borrow timeout and refresh. Reconcile what was confirmed and resume without borrowing twice. Also test **Stress perp to liquidation** or **Simulate SPYx drop to $50.00** under **Fill & failure settings** to inspect separate collateral and perp liquidation behavior.
 
 ## Approach
 
