@@ -2,10 +2,9 @@ import { useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { usd } from '../presentation.ts'
 import { stepLabels, usdc } from '../sdk/index.ts'
-import type { WorkflowPlan } from '../sdk/index.ts'
-import type { createDemo } from '../integrations/demo/index.ts'
+import type { createTradeCredit, WorkflowPlan } from '../sdk/index.ts'
 
-type Controller = ReturnType<typeof createDemo>['sdk']
+type Controller = ReturnType<typeof createTradeCredit>
 const intent = { amount: 1_000n * usdc, side: 'long', leverage: 2 } as const
 
 export function CreditWidget({ sdk }: { sdk: Controller }) {

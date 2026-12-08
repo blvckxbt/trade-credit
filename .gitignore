@@ -12,3 +12,5 @@ artifacts/trade-credit-demo.zip
 .program-cache/
 
 artifacts/release/
+artifacts/evidence/local-ui/
+.vercel/

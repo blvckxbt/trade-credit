@@ -1,0 +1,2 @@
+Local lab denied cross-origin requests (403) and requests with a body (400).
+Wallet endpoint denied POST (405) and caller-supplied RPC method (400).

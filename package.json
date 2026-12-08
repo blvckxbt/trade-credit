@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
+    "dev:lab": "vite --host 127.0.0.1 --strictPort --mode lab",
     "build": "tsc --noEmit && vite build",
     "demo": "vite preview --host 127.0.0.1",
     "typecheck": "tsc --noEmit",
@@ -20,6 +21,7 @@
     "pack:sdk": "node scripts/pack-sdk.mjs"
   },
   "dependencies": {
+    "@wallet-standard/app": "1.1.1",
     "lucide-react": "1.52.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"

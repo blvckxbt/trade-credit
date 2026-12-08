@@ -143,6 +143,17 @@ svg { flex-shrink: 0; vertical-align: middle; }
 .panel-note { color: var(--soft); display: flex; align-items: flex-start; gap: 7px; font-size: 12px; line-height: 1.6; margin-top: 12px; }
 .panel-note svg { color: var(--accent-soft); }
 .panel-note.risk-text svg { color: var(--risk); }
+.wallet-page { max-width: 760px; }
+.wallet-page > .panel { margin-bottom: 16px; }
+.wallet-page .hero-actions { margin: 18px 0; flex-wrap: wrap; }
+.wallet-address { overflow-wrap: anywhere; font-family: var(--mono); margin-top: 16px; }
+.wallet-account { display: grid; gap: 7px; margin-top: 16px; }
+.wallet-account select { max-width: 100%; }
+.wallet-holdings .rows dd { overflow-wrap: anywhere; }
+.lab-evidence details { padding: 14px 0; border-top: 1px solid var(--border); }
+.lab-evidence summary { cursor: pointer; }
+.lab-evidence summary small { display: block; color: var(--muted); margin: 5px 0 0 14px; }
+.lab-evidence pre { max-height: 360px; overflow: auto; font-size: 12px; }
 .segments { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; margin: 0 0 10px; padding: 3px; border: 1px solid #2a373d; border-radius: 9px; background: #101619; }
 .segments button { color: var(--muted); border: 1px solid transparent; border-radius: 6px; background: transparent; min-height: 32px; font-size: 12px; font-weight: 650; }
 .segments .long.selected { color: var(--accent); background: #1b362d; border-color: #305047; }

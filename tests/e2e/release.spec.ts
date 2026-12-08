@@ -27,3 +27,17 @@ test('landing and widget fit a 320 pixel viewport', async ({ page }) => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
   }
 })
+
+test('wallet permits the same-origin balance route and blocks direct RPC', async ({ page }) => {
+  await page.goto('/wallet.html')
+  await expect(page.getByRole('heading', { name: 'Wallet balances' })).toBeVisible()
+  const result = await page.evaluate(async () => {
+    const violation = new Promise<string>(resolve => {
+      document.addEventListener('securitypolicyviolation', event => resolve(event.effectiveDirective), { once: true })
+    })
+    const sameOrigin = await fetch('/wallet.html').then(response => response.ok)
+    const blocked = await fetch('https://example.invalid/rpc').then(() => 'network enabled', () => violation)
+    return { sameOrigin, blocked }
+  })
+  expect(result).toEqual({ sameOrigin: true, blocked: 'connect-src' })
+})

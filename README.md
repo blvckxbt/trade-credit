@@ -4,7 +4,7 @@
 
 A self-custody trader who wants to fund a perp from tokenized equities has to manage the loan, the margin account and repayment across venues. Trade Credit shows the full workflow with one session: pledge SPYx, borrow USDC, trade a SOL perpetual, and repay from the actual proceeds. Debt and margin stay visible independently.
 
-This is a **Solana hackathon prototype**. The project currently runs as an end-to-end **offline simulation** with original fixtures. The separate Solana lab executes the intended Kamino lending and Phoenix perps path locally with deployed program code and synthetic balances. The project has no new lending pool, exchange or custody system. It has no affiliation with either protocol.
+This is a **Solana hackathon prototype**. Demo Mode runs the trading workflow with synthetic balances. Wallet connects Phantom and Solflare to read actual xStocks from mainnet. The local browser lab executes the fixed Kamino and Phoenix workflow in LiteSVM with deployed program code and synthetic balances. The project has no affiliation with either protocol.
 
 [Open the public demo](https://trade-credit-solana.blithe-melon-7722.chatgpt.site/) · [Open the standalone widget](https://trade-credit-solana.blithe-melon-7722.chatgpt.site/widget)
 
@@ -14,7 +14,7 @@ This is a **Solana hackathon prototype**. The project currently runs as an end-t
 
 Kamino and Phoenix committed the joint opening in a single 762-byte transaction inside LiteSVM. A later Phoenix instruction failure rolled back both legs. Close & Repay remains sequential in the demo workflow. A fixed partial repayment fit an atomic simulation after cooldown, while full repayment from the tested trade proceeds failed.
 
-The browser is an offline simulation. The Solana lab executes deployed programs locally with synthetic funds. The mainnet component reads public market data. [Competition trace and replay commands](docs/COMPETITION.md) · [Dependency audit](docs/AUDIT.md) · [Submission brief](docs/SUBMISSION.md)
+Demo Mode and the standalone widget use the offline adapter. The local browser lab invokes a fresh run and exposes program logs and account state. [Implementation audit](docs/IMPLEMENTATION_AUDIT.md) · [Competition trace and replay commands](docs/COMPETITION.md) · [Dependency audit](docs/AUDIT.md) · [Submission brief](docs/SUBMISSION.md)
 
 ## Run
 
@@ -33,7 +33,7 @@ npm run verify:release
 npm run demo        # http://127.0.0.1:4173
 ```
 
-For browser verification run `npx playwright install chromium`, then `npm run test:e2e` after building. You can point `TRADE_CREDIT_CHROME` to an installed Chromium executable. See [static deployment instructions](docs/DEPLOY.md).
+Open `/wallet.html` on the local dev or preview server to connect Phantom or Solflare and read holdings. Run `npm run dev:lab` with the lab dependencies and program cache installed to access `/lab.html`. Run `npx playwright install chromium`, then `npm run test:e2e` after building. You can point `TRADE_CREDIT_CHROME` to an installed Chromium executable. [Vercel and local execution](docs/DEPLOY.md)
 
 ## Try a trade
 
@@ -66,7 +66,7 @@ The [SDK](docs/SDK.md) exposes quote, open and close plans, status and reconcili
 ## Integration and limits
 
 - **DEMO** supports one synthetic SPYx/USDC/SOL-PERP session, long and short at 1× or 2×, fill and settlement failures, and explicit recovery.
-- **LOCAL INTEGRATION / LIVE READ ONLY** are available as lab commands. The web app remains an offline demo. The [widget example](widget.html) displays a captured public snapshot separately from its synthetic trade session. Open the [Solana lab and evidence](docs/SOLANA_LAB.md) for the public mainnet reads, program-level local execution, the joint workflow and the ALT simulation.
+- **LOCAL INTEGRATION** executes with fixture signers in LiteSVM. **LIVE READ ONLY** reads connected wallet holdings. The [widget example](widget.html) displays a captured market snapshot separately from its synthetic trade session. [Solana lab and evidence](docs/SOLANA_LAB.md)
 - **Cross-chain ingress** is a [roadmap item](docs/CROSS_CHAIN.md). An eligible xBridge transfer would settle on Solana before borrowing.
 - Collateral and perp margin face separate liquidation conditions. The loan can survive a loss of all trading margin. The demo models simplified rates, price bounds and P&L, and uses zero fees and funding. This prototype is unaudited. See [risk model](docs/RISK.md).
 

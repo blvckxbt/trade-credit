@@ -1,0 +1,114 @@
+
+> trade-credit@0.1.0 lint
+> eslint .
+
+
+> trade-credit@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <workspace>/trade-credit
+
+
+ Test Files  3 passed (3)
+      Tests  31 passed (31)
+   Start at  13:51:18
+   Duration  130ms (tests 40%, import 31%, transform 21%, worker 7%)
+
+
+> trade-credit@0.1.0 example
+> node --disable-warning=ExperimentalWarning --experimental-strip-types examples/dex-integration/demo.ts
+
+DEMO profit: repaid 1005 USDC · debt 0 USDC · payout 195 USDC
+DEMO loss: repaid 700 USDC · debt 305 USDC · payout 0 USDC
+
+> trade-credit@0.1.0 pack:sdk
+> node scripts/pack-sdk.mjs
+
+npm notice
+npm notice 📦  trade-credit-sdk@0.1.0
+npm notice Tarball Contents
+npm notice 2.3kB lib/integrations/demo/index.d.ts
+npm notice 6.6kB lib/integrations/demo/index.js
+npm notice 930B lib/integrations/demo/ledger.d.ts
+npm notice 8.3kB lib/integrations/demo/ledger.js
+npm notice 1.9kB lib/sdk/index.d.ts
+npm notice 10.7kB lib/sdk/index.js
+npm notice 450B lib/sdk/money.d.ts
+npm notice 634B lib/sdk/money.js
+npm notice 732B lib/sdk/solana-sequence.d.ts
+npm notice 1.9kB lib/sdk/solana-sequence.js
+npm notice 3.0kB lib/sdk/types.d.ts
+npm notice 11B lib/sdk/types.js
+npm notice 361B package.json
+npm notice Tarball Details
+npm notice name: trade-credit-sdk
+npm notice version: 0.1.0
+npm notice filename: trade-credit-sdk-0.1.0.tgz
+npm notice package size: 9.4 kB
+npm notice unpacked size: 37.8 kB
+npm notice shasum: d755259b9344af7d80b6d6103ffd44eb711115d1
+npm notice integrity: sha512-t/14bMevXh3Pk[...]yLT3niS00saag==
+npm notice total files: 13
+npm notice
+trade-credit-sdk-0.1.0.tgz
+
+added 1 package in 133ms
+External DEX package: quote, open, close/repay and unknown-state guard passed.
+
+> trade-credit@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 1912 modules transformed.
+rendering chunks...
+[plugin trade-credit-browser-boundary] Browser packages: @wallet-standard/app, lucide-react, react, react-dom, scheduler
+computing gzip size...
+dist/widget.html                        0.99 kB │ gzip:  0.46 kB
+dist/wallet.html                        1.03 kB │ gzip:  0.47 kB
+dist/index.html                         1.21 kB │ gzip:  0.55 kB
+dist/assets/styles-BYKztAuT.css        17.99 kB │ gzip:  4.86 kB
+dist/assets/brand-CSPFkjyF.js           0.40 kB │ gzip:  0.22 kB
+dist/assets/widget-BhrW3Fwf.js          4.70 kB │ gzip:  1.65 kB
+dist/assets/wallet-CQBTr6T7.js          7.47 kB │ gzip:  2.86 kB
+dist/assets/presentation-Cnt2tJgj.js   17.56 kB │ gzip:  6.82 kB
+dist/assets/index-DURA7GTU.js          32.77 kB │ gzip:  9.54 kB
+dist/assets/styles-B1Ja7yqo.js        218.92 kB │ gzip: 68.42 kB
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/lucide-react/dist/esm/Icon.mjs" may not be preserved when bundling.
+   ╭─[ node_modules/lucide-react/dist/esm/Icon.mjs:2:1 ]
+   │
+ 2 │ "use client";
+   │ ──────┬──────
+   │       ╰──────── module level directive may not be preserved
+   │
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/lucide-react/dist/esm/context.mjs" may not be preserved when bundling.
+   ╭─[ node_modules/lucide-react/dist/esm/context.mjs:2:1 ]
+   │
+ 2 │ "use client";
+   │ ──────┬──────
+   │       ╰──────── module level directive may not be preserved
+   │
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+✓ built in 204ms
+
+> trade-credit@0.1.0 verify:release
+> node scripts/verify-release.mjs
+
+bd748d13233db4079f602b4a253acc9147bd29ffc79ceb55dc37297ba048caba  dist/assets/brand-CSPFkjyF.js
+eaab6a7caa1932c419c112e02f8a9d1216d3b29afad91604942abb32e1f42352  dist/assets/index-DURA7GTU.js
+3aeb68a77af7f7230f191fab3ffd5e3aeafa52fb92ae181e895e38e9be2febd1  dist/assets/presentation-Cnt2tJgj.js
+3a12ef5ccc1e1525e90ac4db12da8d1343ed6af55544daba0f354dae4158f3e6  dist/assets/styles-B1Ja7yqo.js
+7622c0f76e2f92184115769bbd1083073b691af79f3024ae62b015019354644d  dist/assets/styles-BYKztAuT.css
+ab9d9de7a5227e11cbd0094edb0709c972b0d3e8753e93c470fccb1599621389  dist/assets/wallet-CQBTr6T7.js
+f697414bf9e8761967677e9a016f08daa98bbcfbdf3c473417c07fbeb3757148  dist/assets/widget-BhrW3Fwf.js
+b5af8b17ae08d75ccc04138006e111f70e5b124fa8b3496aef76a63ccc3cf401  dist/index.html
+44a119adccc6522861e24121bb1db62a17f2175b2635e0ba06aac56ba8bebc1e  dist/wallet.html
+9fc65097e2511f1abd5776236c4266ecb374f21b932f82b9ce118f282ded1bd0  dist/widget.html
+Release contains demo and read-only wallet assets. Secret, signing, RPC host, local lab and CSP checks passed.

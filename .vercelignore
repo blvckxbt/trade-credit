@@ -1,0 +1,7 @@
+.env
+.env.*
+artifacts/
+scripts/solana/
+node_modules/
+test-results/
+playwright-report/

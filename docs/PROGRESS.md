@@ -1,5 +1,9 @@
 # Progress
 
+## Wallet and browser replay audit
+
+Wallet reads xStocks on Solana mainnet through a read-only API after Phantom or Solflare authorizes an address. Demo Mode stays offline. A separate local page executed the fixed Kamino and Phoenix cycle in LiteSVM, including an atomic opening, rollback and sequential settlement. Vercel configuration serves the wallet balance API while keeping the local runner and its dependencies out of the deployment. Real extension approval on the eventual deployed HTTPS origin remains to be verified. [Capability matrix](IMPLEMENTATION_AUDIT.md) · [Vercel and local setup](DEPLOY.md)
+
 ## Competition release
 
 Atomic opening committed in LiteSVM. Rollback preserved both ledger states, and atomic settlement was evaluated before and after the withdrawal cooldown. The independent SDK package and browser release passed verification. The [competition evidence](COMPETITION.md) records current results.

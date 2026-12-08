@@ -1,0 +1,91 @@
+Running "install" command: `npm ci`...
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 156 packages, and audited 157 packages in 2s
+
+48 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+> trade-credit@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 1912 modules transformed.
+rendering chunks...
+[plugin trade-credit-browser-boundary] Browser packages: @wallet-standard/app, lucide-react, react, react-dom, scheduler
+computing gzip size...
+dist/widget.html                        0.99 kB │ gzip:  0.46 kB
+dist/wallet.html                        1.03 kB │ gzip:  0.47 kB
+dist/index.html                         1.21 kB │ gzip:  0.55 kB
+dist/assets/styles-BYKztAuT.css        17.99 kB │ gzip:  4.86 kB
+dist/assets/brand-CSPFkjyF.js           0.40 kB │ gzip:  0.22 kB
+dist/assets/widget-BhrW3Fwf.js          4.70 kB │ gzip:  1.65 kB
+dist/assets/wallet-CQBTr6T7.js          7.47 kB │ gzip:  2.86 kB
+dist/assets/presentation-Cnt2tJgj.js   17.56 kB │ gzip:  6.82 kB
+dist/assets/index-DURA7GTU.js          32.77 kB │ gzip:  9.54 kB
+dist/assets/styles-B1Ja7yqo.js        218.92 kB │ gzip: 68.42 kB
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/lucide-react/dist/esm/Icon.mjs" may not be preserved when bundling.
+   ╭─[ node_modules/lucide-react/dist/esm/Icon.mjs:2:1 ]
+   │
+ 2 │ "use client";
+   │ ──────┬──────
+   │       ╰──────── module level directive may not be preserved
+   │
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/lucide-react/dist/esm/context.mjs" may not be preserved when bundling.
+   ╭─[ node_modules/lucide-react/dist/esm/context.mjs:2:1 ]
+   │
+ 2 │ "use client";
+   │ ──────┬──────
+   │       ╰──────── module level directive may not be preserved
+   │
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+✓ built in 544ms
+
+> trade-credit@0.1.0 verify:release
+> node scripts/verify-release.mjs
+
+bd748d13233db4079f602b4a253acc9147bd29ffc79ceb55dc37297ba048caba  dist/assets/brand-CSPFkjyF.js
+eaab6a7caa1932c419c112e02f8a9d1216d3b29afad91604942abb32e1f42352  dist/assets/index-DURA7GTU.js
+3aeb68a77af7f7230f191fab3ffd5e3aeafa52fb92ae181e895e38e9be2febd1  dist/assets/presentation-Cnt2tJgj.js
+3a12ef5ccc1e1525e90ac4db12da8d1343ed6af55544daba0f354dae4158f3e6  dist/assets/styles-B1Ja7yqo.js
+7622c0f76e2f92184115769bbd1083073b691af79f3024ae62b015019354644d  dist/assets/styles-BYKztAuT.css
+ab9d9de7a5227e11cbd0094edb0709c972b0d3e8753e93c470fccb1599621389  dist/assets/wallet-CQBTr6T7.js
+f697414bf9e8761967677e9a016f08daa98bbcfbdf3c473417c07fbeb3757148  dist/assets/widget-BhrW3Fwf.js
+b5af8b17ae08d75ccc04138006e111f70e5b124fa8b3496aef76a63ccc3cf401  dist/index.html
+44a119adccc6522861e24121bb1db62a17f2175b2635e0ba06aac56ba8bebc1e  dist/wallet.html
+9fc65097e2511f1abd5776236c4266ecb374f21b932f82b9ce118f282ded1bd0  dist/widget.html
+Release contains demo and read-only wallet assets. Secret, signing, RPC host, local lab and CSP checks passed.
+Installing dependencies...
+
+up to date in 339ms
+
+48 packages are looking for funding
+  run `npm fund` for details
+Using TypeScript 5.9.3 (local user-provided)
+{
+  "status": "ok",
+  "outputDir": "<isolated-build-copy>/.vercel/output",
+  "outputDirRelative": ".vercel/output",
+  "target": "preview",
+  "message": "Build completed successfully.",
+  "next": [
+    {
+      "command": "vercel deploy --cwd <isolated-build-copy>",
+      "when": "Deploy the build output"
+    }
+  ]
+}
+.vercel/output/static/index.html
+.vercel/output/static/wallet.html
+.vercel/output/static/widget.html
+.vercel/output/functions/api/wallet-balances.func/.vc-config.json
+Packaged handler (nodejs24.x) imported under Node v22.23.5 and returned finalized SPYx at slot 478846498.

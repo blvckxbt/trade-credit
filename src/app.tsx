@@ -4,6 +4,7 @@ import {
   Layers3, MoveUpRight, ShieldCheck, Terminal, Wallet,
 } from 'lucide-react'
 import { Dashboard } from './dashboard.tsx'
+import { Brand } from './brand.tsx'
 
 const phases = [
   { Icon: Layers3, title: 'Pledge SPYx', subtitle: 'Tokenized equity collateral', value: '$5,000' },
@@ -11,13 +12,6 @@ const phases = [
   { Icon: MoveUpRight, title: 'Trade SOL-PERP', subtitle: 'Modeled on Phoenix perpetuals', value: '$2,000' },
   { Icon: ShieldCheck, title: 'Close & repay', subtitle: 'Apply confirmed trade proceeds', value: '$1,005' },
 ]
-
-function Brand() {
-  return <a className="brand" href="#home" aria-label="Trade Credit home">
-    <span className="brand-mark"><span /><span /><span /></span>
-    <span>Trade<span className="brand-credit">Credit</span></span>
-  </a>
-}
 
 export function App() {
   const [route, setRoute] = useState(window.location.hash)
@@ -46,7 +40,7 @@ export function App() {
         </nav>
         <div className="header-actions">
           <span className="mode"><span /> DEMO</span>
-          {isApp ? <span className="header-wallet"><Wallet size={15} /> Demo wallet</span> :
+          {isApp ? <a className="button button-quiet small" href="./wallet.html">Wallet <Wallet size={15} /></a> :
             <a className="button button-outline small" href="#app">Open demo</a>}
         </div>
       </div>
@@ -60,9 +54,9 @@ export function App() {
           <p>Use tokenized stocks as collateral to access perpetual markets without selling them upfront.</p>
           <div className="hero-actions">
             <a href="#app" className="button button-primary">Launch demo</a>
-            <a href="#how" className="button button-quiet">See how it works</a>
+            <a href="./wallet.html" className="button button-outline">Connect wallet</a>
           </div>
-          <p className="hero-note">Browser simulation. No wallet or real funds.</p>
+          <p className="hero-note">Demo Mode uses test balances. Wallet connection is read only.</p>
         </div>
         <div className="flow-preview" aria-label="Illustrative trade lifecycle">
           <div className="panel flow-panel">
@@ -100,8 +94,9 @@ export function App() {
         </div>
         <dl className="mode-notes" aria-label="Execution modes">
           <div><dt>Browser demo</dt><dd>Simulated trading and balances. No wallet connection.</dd></div>
-          <div><dt>Local blockchain test</dt><dd>Kamino and Phoenix executed in LiteSVM with test balances.</dd></div>
-          <div><dt>Solana mainnet</dt><dd>Read-only market snapshot.</dd></div>
+          <div><dt>Local blockchain test</dt><dd>Kamino and Phoenix executed in LiteSVM with test balances.
+            {import.meta.env.DEV && import.meta.env.MODE === 'lab' && <> <a href="./lab.html">Open local lab</a></>}</dd></div>
+          <div><dt>Solana mainnet</dt><dd>Read-only market snapshot and wallet balances.</dd></div>
         </dl>
         <p className="source-row">Protocol references <a href="https://github.com/Kamino-Finance/klend-sdk">Kamino SDK <ArrowUpRight size={13} /></a>
           <a href="https://docs.phoenix.trade/">Phoenix docs <ArrowUpRight size={13} /></a></p>
