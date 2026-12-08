@@ -12,9 +12,9 @@ This is a **Solana hackathon prototype**. Demo Mode runs the trading workflow wi
 
 ## What the proof established
 
-Kamino and Phoenix committed the joint opening in a single 762-byte transaction inside LiteSVM. A later Phoenix instruction failure rolled back both legs. Close & Repay remains sequential in the demo workflow. A fixed partial repayment fit an atomic simulation after cooldown, while full repayment from the tested trade proceeds failed.
+Kamino and Phoenix committed the joint opening in a single 762-byte transaction (~359,000 CU; 359,300 CU in the recorded dual-scenario proofs) inside a single persistent LiteSVM VM. A later Phoenix instruction failure rolled back all 25 checked writable accounts. Close & Repay runs sequentially after cooldown slot warp across two verified local scenarios: (1) **Profit Scenario (controlled test market)** where a fixture maker posts a $165.00 SOL bid, real Phoenix close/withdraw returns 10.143895 USDC, Kamino debt is repaid 100% from trade proceeds with zero synthetic USDC top-up, 0.99999999 SPYx is released, and +0.143895 USDC remains; and (2) **Loss / Residual Debt Regression** where 9.988949 USDC proceeds leave 0.011052 USDC residual debt cleared via explicit synthetic wallet top-up before releasing 0.99999999 SPYx.
 
-Demo Mode and the standalone widget use the offline adapter. Live Wallet reads finalized xStocks for the authorized account. Technical Evidence includes the browser-triggered program trace and reproducible commands. [Download the recorded trace](public/evidence/litesvm-run.json) · [Implementation audit](docs/IMPLEMENTATION_AUDIT.md) · [Dependency audit](docs/AUDIT.md) · [Submission brief](docs/SUBMISSION.md)
+Demo Mode and the standalone simulated widget use the offline adapter; external venue or wallet execution requires implementing the corresponding protocol adapter. Live Wallet reads finalized xStocks for the authorized mainnet account without signing. Technical Evidence includes both downloadable JSON traces and reproducible commands. [Profit Scenario JSON](public/evidence/profit-litesvm.json) · [Loss Regression JSON](public/evidence/loss-regression-litesvm.json) · [Baseline Trace JSON](public/evidence/litesvm-run.json) · [Implementation audit](docs/IMPLEMENTATION_AUDIT.md) · [Dependency audit](docs/AUDIT.md) · [Submission brief](docs/SUBMISSION.md)
 
 ## Run
 

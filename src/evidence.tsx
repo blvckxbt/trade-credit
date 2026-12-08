@@ -2,7 +2,9 @@ import { createRoot } from 'react-dom/client'
 import { Brand } from './brand.tsx'
 import './styles.css'
 
-const trace = './evidence/litesvm-run.json'
+const profitTrace = './evidence/profit-litesvm.json'
+const lossTrace = './evidence/loss-regression-litesvm.json'
+const baselineTrace = './evidence/litesvm-run.json'
 const setup = [
   'npm ci',
   'npm --prefix scripts/solana ci',
@@ -22,17 +24,21 @@ function TechnicalEvidence() {
           <p>Kamino and Phoenix executed deployed program code with synthetic balances. Solana mainnet supplied public account data.</p></div>
       </div>
       <section className="panel product-panel">
-        <h2>Recorded workflow</h2>
+        <h2>Recorded workflows (Local LiteSVM)</h2>
         <dl className="rows">
-          <div><dt>Atomic opening</dt><dd>762 bytes · 359,412 CU</dd></div>
-          <div><dt>Opening state</dt><dd>1 raw-unit-equivalent SPYx pledged · 10 USDC debt · 1 SOL base lot</dd></div>
-          <div><dt>Rollback</dt><dd>25 accounts preserved · 5,000 local lamports charged to the payer</dd></div>
-          <div><dt>Sequential settlement</dt><dd>9.988949 USDC repaid · 0.011052 USDC still due</dd></div>
-          <div><dt>After fixture wallet repayment</dt><dd>Zero debt · 0.99999999 SPYx released in raw-unit-equivalent display</dd></div>
+          <div><dt>Atomic opening</dt><dd>762 bytes · 359,300 CU (~359,000 CU across verified runs)</dd></div>
+          <div><dt>Opening state</dt><dd>1 raw-unit-equivalent SPYx pledged · 10 USDC debt · 0.01 SOL long (1 lot)</dd></div>
+          <div><dt>Rollback proof</dt><dd>25 writable accounts preserved · 5,000 local lamports charged to payer</dd></div>
+          <div><dt>Profit scenario (Controlled Test Market)</dt><dd>10.143895 USDC withdrawn · Kamino repaid from proceeds (0 synthetic top-up) · 0.99999999 SPYx released · +0.143895 USDC kept</dd></div>
+          <div><dt>Loss / residual debt regression</dt><dd>9.988949 USDC proceeds · 0.011052 USDC residual debt cleared via explicit synthetic top-up · 0.99999999 SPYx released</dd></div>
         </dl>
-        <p className="panel-note">A fixed partial repay passed a separate atomic close simulation after cooldown. The recorded closure and repayment ran sequentially.</p>
-        <div className="hero-actions"><a className="button button-primary" href={trace} download>Download Kamino and Phoenix JSON</a></div>
-        <p className="panel-note">Run e8d8d268-bba2-4dff-8266-5703d19ec9ef · Program logs, simulation results and before/after account state.</p>
+        <p className="panel-note">Both scenarios execute deployed Kamino Lend 14.0.1 and Phoenix Rise 0.13.0 bytecode inside a single isolated LiteSVM VM per run. The profit scenario uses a controlled local fixture maker bid ($165.00 SOL) and is not live market profit.</p>
+        <div className="hero-actions">
+          <a className="button button-primary" href={profitTrace} download>Download Profit Scenario JSON</a>
+          <a className="button button-outline" href={lossTrace} download>Download Loss Regression JSON</a>
+          <a className="button button-outline" href={baselineTrace} download>Download Baseline Trace JSON</a>
+        </div>
+        <p className="panel-note">Profit session 650ad173-362f-433e-8d2a-13446d0611c5 · Loss session 1a966fb5-afc3-4b45-b829-5cc912f78817 · Baseline run e8d8d268-bba2-4dff-8266-5703d19ec9ef (359,412 CU).</p>
       </section>
       <section className="panel product-panel">
         <h2>Reproduce locally</h2>
